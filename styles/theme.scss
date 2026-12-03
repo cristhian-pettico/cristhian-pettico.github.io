@@ -140,6 +140,33 @@ p, li { max-width: 68ch; }
   border-color: #cdd5dc;
 }
 
+// Project cards (three per row, one per row on phones)
+.quarto-listing-container-grid .quarto-grid-item.card {
+  border: 1px solid #d9e0e6;
+  border-radius: $border-radius;
+  box-shadow: none;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+  &:hover, &:focus-within { border-color: $river; }
+  .card-img-top, .listing-item-img-placeholder {
+    object-fit: cover;
+    border-bottom: 1px solid $mist;
+    border-radius: 0;
+  }
+  .card-body { padding: 0.9rem 1rem 1.1rem; }
+  .card-title.listing-title {
+    font-family: $headings-font-family;
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.25;
+    margin-bottom: 0.45rem;
+  }
+  .card-text.listing-description { color: $slate; font-size: 0.9rem; line-height: 1.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quarto-listing-container-grid .quarto-grid-item.card { transition: none; }
+}
+
 // ---------- Project pages ----------
 .project-facts {
   display: grid;

@@ -48,12 +48,12 @@ Tu repositorio anterior, `crismp-website`, publica una página vieja en `cristhi
 
 | Qué | Dónde |
 |---|---|
-| Páginas en inglés | `index.qmd`, `research.qmd`, `cv.qmd`, `projects/` |
+| Páginas en inglés | `index.qmd`, `research.qmd`, `resume.qmd`, `projects/` |
 | Las mismas páginas en español | `es/` (mismos nombres de archivo) |
 | Menú, pie de página y configuración | `_quarto.yml` |
 | Colores y tipografías | `styles/theme.scss` |
 | Imágenes | `assets/img/` |
-| CV en PDF (uno por idioma) | `cv/*.qmd`; al publicar se generan los PDF |
+| CV en PDF (uno por idioma) | `cv/Cristhian-Pettico-Resume.qmd` (inglés) y `cv/Cristhian-Pettico-CV.qmd` (español); al publicar se generan los PDF |
 | Resultados guardados del código | `_freeze/` (no lo borres) |
 
 Cada página existe dos veces, una por idioma, con el mismo nombre de archivo. Así funciona el botón **Español / English** del menú: lleva a la misma página en el otro idioma.
@@ -61,8 +61,13 @@ Cada página existe dos veces, una por idioma, con el mismo nombre de archivo. A
 ## Agregar un proyecto nuevo
 
 1. Copiá una carpeta de `projects/` (por ejemplo `projects/retail-prices/`) con un nombre nuevo, y hacé lo mismo dentro de `es/projects/`. Usá el mismo nombre en las dos.
-2. Editá el encabezado de cada `index.qmd`: `title`, `description`, `date`, `image` y `categories`. Las categorías que ya usa el sitio son *Economics, Data analysis, Language models, Computer vision, Product design* (y sus versiones en español).
-3. Escribí el contenido. La lista de proyectos y la portada se actualizan solas.
+2. Editá el encabezado de cada `index.qmd`: `title`, `description`, `date`, `image` y `categories`.
+3. En `categories` poné **una** de estas tres, escrita exactamente así, porque define en qué sección de la página de proyectos aparece:
+   - Inglés: `Data analysis`, `Artificial intelligence` o `Computer vision`.
+   - Español: `Análisis de datos`, `Inteligencia artificial` o `Visión por computadora`.
+4. Escribí el contenido. La página de proyectos se actualiza sola.
+
+Para sumar una categoría nueva, agregá una sección más en `projects/index.qmd` y `es/projects/index.qmd` copiando una de las existentes.
 
 También podés publicar un notebook directamente: copiá el `.ipynb` dentro de la carpeta del proyecto y Quarto lo convierte en página con sus gráficos.
 
@@ -70,8 +75,18 @@ También podés publicar un notebook directamente: copiá el `.ipynb` dentro de 
 
 ## Cambiar la portada
 
-En `index.qmd` y `es/index.qmd`, la lista `listing → contents` define los tres proyectos destacados.
+En `index.qmd` y `es/index.qmd`, la lista `listing → contents` define los tres proyectos destacados de la portada.
 
 ## Actualizar el CV
 
-Hay un solo CV por idioma: `cv/Cristhian-Pettico-CV-EN.qmd` y `cv/Cristhian-Pettico-CV-ES.qmd`. Son texto con formato simple y al publicar se convierten en PDF. Los armé a partir del banco de CV de tu app de búsqueda laboral; si cambiás algo allá, actualizalo también acá. El diseño de los PDF está en `cv/_cv-style.typ`. La página web del CV es `cv.qmd` (y `es/cv.qmd`).
+Hay un solo CV por idioma: `cv/Cristhian-Pettico-Resume.qmd` (inglés) y `cv/Cristhian-Pettico-CV.qmd` (español). Son texto con formato simple y al publicar se convierten en PDF. El diseño de los PDF está en `cv/_cv-style.typ`. La página web es `resume.qmd` (y `es/resume.qmd`). Si cambiás algo en el banco de CV de tu app, actualizalo también acá.
+
+## Subir cambios después de editar
+
+Cada vez que cambies algo, desde la terminal en esta carpeta:
+
+```bash
+git add -A
+git commit -m "Describí el cambio"
+git push
+```

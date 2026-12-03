@@ -1,9 +1,7 @@
 ---
 title: "Research"
-description: "Reports I worked on, my theses and the research I am doing now."
+description: "Published research I worked on."
 ---
-
-## Industry research
 
 From December 2021 to March 2025 I was a data analyst at PYMNTS Intelligence, the research arm of PYMNTS, which publishes survey-based reports on payments and digital commerce with partner companies. I analyzed the survey data behind those reports, built the tables and charts, and helped develop indices of companies' financial and digital performance.
 
@@ -19,45 +17,3 @@ PYMNTS Intelligence, in collaboration with TerraPay
 Survey of 2,601 consumers who sent money abroad in the United States, the United Kingdom, Singapore and Saudi Arabia, plus 398 small business leaders and 80 employees of financial institutions.
 :::
 :::
-
-## Theses and academic work
-
-::: cv-entry
-::: when
-2026, in progress
-:::
-::: {}
-### A system to predict business opportunities for exporters and importers
-::: where
-Final project, Specialization in Artificial Intelligence, University of Buenos Aires
-:::
-:::
-:::
-
-::: cv-entry
-::: when
-2016
-:::
-::: {}
-### Determinants of the presence of microfinance institutions in Argentina
-::: where
-Thesis, BA in Economics, Universidad Argentina de la Empresa (UADE)
-:::
-:::
-:::
-
-::: cv-entry
-::: when
-2012
-:::
-::: {}
-### Exporting anti-stress blueberry drinks to Peru
-::: where
-Thesis, BA in International Business, Universidad Argentina de la Empresa (UADE)
-:::
-:::
-:::
-
-## Course projects
-
-The analyses I did during the AI specialization, with code and data, are on the [projects page](projects/index.qmd).

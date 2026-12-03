@@ -1,12 +1,57 @@
 ---
 title: "Projects"
-description: "Analyses and tools I have built, from Argentine retail prices to language models. Each page explains the question, the data, the method and what I found."
+description: "Analyses and tools I have built. Each page explains the question, the data, the method and what I found."
+page-layout: article
 listing:
-  contents: "*/index.qmd"
-  type: default
-  sort: "date desc"
-  categories: true
-  image-height: 170px
-  date-format: "MMMM YYYY"
-  fields: [image, date, title, description, categories]
+  - id: data
+    contents: "*/index.qmd"
+    include:
+      categories: "Data analysis"
+    type: grid
+    grid-columns: 3
+    image-height: 170px
+    sort: "date desc"
+    fields: [image, title, description]
+    max-description-length: 400
+  - id: ai
+    contents: "*/index.qmd"
+    include:
+      categories: "Artificial intelligence"
+    type: grid
+    grid-columns: 3
+    image-height: 170px
+    sort: "date desc"
+    fields: [image, title, description]
+    max-description-length: 400
+  - id: vision
+    contents: "*/index.qmd"
+    include:
+      categories: "Computer vision"
+    type: grid
+    grid-columns: 3
+    image-height: 170px
+    sort: "date desc"
+    fields: [image, title, description]
+    max-description-length: 400
 ---
+
+## Data analysis
+
+Cleaning, joining and exploring data to answer economic and business questions.
+
+::: {#data}
+:::
+
+## Artificial intelligence
+
+Language models and machine learning, from training my own models to building tools on top of them.
+
+::: {#ai}
+:::
+
+## Computer vision
+
+Teaching a computer to find and recognize things in images.
+
+::: {#vision}
+:::

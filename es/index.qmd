@@ -1,19 +1,21 @@
 ---
 title: "Cristhian Pettico"
-pagetitle: "Cristhian Pettico | Economista y analista de datos"
-description: "Economista y analista de datos de Argentina. Investigación por encuestas y de mercado, análisis económico e inteligencia artificial aplicada."
+pagetitle: "Cristhian Pettico | Economista"
+description: "Economista con experiencia en análisis de datos e inteligencia artificial aplicada."
 title-block-banner: false
 page-layout: article
 listing:
   id: featured
   contents:
     - ./projects/retail-prices/index.qmd
-    - ./projects/word2vec-quijote/index.qmd
     - ./projects/job-search-app/index.qmd
+    - ./projects/logo-detection/index.qmd
   sort: false
-  type: default
-  image-height: 160px
-  fields: [image, title, description, categories]
+  type: grid
+  grid-columns: 3
+  image-height: 170px
+  fields: [image, title, description]
+  max-description-length: 400
 ---
 
 ```{=html}
@@ -26,22 +28,14 @@ Cristhian Pettico
 :::
 
 ::: hero-line
-Economista y analista de datos. Convierto datos de encuestas, precios y mercados en respuestas claras, y uso inteligencia artificial para llegar más rápido.
+Economista con experiencia en análisis de datos e inteligencia artificial aplicada. Convierto datos en respuestas claras y uso la IA para llegar a ellas más rápido.
 :::
 
 ::: btn-row
 [Ver mis proyectos](projects/index.qmd){.btn .btn-primary}
-[Leer mi CV](cv.qmd){.btn .btn-outline-primary}
+[Leer mi CV](resume.qmd){.btn .btn-outline-primary}
 [Escribirme](mailto:cristhian.pettico@gmail.com){.btn .btn-outline-primary}
 :::
-:::
-
-::: hero-chart
-![](../assets/img/hero-salaries.svg){fig-alt="Histograma de los salarios anuales de 1.500 avisos de empleo en inteligencia artificial. Se destaca la barra que contiene la mediana, USD 180.000."}
-:::
-
-::: hero-chart-note
-Salarios anuales de 1.500 avisos de empleo en inteligencia artificial de 2025 y 2026. La barra dorada contiene la mediana, USD 180.000. Sale de mi [análisis del mercado laboral de IA](projects/ai-jobs-market/index.qmd).
 :::
 
 ## En qué trabajo
@@ -49,17 +43,17 @@ Salarios anuales de 1.500 avisos de empleo en inteligencia artificial de 2025 y 
 ::: lines
 ::: {}
 ### Datos e insights
-Más de tres años en PYMNTS Intelligence analizando encuestas a consumidores y empresas para informes de clientes, con R, Python y Excel.
+Transformar datos de encuestas, mercados y empresas en informes, tableros y presentaciones que responden preguntas concretas, con R, Python, SQL y Excel.
 :::
 
 ::: {}
 ### Investigación económica
-Posgrado en Economía en la Universidad Torcuato Di Tella, asesor económico en la Cámara de Diputados de la Nación e índices de desempeño de empresas.
+Análisis cuantitativo de mercados, precios y políticas públicas, desde la construcción de índices de desempeño hasta la evaluación del impacto económico de proyectos de ley.
 :::
 
 ::: {}
 ### Inteligencia artificial aplicada
-Especialización en Inteligencia Artificial en la Universidad de Buenos Aires: aprendizaje automático, modelos de lenguaje y visión por computadora.
+Aprendizaje automático, modelos de lenguaje y visión por computadora aplicados a problemas reales, y herramientas de IA que agilizan el análisis cotidiano.
 :::
 :::
 

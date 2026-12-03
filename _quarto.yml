@@ -15,7 +15,7 @@ lang: en
 website:
   title: "Cristhian Pettico"
   site-url: "https://cristhian-pettico.github.io"
-  description: "Economist and data analyst working with applied AI."
+  description: "Economist with experience in data analysis and applied artificial intelligence."
   favicon: assets/img/favicon.svg
   open-graph: true
   page-navigation: false
@@ -29,13 +29,13 @@ website:
         text: '<span class="l-en">Projects</span>'
       - href: research.qmd
         text: '<span class="l-en">Research</span>'
-      - href: cv.qmd
-        text: '<span class="l-en">CV</span>'
+      - href: resume.qmd
+        text: '<span class="l-en">Resume</span>'
       - href: es/projects/index.qmd
         text: '<span class="l-es">Proyectos</span>'
       - href: es/research.qmd
         text: '<span class="l-es">Investigación</span>'
-      - href: es/cv.qmd
+      - href: es/resume.qmd
         text: '<span class="l-es">CV</span>'
     right:
       - text: '<span class="l-en" lang="es">Español</span>'

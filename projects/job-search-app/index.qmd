@@ -4,7 +4,7 @@ description: "I designed a web app that keeps my CV as a bank of achievements, r
 date: 2026-12-02
 image: ../../assets/img/projects/thumb-job-app-en.svg
 image-alt: "Diagram: a job posting goes through a fit analysis that produces a tailored CV, a cover letter and interview prep, all tracked in one place."
-categories: [Language models, Product design]
+categories: [Artificial intelligence]
 ---
 
 ::: project-facts

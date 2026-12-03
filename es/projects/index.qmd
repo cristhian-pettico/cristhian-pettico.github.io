@@ -1,12 +1,57 @@
 ---
 title: "Proyectos"
-description: "Análisis y herramientas que construí, desde precios minoristas en Argentina hasta modelos de lenguaje. Cada página explica la pregunta, los datos, el método y lo que encontré."
+description: "Análisis y herramientas que construí. Cada página explica la pregunta, los datos, el método y lo que encontré."
+page-layout: article
 listing:
-  contents: "*/index.qmd"
-  type: default
-  sort: "date desc"
-  categories: true
-  image-height: 170px
-  date-format: "MMMM YYYY"
-  fields: [image, date, title, description, categories]
+  - id: data
+    contents: "*/index.qmd"
+    include:
+      categories: "Análisis de datos"
+    type: grid
+    grid-columns: 3
+    image-height: 170px
+    sort: "date desc"
+    fields: [image, title, description]
+    max-description-length: 400
+  - id: ai
+    contents: "*/index.qmd"
+    include:
+      categories: "Inteligencia artificial"
+    type: grid
+    grid-columns: 3
+    image-height: 170px
+    sort: "date desc"
+    fields: [image, title, description]
+    max-description-length: 400
+  - id: vision
+    contents: "*/index.qmd"
+    include:
+      categories: "Visión por computadora"
+    type: grid
+    grid-columns: 3
+    image-height: 170px
+    sort: "date desc"
+    fields: [image, title, description]
+    max-description-length: 400
 ---
+
+## Análisis de datos
+
+Limpiar, unir y explorar datos para responder preguntas económicas y de negocio.
+
+::: {#data}
+:::
+
+## Inteligencia artificial
+
+Modelos de lenguaje y aprendizaje automático, desde entrenar mis propios modelos hasta construir herramientas sobre ellos.
+
+::: {#ai}
+:::
+
+## Visión por computadora
+
+Enseñarle a una computadora a encontrar y reconocer cosas en imágenes.
+
+::: {#vision}
+:::

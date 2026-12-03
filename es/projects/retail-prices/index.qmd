@@ -4,7 +4,7 @@ description: "Limpié y uní un día de la base oficial de precios minoristas de
 date: 2026-04-14
 image: ../../../assets/img/projects/thumb-prices.jpg
 image-alt: "Mapa de calor con la proporción de precios de cada cadena que cae en cada decil de precios."
-categories: [Economía, Análisis de datos]
+categories: [Análisis de datos]
 ---
 
 ::: project-facts

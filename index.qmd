@@ -1,19 +1,21 @@
 ---
 title: "Cristhian Pettico"
-pagetitle: "Cristhian Pettico | Economist and data analyst"
-description: "Economist and data analyst from Argentina. Survey and market research, economic analysis and applied AI."
+pagetitle: "Cristhian Pettico | Economist"
+description: "Economist with experience in data analysis and applied artificial intelligence."
 title-block-banner: false
 page-layout: article
 listing:
   id: featured
   contents:
     - /projects/retail-prices/index.qmd
-    - /projects/word2vec-quijote/index.qmd
     - /projects/job-search-app/index.qmd
+    - /projects/logo-detection/index.qmd
   sort: false
-  type: default
-  image-height: 160px
-  fields: [image, title, description, categories]
+  type: grid
+  grid-columns: 3
+  image-height: 170px
+  fields: [image, title, description]
+  max-description-length: 400
 ---
 
 ```{=html}
@@ -26,22 +28,14 @@ Cristhian Pettico
 :::
 
 ::: hero-line
-Economist and data analyst. I turn survey, price and market data into clear answers, and I use AI to get there faster.
+Economist with experience in data analysis and applied artificial intelligence. I turn data into clear answers, and I use AI to get there faster.
 :::
 
 ::: btn-row
 [See my projects](projects/index.qmd){.btn .btn-primary}
-[Read my CV](cv.qmd){.btn .btn-outline-primary}
+[Read my resume](resume.qmd){.btn .btn-outline-primary}
 [Email me](mailto:cristhian.pettico@gmail.com){.btn .btn-outline-primary}
 :::
-:::
-
-::: hero-chart
-![](assets/img/hero-salaries.svg){fig-alt="Histogram of annual salaries in 1,500 AI job postings. The bar that holds the median, USD 180,000, is highlighted."}
-:::
-
-::: hero-chart-note
-Annual salaries in 1,500 AI job postings from 2025 and 2026. The gold bar holds the median, USD 180,000. From my [analysis of the AI job market](projects/ai-jobs-market/index.qmd).
 :::
 
 ## What I work on
@@ -49,17 +43,17 @@ Annual salaries in 1,500 AI job postings from 2025 and 2026. The gold bar holds 
 ::: lines
 ::: {}
 ### Data and insights
-Over three years at PYMNTS Intelligence analyzing consumer and business surveys for client reports, with R, Python and Excel.
+Turning survey, market and business data into reports, dashboards and presentations that answer concrete questions, with R, Python, SQL and Excel.
 :::
 
 ::: {}
 ### Economic research
-Graduate training in economics at Universidad Torcuato Di Tella, economic advisor at Argentina's Chamber of Deputies, and indices of company performance.
+Quantitative analysis of markets, prices and public policy, from building performance indices to assessing the economic impact of legislation.
 :::
 
 ::: {}
 ### Applied AI
-Specialization in Artificial Intelligence at the University of Buenos Aires: machine learning, language models and computer vision.
+Machine learning, language models and computer vision applied to real problems, plus AI tools that make everyday analysis faster.
 :::
 :::
 

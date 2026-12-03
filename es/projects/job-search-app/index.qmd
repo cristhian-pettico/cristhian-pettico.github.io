@@ -4,7 +4,7 @@ description: "Diseñé una app web que guarda mi CV como un banco de logros, lee
 date: 2026-12-02
 image: ../../../assets/img/projects/thumb-job-app-es.svg
 image-alt: "Diagrama: un aviso de empleo pasa por un análisis de ajuste que produce un CV adaptado, una carta y la preparación de la entrevista, todo con seguimiento en un solo lugar."
-categories: [Modelos de lenguaje, Diseño de producto]
+categories: [Inteligencia artificial]
 ---
 
 ::: project-facts

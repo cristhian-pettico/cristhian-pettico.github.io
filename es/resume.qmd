@@ -1,6 +1,6 @@
 ---
 title: "CV"
-description: "Economista con experiencia en análisis de datos e inteligencia artificial aplicada."
+pagetitle: "Cristhian Pettico | CV"
 ---
 
 <!-- Generated from the CV bank in the job-search app. You can edit it by hand. -->
@@ -8,9 +8,22 @@ description: "Economista con experiencia en análisis de datos e inteligencia ar
 Economista con más de tres años de experiencia en análisis de datos en PYMNTS, donde transformé datos de encuestas en informes y presentaciones para empresas nacionales e internacionales y contribuí al desarrollo de índices de desempeño financiero y digital. Trabajo con Python, R, SQL y Excel, automatizo reportes recurrentes y aplico modelos de lenguaje (ChatGPT, Claude y Gemini) al procesamiento de datos y la elaboración de reportes. Completé la cursada de la Maestría en Economía de la Universidad Torcuato Di Tella, fui asesor económico en la Cámara de Diputados de la Nación y estoy terminando la Especialización en Inteligencia Artificial de la UBA.
 
 ::: btn-row
-[Descargar mi CV (PDF)](../cv/Cristhian-Pettico-CV-ES.pdf){.btn .btn-primary download=""}
-[Versión en inglés (PDF)](../cv/Cristhian-Pettico-CV-EN.pdf){.btn .btn-outline-primary download=""}
+[Descargar mi CV (PDF)](../cv/Cristhian-Pettico-CV.pdf){.btn .btn-primary download=""}
+[Versión en inglés (PDF)](../cv/Cristhian-Pettico-Resume.pdf){.btn .btn-outline-primary download=""}
 :::
+## Competencias
+
+- **Análisis de Datos y Herramientas:** Python, R, SQL, Excel, Stata, Google Analytics.
+- **Visualización y Reportes:** Power BI, Tableau, PowerPoint, tableros en Excel.
+- **Encuestas e Investigación:** Qualtrics, limpieza de datos, análisis estadístico.
+- **Automatización y Optimización de Procesos:** Scripting en Python y R para mayor eficiencia de los flujos de trabajo.
+- **Inteligencia Artificial:** Modelos de lenguaje (LLM) como ChatGPT, Claude y Gemini aplicados a análisis y reportes.
+- **Herramientas de Colaboración:** Slack, Teams, Monday.
+
+## Idiomas
+
+Español (nativo), inglés (C1)
+
 
 ## Experiencia
 
@@ -115,16 +128,3 @@ Universidad Argentina de la Empresa (UADE)
 Trabajo final: Exportación de bebidas de arándanos antiestrés a Perú.
 :::
 :::
-
-## Competencias
-
-- **Análisis de Datos y Herramientas:** Python, R, SQL, Excel, Stata, Google Analytics.
-- **Visualización y Reportes:** Power BI, Tableau, PowerPoint, tableros en Excel.
-- **Encuestas e Investigación:** Qualtrics, limpieza de datos, análisis estadístico.
-- **Automatización y Optimización de Procesos:** Scripting en Python y R para mayor eficiencia de los flujos de trabajo.
-- **Inteligencia Artificial:** Modelos de lenguaje (LLM) como ChatGPT, Claude y Gemini aplicados a análisis y reportes.
-- **Herramientas de Colaboración:** Slack, Teams, Monday.
-
-## Idiomas
-
-Español (nativo), inglés (C1)

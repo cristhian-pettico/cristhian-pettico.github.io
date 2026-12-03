@@ -4,7 +4,7 @@ description: "An exploratory analysis of 1,500 AI and machine learning job posti
 date: 2026-03-18
 image: ../../assets/img/projects/thumb-ai-jobs.jpg
 image-alt: "Box plots of annual salary by job category."
-categories: [Economics, Data analysis]
+categories: [Data analysis]
 execute:
   echo: true
 jupyter: python3

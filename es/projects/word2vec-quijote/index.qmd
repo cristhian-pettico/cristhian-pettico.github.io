@@ -4,7 +4,7 @@ description: "Entrené mis propios embeddings de palabras con el texto completo 
 date: 2026-09-18
 image: ../../../assets/img/projects/thumb-w2v.jpg
 image-alt: "Vecindarios de palabras en el mapa bidimensional de los embeddings."
-categories: [Modelos de lenguaje]
+categories: [Inteligencia artificial]
 ---
 
 ::: project-facts

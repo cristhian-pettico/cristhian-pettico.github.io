@@ -4,7 +4,7 @@ description: "I cleaned and joined a day of Argentina's official retail price da
 date: 2026-04-14
 image: ../../assets/img/projects/thumb-prices.jpg
 image-alt: "Heatmap of the share of each chain's prices that falls in each price decile."
-categories: [Economics, Data analysis]
+categories: [Data analysis]
 ---
 
 ::: project-facts

@@ -4,7 +4,7 @@ description: "Un análisis exploratorio de 1.500 avisos de empleo en inteligenci
 date: 2026-03-18
 image: ../../../assets/img/projects/thumb-ai-jobs.jpg
 image-alt: "Diagramas de caja del salario anual por categoría de puesto."
-categories: [Economía, Análisis de datos]
+categories: [Análisis de datos]
 execute:
   echo: true
 jupyter: python3

@@ -4,7 +4,7 @@ description: "I trained my own word embeddings on the full text of Don Quixote. 
 date: 2026-09-18
 image: ../../assets/img/projects/thumb-w2v.jpg
 image-alt: "Word neighborhoods in the two-dimensional map of the embeddings."
-categories: [Language models]
+categories: [Artificial intelligence]
 ---
 
 ::: project-facts
