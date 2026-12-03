@@ -1,0 +1,36 @@
+---
+title: "An AI assistant for my own job search"
+description: "I designed a web app that keeps my CV as a bank of achievements, reads each job posting, scores the fit and drafts a tailored CV, cover letter and interview prep, in English or Spanish."
+date: 2026-12-02
+image: ../../assets/img/projects/thumb-job-app-en.svg
+image-alt: "Diagram: a job posting goes through a fit analysis that produces a tailored CV, a cover letter and interview prep, all tracked in one place."
+categories: [Language models, Product design]
+---
+
+::: project-facts
+<dl><dt>Problem</dt><dd>Adapting a CV and a letter to every posting takes hours, and it is easy to lose track of applications.</dd></dl>
+<dl><dt>What it does</dt><dd>Fit analysis, tailored CV and letter, interview prep, PDF export and application tracking.</dd></dl>
+<dl><dt>Built with</dt><dd>HTML and JavaScript, a large language model (Claude), jsPDF</dd></dl>
+<dl><dt>Status</dt><dd>In use since December 2026. The code is private because it holds my personal data.</dd></dl>
+:::
+
+![How a posting moves through the app.](../../assets/img/projects/thumb-job-app-en.svg){fig-alt="Flow diagram from job posting to fit analysis, then to tailored CV, cover letter and interview prep, and finally to application tracking."}
+
+## Why I built it
+
+My profile combines economics, data analysis and AI, and each posting puts the weight in a different place: some want an economist, others a data analyst or someone who works with AI. Each one deserves a CV that leads with what it asks for and a letter that answers it. Doing that by hand meant less time looking for good postings.
+
+## How it works
+
+- **A bank of achievements instead of one CV.** Every achievement is stored once and tagged with the kinds of role it supports, so the app can pick and order the most relevant ones for each posting.
+- **Bilingual by design.** Every text has an English twin, so the same CV comes out in either language. A button fills in only the translations that are missing.
+- **Fit analysis.** For each saved posting, the model compares the requirements with my bank and lists what is covered and what is not.
+- **Tailored documents.** It drafts a CV and a cover letter for that posting, using only facts already in my bank, and lists the requirements it could not cover so I can decide what to do about them.
+- **Interview prep.** Likely questions with notes on how to answer them from my own experience.
+- **Tracking.** Each application moves through saved, applied, interview, offer and closed, with dates, contacts and follow-ups, plus a simple dashboard.
+
+## What I learned
+
+The hard part was not getting the model to write. It was deciding what it must never do: invent experience, change dates or drop the conditions in a posting. Keeping every fact in a structured bank, and letting the model only choose and rephrase from it, is what makes the output trustworthy.
+
+I designed the app and built it working with Claude as a coding assistant, which is also how I now approach data work: I define the problem, the rules and the checks, and use AI to move faster on the rest.

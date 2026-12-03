@@ -1,0 +1,63 @@
+---
+title: "Investigación"
+description: "Informes en los que trabajé, mis tesis y la investigación que estoy haciendo ahora."
+---
+
+## Investigación aplicada en la industria
+
+Entre diciembre de 2021 y marzo de 2025 fui analista de datos en PYMNTS Intelligence, el área de investigación de PYMNTS, que publica informes basados en encuestas sobre pagos y comercio digital junto con empresas socias. Analicé los datos de encuestas detrás de esos informes, armé tablas y gráficos y contribuí al desarrollo de índices de desempeño financiero y digital de empresas.
+
+::: cv-entry
+::: when
+Enero de 2025
+:::
+::: {}
+### [Global Money Movement: How Digital Wallets Are Transforming Cross-Border Payments](https://paymentsindustryintelligence.com/wp-content/uploads/2025/02/How-Digital-Wallets-Are-Transforming-Cross-Border-Transactions.pdf)
+::: where
+PYMNTS Intelligence, en colaboración con TerraPay. Informe en inglés.
+:::
+Encuesta a 2.601 consumidores que enviaron dinero al exterior en Estados Unidos, Reino Unido, Singapur y Arabia Saudita, más 398 responsables de pequeñas empresas y 80 empleados de instituciones financieras.
+:::
+:::
+
+## Tesis y trabajos académicos
+
+::: cv-entry
+::: when
+2026, en curso
+:::
+::: {}
+### Un sistema para predecir oportunidades comerciales para exportadores e importadores
+::: where
+Proyecto final, Especialización en Inteligencia Artificial, Universidad de Buenos Aires
+:::
+:::
+:::
+
+::: cv-entry
+::: when
+2016
+:::
+::: {}
+### Determinantes de la presencia de instituciones microfinancieras en Argentina
+::: where
+Tesis, Licenciatura en Economía, Universidad Argentina de la Empresa (UADE)
+:::
+:::
+:::
+
+::: cv-entry
+::: when
+2012
+:::
+::: {}
+### Exportación de bebidas de arándanos antiestrés a Perú
+::: where
+Tesis, Licenciatura en Comercio Internacional, Universidad Argentina de la Empresa (UADE)
+:::
+:::
+:::
+
+## Proyectos de la especialización
+
+Los análisis que hice durante la especialización en IA, con código y datos, están en la [página de proyectos](projects/index.qmd).

@@ -1,0 +1,66 @@
+---
+title: "Why the same product costs more in one supermarket than in another"
+description: "I cleaned and joined a day of Argentina's official retail price database to measure how much the price of the same product changes across chains, provinces and store types."
+date: 2026-04-14
+image: ../../assets/img/projects/thumb-prices.jpg
+image-alt: "Heatmap of the share of each chain's prices that falls in each price decile."
+categories: [Economics, Data analysis]
+---
+
+::: project-facts
+<dl><dt>Question</dt><dd>How much of the price gap for the same product is explained by the chain, the province and the type of store?</dd></dl>
+<dl><dt>Data</dt><dd>SEPA (Precios Claros), the official database of retail prices in Argentina: more than 70,000 products and about 12 million records a day.</dd></dl>
+<dl><dt>Tools</dt><dd>Python, pandas, scikit-learn</dd></dl>
+<dl><dt>Code</dt><dd>[Notebook on GitHub](https://github.com/cristhian-pettico/TP-Datos)</dd></dl>
+:::
+
+## The question
+
+Retail prices in Argentina move fast, and the same item can carry very different prices depending on where you buy it. I wanted a clean dataset that could answer a simple economic question: once you compare a product only with itself, how much of its price gap comes from the chain, the province and the format of the store?
+
+## Preparing the data
+
+SEPA publishes one compressed file per day with three tables: products, branches and chains. I worked with Thursday, the day with the widest coverage (20 chains reporting).
+
+![Number of chains that reported prices each day of the week. Thursday has the widest coverage.](../../assets/img/projects/prices-coverage-en.png){fig-alt="Bar chart of chains reporting each weekday, with Thursday highest at 20."}
+
+Most of the work was making the three tables fit together:
+
+- **Diagnosing the files.** I wrote functions to read every file inside the zip archives and flag the ones with broken rows or encoding problems.
+- **Filling gaps.** I cleaned brand names and filled missing brands with the most frequent brand for the same product. I also normalized street, city, province, postcode and opening hours for branches.
+- **Joining.** I built composite keys (chain + banner + branch) to join the tables. About 0.39% of product rows had no matching branch and were dropped.
+- **Train and test.** I split the data 80/20 and did all the price-specific cleaning on the training set only.
+
+## Finding stale prices
+
+Prices of zero or below ARS 600 were treated as errors. The harder problem was prices that look valid but are out of date. To find them I ranked every price into national deciles and looked at how each chain's prices spread across them.
+
+![Share of each chain's prices that falls in each national price decile. Chains at the top concentrate their prices in the cheapest deciles.](../../assets/img/projects/prices-heatmap.png){fig-alt="Heatmap with chains in rows and price deciles in columns."}
+
+Two chains stood out. One was a small-format store whose low prices matched its smaller package sizes, so I kept it. The other was a supermarket in Misiones whose prices sat well below what other chains charged for the same items. For that chain I compared each product with its median price elsewhere and dropped prices below 70% of that median.
+
+![Prices of one product across chains. Most chains cluster in a band; a few values sit far below it.](../../assets/img/projects/prices-product.png){fig-alt="Scatter of prices of a single product by chain."}
+
+## Measuring the gap
+
+To compare products that cost ARS 500 with products that cost ARS 50,000, the target is the log gap between each price and the average price of the same product:
+
+$$
+y_{ij} = \log(p_{ij}) - \log(\bar{p}_j)
+$$
+
+where $p_{ij}$ is the price of product $j$ in branch $i$. I only kept products sold in five or more branches, so that each average is stable.
+
+![Distribution of the log price gap. Most prices are within a few percent of the product average.](../../assets/img/projects/prices-target.png){fig-alt="Histogram of the log price gap centered on zero."}
+
+## First model
+
+A linear regression with the chain, the province and the store type as dummy variables explains about 11% of the variation in the gap (in-sample R² of 0.108). The model picks up a real signal, but most of the difference between prices comes from something else. That makes it a useful baseline rather than a final answer.
+
+## What I would do next
+
+- Check every chain for stale prices, not only the one that stood out.
+- Evaluate the model on the 20% held out for testing.
+- Move the encoding into a scikit-learn pipeline so the same steps apply to new data.
+
+*Course project for Data Analysis, Specialization in Artificial Intelligence, University of Buenos Aires (2026).*

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" font-family="Public Sans, Segoe UI, Arial, sans-serif">
+<rect width="900" height="600" fill="#eef2f5"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#586574"/></marker></defs>
+<rect x="60" y="70" width="330" height="90" rx="6" fill="#ffffff" stroke="#1f5f8b" stroke-width="2"/>
+<text x="225.0" y="123.4" text-anchor="middle" font-size="24" fill="#17212b" >Job posting</text>
+<rect x="510" y="70" width="330" height="90" rx="6" fill="#1f5f8b" stroke="#1f5f8b" stroke-width="2"/>
+<text x="675.0" y="123.4" text-anchor="middle" font-size="24" fill="#ffffff" font-weight="600">Fit analysis</text>
+<line x1="390" y1="115" x2="505" y2="115" stroke="#586574" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="60" y="250" width="240" height="90" rx="6" fill="#ffffff" stroke="#1f5f8b" stroke-width="2"/>
+<text x="180.0" y="302.7" text-anchor="middle" font-size="22" fill="#17212b" >Tailored CV</text>
+<line x1="675" y1="160" x2="180.0" y2="245" stroke="#586574" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="330" y="250" width="240" height="90" rx="6" fill="#ffffff" stroke="#1f5f8b" stroke-width="2"/>
+<text x="450.0" y="302.7" text-anchor="middle" font-size="22" fill="#17212b" >Cover letter</text>
+<line x1="675" y1="160" x2="450.0" y2="245" stroke="#586574" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="600" y="250" width="240" height="90" rx="6" fill="#ffffff" stroke="#1f5f8b" stroke-width="2"/>
+<text x="720.0" y="302.7" text-anchor="middle" font-size="22" fill="#17212b" >Interview prep</text>
+<line x1="675" y1="160" x2="720.0" y2="245" stroke="#586574" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="60" y="440" width="780" height="90" rx="6" fill="#ffffff" stroke="#b07d25" stroke-width="2"/>
+<text x="450.0" y="493.4" text-anchor="middle" font-size="24" fill="#17212b" >Application tracking</text>
+<line x1="180.0" y1="340" x2="180.0" y2="435" stroke="#586574" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="450.0" y1="340" x2="450.0" y2="435" stroke="#586574" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="720.0" y1="340" x2="720.0" y2="435" stroke="#586574" stroke-width="2.5" marker-end="url(#a)"/>
+</svg>

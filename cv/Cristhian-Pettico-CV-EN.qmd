@@ -1,0 +1,101 @@
+---
+lang: en
+format:
+  typst:
+    papersize: a4
+    margin: {x: 1.6cm, y: 1.2cm}
+    mainfont: "Public Sans"
+    fontsize: 9pt
+    font-paths: [fonts]
+    output-file: Cristhian-Pettico-CV-EN.pdf
+    include-in-header: _cv-style.typ
+---
+
+<!-- This file is generated from the CV bank in the job-search app. Edit the text here; the PDF is rebuilt when the site is published. -->
+
+```{=typst}
+#set document(title: "Cristhian Pettico | Economist | Data Analysis & Applied AI", author: "Cristhian Pettico")
+#show: cvstyle
+#cvheader("Cristhian Pettico", "Economist | Data Analysis & Applied AI", (
+  "Formosa, Argentina",
+  link("mailto:cristhian.pettico@gmail.com")[cristhian.pettico\@gmail.com],
+  link("https://www.linkedin.com/in/cristhian-pettico-4b19a149")[LinkedIn],
+  link("https://github.com/cristhian-pettico")[GitHub],
+  link("https://cristhian-pettico.github.io/")[cristhian-pettico.github.io/],
+))
+```
+
+## Profile
+
+Economist with more than three years of experience in data analysis at PYMNTS, where I turned survey data into reports and presentations for domestic and international companies and contributed to indices of companies' financial and digital performance. I work with Python, R, SQL and Excel, automate recurring reports, and apply large language models (ChatGPT, Claude and Gemini) to data processing and reporting. I completed the coursework of the MA in Economics at Universidad Torcuato Di Tella, was an economic advisor at Argentina's Chamber of Deputies, and am completing the Specialization in Artificial Intelligence at the University of Buenos Aires.
+
+## Experience
+
+```{=typst}
+#entry("Data Analyst", "PYMNTS", "Buenos Aires, Argentina (Hybrid)", "Dec 2021 – Mar 2025")
+```
+
+- Analyzed survey datasets to identify trends and generate insights for client reports and presentations.
+- Used R and Excel for data manipulation, visualization and statistical analysis.
+- Designed PowerPoint presentations aligned with clients' brand guidelines and the analytical findings.
+- Collaborated with cross-functional teams to ensure the quality and accuracy of survey programming and results.
+- Automated recurring reporting processes with Python and R, reducing preparation time.
+- Contributed to the development of indices to assess companies' financial and digital performance.
+- Applied AI-assisted tools to improve the efficiency of data processing and reporting.
+- Featured report: [Global Money Movement – How Digital Wallets Are Transforming Cross-Border Payments](https://paymentsindustryintelligence.com/wp-content/uploads/2025/02/How-Digital-Wallets-Are-Transforming-Cross-Border-Transactions.pdf).
+
+```{=typst}
+#entry("Economic Advisor", "Argentine Chamber of Deputies (Honorable Cámara de Diputados de la Nación)", "Buenos Aires, Argentina (On-site)", "May 2016 – Feb 2018")
+```
+
+- Contributed to a national deputy's team by applying technical knowledge in economics to analyze the potential impacts and risks of proposed legislation and economic policies implemented by the government.
+- Monitored economic data at the national and provincial levels.
+
+```{=typst}
+#entry("Transfer Pricing Analyst", "Deloitte Argentina", "Buenos Aires, Argentina (On-site)", "Apr 2016 – Oct 2016")
+```
+
+- Prepared transfer pricing reports for multinational clients.
+- Analyzed economic and financial statements to ensure compliance with national regulations.
+
+## Selected projects
+
+- **Retail price gaps in Argentina.** Cleaned and joined a day of the official SEPA price database (millions of records) and modeled how much of the price gap for the same product depends on chain, province and store type. [cristhian-pettico.github.io/projects/retail-prices/](https://cristhian-pettico.github.io/projects/retail-prices/)
+- **Word embeddings for Don Quixote.** Trained Word2Vec on the full novel and showed that the model recovers its episodes and narrative structure. [cristhian-pettico.github.io/projects/word2vec-quijote/](https://cristhian-pettico.github.io/projects/word2vec-quijote/)
+- **AI job-search assistant.** Web app that scores the fit with each posting and drafts a tailored CV, cover letter and interview prep with a language model. [cristhian-pettico.github.io/projects/job-search-app/](https://cristhian-pettico.github.io/projects/job-search-app/)
+
+## Education
+
+```{=typst}
+#entry("Specialization in Artificial Intelligence (CEIA)", "Universidad de Buenos Aires (UBA) – FIUBA", "", "2026")
+```
+
+Final project: Prediction system for export and import business opportunities
+
+```{=typst}
+#entry("MA in Economics", "Universidad Torcuato Di Tella (UTDT)", "", "2017 – 2020")
+```
+
+Coursework completed; thesis pending.
+
+```{=typst}
+#entry("BA in Economics", "Universidad Argentina de la Empresa (UADE)", "", "2013 – 2016")
+```
+
+Thesis: Determinants of the presence of microfinance institutions in Argentina.
+
+```{=typst}
+#entry("BA in International Business", "Universidad Argentina de la Empresa (UADE)", "", "2009 – 2012")
+```
+
+Thesis: Export of anti-stress blueberry beverages to Peru.
+
+## Skills
+
+- **Data Analysis & Tools:** Python, R, SQL, Excel, Stata, Google Analytics.
+- **Visualization & Reporting:** Power BI, Tableau, PowerPoint, Excel dashboards.
+- **Surveys & Research:** Qualtrics, data cleaning, statistical analysis.
+- **Automation & Process Optimization:** Scripting in Python and R to streamline workflows.
+- **Artificial Intelligence:** Large language models (LLMs) such as ChatGPT, Claude and Gemini applied to analysis and reporting.
+- **Collaboration Tools:** Slack, Teams, Monday.
+- **Languages:** Spanish (native), English (C1)

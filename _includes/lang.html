@@ -1,0 +1,26 @@
+<script>
+// Language switch: English pages live at the site root, Spanish pages under /es/
+// with the same file names. This finds the matching page in the other language.
+(function () {
+  // The site title in the menu always links to the English home page,
+  // so its address tells us where the site starts.
+  var brand = document.querySelector(".navbar-brand");
+  if (!brand) return;
+  var root = brand.href.replace(/index\.html$/, "");
+  var here = window.location.href.split("#")[0].split("?")[0];
+  // Always point to the file itself, so the link also works where folders
+  // do not open their index.html automatically.
+  if (/\/$/.test(here)) here += "index.html";
+  var rel = here.indexOf(root) === 0 ? here.slice(root.length) : "";
+  var isEs = document.documentElement.lang.indexOf("es") === 0;
+  var other = isEs ? rel.replace(/^es\//, "") : "es/" + rel;
+
+  var label = document.querySelector(isEs ? '.navbar .l-es[lang="en"]' : '.navbar .l-en[lang="es"]');
+  var sw = label ? label.closest("a") : null;
+  if (sw) {
+    sw.setAttribute("href", root + other);
+    sw.setAttribute("hreflang", isEs ? "en" : "es");
+  }
+  if (isEs) brand.setAttribute("href", root + "es/index.html");
+})();
+</script>

@@ -1,0 +1,49 @@
+---
+title: "Encontrar un logotipo en cualquier foto sin falsos positivos"
+description: "Con un compañero construimos un detector que encuentra el logotipo de una marca en fotos de tamaño, color y perspectiva muy distintos, con visión por computadora clásica y un umbral calibrado con datos anotados a mano."
+date: 2026-08-13
+image: ../../../assets/img/projects/thumb-logos.jpg
+image-alt: "Góndola de supermercado con un recuadro sobre cada logotipo detectado."
+categories: [Visión por computadora]
+---
+
+::: project-facts
+<dl><dt>Pregunta</dt><dd>¿Puede el template matching encontrar todos los logos de una imagen, en cualquier escala y sin falsos positivos?</dd></dl>
+<dl><dt>Datos</dt><dd>Siete imágenes de la materia: fotos de productos, un aviso de diario antiguo y una góndola con 18 logos.</dd></dl>
+<dl><dt>Herramientas</dt><dd>Python, OpenCV, NumPy</dd></dl>
+<dl><dt>Código</dt><dd>[Notebook en GitHub](https://github.com/cristhian-pettico/vision-computadora)</dd></dl>
+:::
+
+Trabajo conjunto con Rodolfo Di Chiazza.
+
+## Tres problemas antes de escribir el detector
+
+El template matching desliza una imagen de referencia sobre la foto y mide qué tan bien coincide en cada posición. Tolera los desplazamientos y nada más, así que primero miramos en qué se apartaban nuestras imágenes de ese supuesto.
+
+1. **El template tenía margen blanco.** Casi el 40% era fondo liso, que coincidía con cualquier zona clara. Lo recortamos a las letras.
+2. **Los colores estaban invertidos.** El template es rojo sobre blanco; en la mayoría de las fotos el logo es blanco sobre rojo. La medida de correlación que usamos cambia de signo al invertir la imagen, así que tomar su valor absoluto resuelve los dos casos en una sola pasada.
+3. **La escala variaba mucho.** Medimos los logos a mano: entre 0,24 y 2,9 veces el ancho del template. Recorrimos anchos en pasos geométricos sobre todo ese rango, en lugar de una ventana fija alrededor del tamaño original.
+
+![El template antes y después de quitarle el margen blanco.](../../../assets/img/projects/logo-template.png){fig-alt="El template del logo con y sin margen."}
+
+## Un umbral definido por datos, no a ojo
+
+Anotamos a mano la posición real del logo en cada imagen. Así el código etiqueta solo cada detección como correcta o incorrecta, y ubicamos el umbral a mitad de camino entre el mejor puntaje incorrecto y el peor correcto. Sobre este conjunto, eso significa cero falsos positivos.
+
+En una imagen el logo está deformado por la perspectiva, algo que un template rígido no puede absorber. Para ese caso sumamos una segunda etapa basada en puntos clave SIFT y una homografía con RANSAC, que se usa solo cuando la primera etapa no está segura.
+
+## Muchos logos en una sola foto
+
+En la imagen de la góndola, el detector fija la escala con la primera etapa, conserva todas las posiciones que superan el umbral, descarta los recuadros sin suficiente rojo detrás y elimina los recuadros superpuestos (supresión de no máximos).
+
+![Los 18 logos completos de la góndola detectados, sin recuadros fuera de una etiqueta ni logos contados dos veces.](../../../assets/img/projects/logo-shelf.png){fig-alt="Foto de una góndola con 18 recuadros verdes de detección."}
+
+Contra la anotación manual, encontró los 18 logos completos sin detecciones falsas: 100% de precisión y 100% de cobertura. El mismo pipeline corre sin cambios sobre las siete imágenes.
+
+![Un recuadro por logo en cada imagen.](../../../assets/img/projects/logo-all.png){fig-alt="Grilla de siete imágenes, cada una con sus recuadros de detección."}
+
+## Qué aprendimos
+
+Los dos métodos fallan en lugares opuestos. La correlación tolera los colores invertidos y los patrones repetidos, donde fallan los puntos clave; los puntos clave toleran la deformación, donde falla la correlación. Juntos, cada uno cubre el punto ciego del otro. El límite principal es que la etapa de puntos clave encuentra una sola instancia por imagen.
+
+*Trabajo práctico de Visión por Computadora I, Especialización en Inteligencia Artificial, Universidad de Buenos Aires (2026). Las imágenes son material de la materia.*

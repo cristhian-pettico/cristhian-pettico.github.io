@@ -1,0 +1,130 @@
+---
+title: "CV"
+description: "Economist with experience in data analysis and applied AI."
+---
+
+<!-- Generated from the CV bank in the job-search app. You can edit it by hand. -->
+
+Economist with more than three years of experience in data analysis at PYMNTS, where I turned survey data into reports and presentations for domestic and international companies and contributed to indices of companies' financial and digital performance. I work with Python, R, SQL and Excel, automate recurring reports, and apply large language models (ChatGPT, Claude and Gemini) to data processing and reporting. I completed the coursework of the MA in Economics at Universidad Torcuato Di Tella, was an economic advisor at Argentina's Chamber of Deputies, and am completing the Specialization in Artificial Intelligence at the University of Buenos Aires.
+
+::: btn-row
+[Download my CV (PDF)](cv/Cristhian-Pettico-CV-EN.pdf){.btn .btn-primary download=""}
+[Spanish version (PDF)](cv/Cristhian-Pettico-CV-ES.pdf){.btn .btn-outline-primary download=""}
+:::
+
+## Experience
+
+::: cv-entry
+::: when
+Dec 2021 – Mar 2025
+:::
+::: {}
+### Data Analyst
+::: where
+PYMNTS Intelligence. Buenos Aires, Argentina (Hybrid)
+:::
+- Analyzed survey datasets to identify trends and generate insights for client reports and presentations.
+- Used R and Excel for data manipulation, visualization and statistical analysis.
+- Designed PowerPoint presentations aligned with clients' brand guidelines and the analytical findings.
+- Collaborated with cross-functional teams to ensure the quality and accuracy of survey programming and results.
+- Automated recurring reporting processes with Python and R, reducing preparation time.
+- Contributed to the development of indices to assess companies' financial and digital performance.
+- Applied AI-assisted tools to improve the efficiency of data processing and reporting.
+- Featured report: [Global Money Movement – How Digital Wallets Are Transforming Cross-Border Payments](https://paymentsindustryintelligence.com/wp-content/uploads/2025/02/How-Digital-Wallets-Are-Transforming-Cross-Border-Transactions.pdf).
+:::
+:::
+
+::: cv-entry
+::: when
+May 2016 – Feb 2018
+:::
+::: {}
+### Economic Advisor
+::: where
+Argentine Chamber of Deputies (Honorable Cámara de Diputados de la Nación). Buenos Aires, Argentina (On-site)
+:::
+- Contributed to a national deputy's team by applying technical knowledge in economics to analyze the potential impacts and risks of proposed legislation and economic policies implemented by the government.
+- Monitored economic data at the national and provincial levels.
+:::
+:::
+
+::: cv-entry
+::: when
+Apr 2016 – Oct 2016
+:::
+::: {}
+### Transfer Pricing Analyst
+::: where
+Deloitte Argentina. Buenos Aires, Argentina (On-site)
+:::
+- Prepared transfer pricing reports for multinational clients.
+- Analyzed economic and financial statements to ensure compliance with national regulations.
+:::
+:::
+
+## Education
+
+::: cv-entry
+::: when
+2026
+:::
+::: {}
+### Specialization in Artificial Intelligence (CEIA)
+::: where
+Universidad de Buenos Aires (UBA) – FIUBA
+:::
+Final project: Prediction system for export and import business opportunities
+:::
+:::
+
+::: cv-entry
+::: when
+2017 – 2020
+:::
+::: {}
+### MA in Economics
+::: where
+Universidad Torcuato Di Tella (UTDT)
+:::
+Coursework completed; thesis pending.
+:::
+:::
+
+::: cv-entry
+::: when
+2013 – 2016
+:::
+::: {}
+### BA in Economics
+::: where
+Universidad Argentina de la Empresa (UADE)
+:::
+Thesis: Determinants of the presence of microfinance institutions in Argentina.
+:::
+:::
+
+::: cv-entry
+::: when
+2009 – 2012
+:::
+::: {}
+### BA in International Business
+::: where
+Universidad Argentina de la Empresa (UADE)
+:::
+Thesis: Export of anti-stress blueberry beverages to Peru.
+:::
+:::
+
+## Skills
+
+- **Data Analysis & Tools:** Python, R, SQL, Excel, Stata, Google Analytics.
+- **Visualization & Reporting:** Power BI, Tableau, PowerPoint, Excel dashboards.
+- **Surveys & Research:** Qualtrics, data cleaning, statistical analysis.
+- **Automation & Process Optimization:** Scripting in Python and R to streamline workflows.
+- **Artificial Intelligence:** Large language models (LLMs) such as ChatGPT, Claude and Gemini applied to analysis and reporting.
+- **Collaboration Tools:** Slack, Teams, Monday.
+
+## Languages
+
+Spanish (native), English (C1)

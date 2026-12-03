@@ -1,0 +1,130 @@
+---
+title: "CV"
+description: "Economista con experiencia en análisis de datos e inteligencia artificial aplicada."
+---
+
+<!-- Generated from the CV bank in the job-search app. You can edit it by hand. -->
+
+Economista con más de tres años de experiencia en análisis de datos en PYMNTS, donde transformé datos de encuestas en informes y presentaciones para empresas nacionales e internacionales y contribuí al desarrollo de índices de desempeño financiero y digital. Trabajo con Python, R, SQL y Excel, automatizo reportes recurrentes y aplico modelos de lenguaje (ChatGPT, Claude y Gemini) al procesamiento de datos y la elaboración de reportes. Completé la cursada de la Maestría en Economía de la Universidad Torcuato Di Tella, fui asesor económico en la Cámara de Diputados de la Nación y estoy terminando la Especialización en Inteligencia Artificial de la UBA.
+
+::: btn-row
+[Descargar mi CV (PDF)](../cv/Cristhian-Pettico-CV-ES.pdf){.btn .btn-primary download=""}
+[Versión en inglés (PDF)](../cv/Cristhian-Pettico-CV-EN.pdf){.btn .btn-outline-primary download=""}
+:::
+
+## Experiencia
+
+::: cv-entry
+::: when
+Dic 2021 – Mar 2025
+:::
+::: {}
+### Analista de Datos
+::: where
+PYMNTS Intelligence. Buenos Aires, Argentina (Híbrido)
+:::
+- Analicé conjuntos de datos de encuestas para identificar tendencias y generar insights destinados a informes y presentaciones para clientes.
+- Utilicé R y Excel para la manipulación, visualización y análisis estadístico de datos.
+- Diseñé presentaciones en PowerPoint alineadas con la identidad de marca de los clientes y los hallazgos analíticos.
+- Colaboré de forma interdisciplinaria para asegurar la calidad y precisión de la programación de encuestas y sus resultados.
+- Automaticé procesos de reporte recurrentes con Python y R, reduciendo el tiempo de preparación.
+- Contribuí al desarrollo de índices para evaluar el desempeño financiero y digital de las empresas.
+- Apliqué herramientas asistidas por IA para mejorar la eficiencia del procesamiento de datos y la elaboración de reportes.
+- Informe destacado: [Global Money Movement – Cómo las billeteras digitales están transformando los pagos transfronterizos](https://paymentsindustryintelligence.com/wp-content/uploads/2025/02/How-Digital-Wallets-Are-Transforming-Cross-Border-Transactions.pdf).
+:::
+:::
+
+::: cv-entry
+::: when
+May 2016 – Feb 2018
+:::
+::: {}
+### Asesor económico
+::: where
+Honorable Cámara de Diputados de la Nación. Buenos Aires, Argentina (Presencial)
+:::
+- Colaboré en el equipo de un diputado nacional aplicando conocimientos técnicos en economía para analizar los impactos potenciales y los riesgos de proyectos de ley y políticas económicas implementadas por el gobierno.
+- Monitoreé datos económicos a nivel nacional y provincial.
+:::
+:::
+
+::: cv-entry
+::: when
+Abr 2016 – Oct 2016
+:::
+::: {}
+### Analista de Precios de Transferencia
+::: where
+Deloitte Argentina. Buenos Aires, Argentina (Presencial)
+:::
+- Elaboré informes de precios de transferencia para clientes multinacionales.
+- Analicé estados económicos y financieros para garantizar el cumplimiento de las normativas nacionales.
+:::
+:::
+
+## Formación
+
+::: cv-entry
+::: when
+2026
+:::
+::: {}
+### Especialización en Inteligencia Artificial (CEIA)
+::: where
+Universidad de Buenos Aires (UBA) – FIUBA
+:::
+Proyecto de trabajo final: Sistema de predicción de oportunidades comerciales para exportación e importación
+:::
+:::
+
+::: cv-entry
+::: when
+2017 – 2020
+:::
+::: {}
+### Maestría en Economía
+::: where
+Universidad Torcuato Di Tella (UTDT)
+:::
+Trabajo final: pendiente.
+:::
+:::
+
+::: cv-entry
+::: when
+2013 – 2016
+:::
+::: {}
+### Licenciatura en Economía
+::: where
+Universidad Argentina de la Empresa (UADE)
+:::
+Trabajo final: Determinantes de la presencia de instituciones microfinancieras en Argentina.
+:::
+:::
+
+::: cv-entry
+::: when
+2009 – 2012
+:::
+::: {}
+### Licenciatura en Comercio Internacional
+::: where
+Universidad Argentina de la Empresa (UADE)
+:::
+Trabajo final: Exportación de bebidas de arándanos antiestrés a Perú.
+:::
+:::
+
+## Competencias
+
+- **Análisis de Datos y Herramientas:** Python, R, SQL, Excel, Stata, Google Analytics.
+- **Visualización y Reportes:** Power BI, Tableau, PowerPoint, tableros en Excel.
+- **Encuestas e Investigación:** Qualtrics, limpieza de datos, análisis estadístico.
+- **Automatización y Optimización de Procesos:** Scripting en Python y R para mayor eficiencia de los flujos de trabajo.
+- **Inteligencia Artificial:** Modelos de lenguaje (LLM) como ChatGPT, Claude y Gemini aplicados a análisis y reportes.
+- **Herramientas de Colaboración:** Slack, Teams, Monday.
+
+## Idiomas
+
+Español (nativo), inglés (C1)

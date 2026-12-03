@@ -1,0 +1,154 @@
+---
+title: "Cuánto paga el mercado laboral de IA, y en qué puestos"
+description: "Un análisis exploratorio de 1.500 avisos de empleo en inteligencia artificial y aprendizaje automático de 2025 y 2026: calidad de datos, distribución salarial, puestos, países y modalidad de trabajo."
+date: 2026-03-18
+image: ../../../assets/img/projects/thumb-ai-jobs.jpg
+image-alt: "Diagramas de caja del salario anual por categoría de puesto."
+categories: [Economía, Análisis de datos]
+execute:
+  echo: true
+jupyter: python3
+---
+
+::: project-facts
+<dl><dt>Pregunta</dt><dd>¿Cómo se distribuyen los salarios en empleos de IA y qué se asocia con pagar más?</dd></dl>
+<dl><dt>Datos</dt><dd>1.500 avisos de empleo de inteligencia artificial y aprendizaje automático de 2025 y 2026, con 25 variables cada uno.</dd></dl>
+<dl><dt>Herramientas</dt><dd>Python, pandas, matplotlib, seaborn</dd></dl>
+<dl><dt>Código</dt><dd>[Notebook en GitHub](https://github.com/cristhian-pettico/analisis-eda-ia-jobs)</dd></dl>
+:::
+
+Esta página ejecuta el análisis: abrí cualquier botón "Código" para ver el Python detrás de cada gráfico.
+
+```{python}
+#| label: setup
+import pandas as pd
+import matplotlib.pyplot as plt
+
+INK, SLATE, RIVER, OCHRE, MIST = "#17212b", "#586574", "#1f5f8b", "#b07d25", "#c5d3de"
+plt.rcParams.update({
+    "figure.dpi": 110, "font.size": 11, "axes.edgecolor": SLATE,
+    "axes.labelcolor": SLATE, "xtick.color": SLATE, "ytick.color": SLATE,
+    "axes.spines.top": False, "axes.spines.right": False,
+})
+
+def usd(v):
+    """Formato argentino: USD 180.000"""
+    return f"USD {v:,.0f}".replace(",", ".")
+
+jobs = pd.read_csv("../../../projects/ai-jobs-market/ai_jobs_market_2025_2026.csv")
+salary = jobs["annual_salary_usd"]
+```
+
+## Primero, la calidad de los datos
+
+```{python}
+#| label: quality
+quality = pd.Series({
+    "Filas": len(jobs),
+    "Columnas": jobs.shape[1],
+    "Valores faltantes": int(jobs.isna().sum().sum()),
+    "Filas duplicadas": int(jobs.duplicated().sum()),
+    "Puestos distintos": jobs["job_title"].nunique(),
+    "Países": jobs["country"].nunique(),
+})
+quality.to_frame("Valor")
+```
+
+El archivo está limpio: no tiene faltantes ni duplicados, así que el análisis puede ir directo a las variables.
+
+## Cómo se distribuyen los salarios
+
+```{python}
+#| label: fig-salary
+#| fig-cap: "Salario anual en todos los avisos. La distribución tiene cola a la derecha: un grupo de puestos muy bien pagos lleva la media por encima de la mediana."
+q1, med, q3, mean = salary.quantile(.25), salary.median(), salary.quantile(.75), salary.mean()
+
+fig, ax = plt.subplots(figsize=(8, 3.8))
+ax.hist(salary / 1000, bins=40, color=MIST, edgecolor="white")
+for value, color, style, name in [(med, OCHRE, "-", "Mediana"), (mean, RIVER, "--", "Media")]:
+    ax.axvline(value / 1000, color=color, ls=style, lw=2, label=f"{name}: {usd(value)}")
+ax.axvspan(q1 / 1000, q3 / 1000, color=RIVER, alpha=.07, label="50% central")
+ax.set_xlabel("Salario anual (miles de USD)")
+ax.set_ylabel("Avisos")
+ax.legend(frameon=False)
+plt.show()
+```
+
+```{python}
+#| label: salary-numbers
+#| echo: false
+from IPython.display import Markdown
+Markdown(
+    f"La mitad de los avisos paga entre **{usd(q1)}** y **{usd(q3)}** al año. "
+    f"La mediana es {usd(med)} y la media, {usd(mean)}."
+)
+```
+
+## Qué puestos pagan más
+
+```{python}
+#| label: fig-category
+#| fig-cap: "Salario anual por categoría de puesto, ordenado por mediana. La línea dorada marca cada mediana."
+order = jobs.groupby("job_category")["annual_salary_usd"].median().sort_values().index
+data = [jobs.loc[jobs["job_category"] == c, "annual_salary_usd"] / 1000 for c in order]
+
+fig, ax = plt.subplots(figsize=(8, 5))
+box = ax.boxplot(data, orientation="horizontal", patch_artist=True, widths=.6,
+                 showfliers=False, medianprops={"color": OCHRE, "lw": 2.5})
+for patch in box["boxes"]:
+    patch.set(facecolor=MIST, edgecolor=RIVER)
+ax.set_yticks(range(1, len(order) + 1), order)
+ax.set_xlabel("Salario anual (miles de USD)")
+plt.show()
+```
+
+```{python}
+#| label: top-titles
+top = (jobs.groupby("job_title")["annual_salary_usd"].median()
+           .sort_values(ascending=False).head(5)
+           .map(usd))
+top.rename_axis("Puesto").to_frame("Salario mediano")
+```
+
+## Dónde y cómo se trabaja
+
+```{python}
+#| label: fig-modality
+#| fig-cap: "Proporción de avisos por modalidad de trabajo y salario mediano en cada una."
+mod = jobs.groupby("remote_work")["annual_salary_usd"].agg(["size", "median"])
+mod["share"] = mod["size"] / mod["size"].sum()
+mod = mod.sort_values("share")
+mod.index = mod.index.map({"On-site": "Presencial", "Hybrid": "Híbrido", "Fully Remote": "Remoto"})
+
+fig, ax = plt.subplots(figsize=(8, 2.6))
+ax.barh(mod.index, mod["share"] * 100, color=[MIST, MIST, RIVER])
+for i, (share, m) in enumerate(zip(mod["share"], mod["median"])):
+    ax.text(share * 100 + 1, i, f"{share:.0%} de los avisos, mediana {usd(m)}", va="center", color=INK)
+ax.set_xlim(0, 100)
+ax.set_xlabel("Proporción de avisos (%)")
+plt.show()
+```
+
+La modalidad casi no cambia el salario: la mediana es prácticamente igual en puestos presenciales, híbridos y remotos. Pesan mucho más la seniority y el tipo de puesto.
+
+## Outliers
+
+```{python}
+#| label: outliers
+iqr = q3 - q1
+by_iqr = jobs[(salary < q1 - 1.5 * iqr) | (salary > q3 + 1.5 * iqr)]
+by_sd = jobs[(salary - mean).abs() > 3 * salary.std()]
+pd.Series({"Outliers por rango intercuartil": len(by_iqr),
+           "Outliers por 3 desvíos estándar": len(by_sd)}).to_frame("Avisos")
+```
+
+Las dos reglas no coinciden. El rango intercuartil marca unos pocos salarios muy altos, mientras que la regla del desvío estándar no marca ninguno. Son puestos senior plausibles, no errores, así que los mantuve.
+
+## Qué encontré
+
+- Los datos estaban listos para analizar: sin faltantes ni duplicados.
+- AI Engineering concentra cerca de la mitad de los avisos, y Estados Unidos cerca de un tercio.
+- El salario es asimétrico: la media queda unos USD 15.000 por encima de la mediana.
+- El puesto y la seniority explican el salario mucho mejor que la modalidad: los puestos senior o de liderazgo tienen una mediana de USD 223.000, contra USD 155.000 del resto.
+
+*Trabajo práctico de la Especialización en Inteligencia Artificial, Universidad de Buenos Aires (2026).*

@@ -1,0 +1,49 @@
+---
+title: "Finding a logo in any photo with zero false positives"
+description: "With a classmate, I built a detector that finds a brand's logo in photos of very different size, color and perspective, using classic computer vision and a threshold calibrated against hand-labeled data."
+date: 2026-08-13
+image: ../../assets/img/projects/thumb-logos.jpg
+image-alt: "Supermarket shelf with a box drawn around each detected logo."
+categories: [Computer vision]
+---
+
+::: project-facts
+<dl><dt>Question</dt><dd>Can template matching find every logo in an image, at any scale, without false positives?</dd></dl>
+<dl><dt>Data</dt><dd>Seven course images: product photos, a vintage newspaper ad and a supermarket shelf with 18 logos.</dd></dl>
+<dl><dt>Tools</dt><dd>Python, OpenCV, NumPy</dd></dl>
+<dl><dt>Code</dt><dd>[Notebook on GitHub](https://github.com/cristhian-pettico/vision-computadora)</dd></dl>
+:::
+
+Joint work with Rodolfo Di Chiazza.
+
+## Three problems before writing the detector
+
+Template matching slides a reference image over a photo and scores how well it matches at each position. It copes with position and nothing else, so we first looked at how our images broke that assumption.
+
+1. **The template had a white margin.** Almost 40% of it was blank background, which matched any light, plain area. We cropped it to the lettering.
+2. **The colors were inverted.** The template is red on white; most photos show white on red. The correlation measure we used changes sign when an image is inverted, so taking its absolute value handles both cases in one pass.
+3. **Scale varied a lot.** We measured the logos by hand: from 0.24 to 2.9 times the template width. We searched template widths in geometric steps across that whole range instead of a fixed window around the original size.
+
+![The template before and after removing its white margin.](../../assets/img/projects/logo-template.png){fig-alt="The logo template with and without padding."}
+
+## A threshold set by data, not by eye
+
+We labeled the true position of the logo in every image by hand. That let the code mark each detection as right or wrong on its own, and we placed the threshold halfway between the best wrong score and the worst right one. On this set, that means zero false positives.
+
+In one image the logo is distorted by perspective, which a rigid template cannot absorb. For that case we added a second stage based on SIFT keypoints and a RANSAC homography, used only when the first stage is not confident.
+
+## Many logos in one photo
+
+For the shelf image the detector fixes the scale with the first stage, keeps every position above the threshold, discards boxes without enough red behind them and removes overlapping boxes (non-maximum suppression).
+
+![All 18 complete logos on the shelf found, with no box outside a label and no logo counted twice.](../../assets/img/projects/logo-shelf.png){fig-alt="Supermarket shelf photo with 18 green detection boxes."}
+
+Checked against the hand labels, it found all 18 complete logos with no false detections: 100% precision and 100% coverage. The same pipeline runs unchanged on all seven images.
+
+![One box per logo on every image.](../../assets/img/projects/logo-all.png){fig-alt="Grid of seven images, each with detection boxes."}
+
+## What we learned
+
+The two methods fail in opposite places. Correlation handles inverted colors and repeated patterns, where keypoint matching breaks down; keypoints handle distortion, where correlation fails. Used together, each covers the other's blind spot. The main limit is that the keypoint stage finds only one instance per image.
+
+*Assignment for Computer Vision I, Specialization in Artificial Intelligence, University of Buenos Aires (2026). The images are course material.*

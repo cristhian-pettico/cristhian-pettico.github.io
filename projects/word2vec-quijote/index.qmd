@@ -1,0 +1,59 @@
+---
+title: "Teaching a model to read Don Quixote"
+description: "I trained my own word embeddings on the full text of Don Quixote. Without any outside information, the model rebuilt the novel's episodes, its cast and even its narrative structure."
+date: 2026-09-18
+image: ../../assets/img/projects/thumb-w2v.jpg
+image-alt: "Word neighborhoods in the two-dimensional map of the embeddings."
+categories: [Language models]
+---
+
+::: project-facts
+<dl><dt>Question</dt><dd>What does a word embedding learn from a single book, and where does it fail?</dd></dl>
+<dl><dt>Data</dt><dd>*Don Quixote*, parts one and two, from Project Gutenberg: 10,594 sentences.</dd></dl>
+<dl><dt>Tools</dt><dd>Python, Gensim (Word2Vec), NLTK, scikit-learn (t-SNE)</dd></dl>
+<dl><dt>Code</dt><dd>[Notebook on GitHub](https://github.com/cristhian-pettico/procesamiento-lenguaje-natural)</dd></dl>
+:::
+
+## Why one book
+
+Large language models learn from billions of words, which makes it hard to see what they pick up and why. Training a small model on one novel I know well makes every result easy to check against the text.
+
+## Preparing the text
+
+- Cut the Project Gutenberg header and license, skipped the table of contents and rebuilt the paragraphs that the plain-text file breaks into short lines.
+- Split the text into 10,594 sentences with at least two useful words.
+- Removed function words. They were 54% of the text (381,311 tokens down to 173,650), and with a five-word window they would make every context look alike.
+
+![Left: sentence length. Right: how many words appear only a few times. Words seen fewer than 10 times were left out, because a handful of contexts is not enough for a reliable vector.](../../assets/img/projects/w2v-corpus.png){fig-alt="Histogram of sentence length and bar chart of word frequencies."}
+
+## Training
+
+I chose each setting from what the text looked like rather than using the defaults: Skip-gram because the corpus is small, a minimum of 10 appearances per word (2,780 words remain), a window of five words and 20 passes over the text. The training loss falls sharply in the first three passes and is flat from the fifteenth.
+
+## What the model learned
+
+Near each word, the model places the words that appear in the same scenes. It learns *where things happen*, not dictionary synonyms.
+
+![Zoomed views of six neighborhoods in the 2D map of the embeddings.](../../assets/img/projects/w2v-groups.png){fig-alt="Six scatter plots, each centered on one word with its nearest neighbors labeled."}
+
+- **What Don Quixote mistakes for enemies.** Around *gigantes* (giants) sit *molinos* (windmills), *viento*, *ejércitos* (armies), *frailes* (friars) and *pastores* (shepherds). They are not similar things: they are everything the hero takes for a foe. The model rebuilt the central joke of the book.
+- **The two Dulcineas.** The idealized one (*hermosa*, *señora*) and the real or enchanted one (*labradora*, *fea*, *encantada*), together with *Toboso*.
+- **The governorship.** *Ínsula* sits with *gobierno*, *gobernador*, *consejos*, *refranes* and *médico*: an episode of a few chapters condensed into one area.
+- **Numbers and money.** *Mil*, *escudos*, *reales*, *años*. Nobody told the model what a number is; it groups them because they share contexts in front of things being counted.
+
+The strongest pair is *yelmo* (helmet) with *Mambrino* (0.91 cosine similarity), the helmet Don Quixote believes a barber's basin to be.
+
+![The stories within the story form islands: Cardenio's tale of crossed loves and the captive's tale of Zoraida.](../../assets/img/projects/w2v-islands.png){fig-alt="Two scatter plots centered on Cardenio and Zoraida."}
+
+The interpolated stories form **islands**. Their characters rarely share scenes with Don Quixote and Sancho, so their vectors end up far from the core of the book. The model recovered the novel's structure with no one pointing it out.
+
+## Limits
+
+- Abstract ideas fail. *Amor* gets worse neighbors than *yelmo*, which appears a third as often: a consistent context matters more than frequency.
+- Different forms of the same word end up far apart.
+- The "least similar" words are unrelated words, not opposites.
+- Projecting to two dimensions keeps only about 2 of every 10 nearest neighbors, so the map is a guide, not a measurement.
+
+Next time I would add more text from the same author and period, and lemmatize the words or use fastText so that word forms share information.
+
+*Assignment for Natural Language Processing, Specialization in Artificial Intelligence, University of Buenos Aires (2026). The same repository has an earlier assignment on TF-IDF document similarity and a Naive Bayes classifier for the 20 Newsgroups dataset.*

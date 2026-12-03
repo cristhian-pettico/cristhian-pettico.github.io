@@ -1,0 +1,78 @@
+project:
+  type: website
+  output-dir: _site
+  # Pages that are not part of the website (notes, drafts) go here.
+  render:
+    - "*.qmd"
+    - "projects/**/*.qmd"
+    - "es/**/*.qmd"
+    - "cv/*.qmd"
+  resources:
+    - "assets/"
+
+lang: en
+
+website:
+  title: "Cristhian Pettico"
+  site-url: "https://cristhian-pettico.github.io"
+  description: "Economist and data analyst working with applied AI."
+  favicon: assets/img/favicon.svg
+  open-graph: true
+  page-navigation: false
+  search: false
+  back-to-top-navigation: false
+  # Each menu entry exists twice: one in English and one in Spanish.
+  # styles/theme.scss shows only the entries that match the page's language.
+  navbar:
+    left:
+      - href: projects/index.qmd
+        text: '<span class="l-en">Projects</span>'
+      - href: research.qmd
+        text: '<span class="l-en">Research</span>'
+      - href: cv.qmd
+        text: '<span class="l-en">CV</span>'
+      - href: es/projects/index.qmd
+        text: '<span class="l-es">Proyectos</span>'
+      - href: es/research.qmd
+        text: '<span class="l-es">Investigación</span>'
+      - href: es/cv.qmd
+        text: '<span class="l-es">CV</span>'
+    right:
+      - text: '<span class="l-en" lang="es">Español</span>'
+        href: es/index.qmd
+      - text: '<span class="l-es" lang="en">English</span>'
+        href: index.qmd
+      - icon: github
+        href: https://github.com/cristhian-pettico
+        aria-label: GitHub
+      - icon: linkedin
+        href: https://www.linkedin.com/in/cristhian-pettico-4b19a149
+        aria-label: LinkedIn
+  page-footer:
+    left: |
+      <span class="l-en">Cristhian Pettico, Formosa, Argentina.</span><span class="l-es">Cristhian Pettico, Formosa, Argentina.</span>
+    right: |
+      <span class="l-en">Built with [Quarto](https://quarto.org) and published on GitHub Pages.</span><span class="l-es">Hecho con [Quarto](https://quarto.org) y publicado en GitHub Pages.</span>
+
+format:
+  html:
+    theme:
+      light: [flatly, styles/theme.scss]
+    toc: false
+    smooth-scroll: true
+    link-external-newwindow: true
+    code-fold: true
+    code-tools: false
+    fig-responsive: true
+    include-in-header:
+      - text: |
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    include-after-body:
+      - file: _includes/lang.html
+
+# Code is run once on your computer and the results are saved in _freeze/.
+# GitHub then publishes those saved results without needing Python.
+execute:
+  freeze: auto

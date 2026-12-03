@@ -1,0 +1,59 @@
+---
+title: "Enseñarle a un modelo a leer el Quijote"
+description: "Entrené mis propios embeddings de palabras con el texto completo del Quijote. Sin información externa, el modelo reconstruyó los episodios de la novela, sus personajes y hasta su estructura narrativa."
+date: 2026-09-18
+image: ../../../assets/img/projects/thumb-w2v.jpg
+image-alt: "Vecindarios de palabras en el mapa bidimensional de los embeddings."
+categories: [Modelos de lenguaje]
+---
+
+::: project-facts
+<dl><dt>Pregunta</dt><dd>¿Qué aprende un embedding de palabras a partir de un solo libro, y dónde falla?</dd></dl>
+<dl><dt>Datos</dt><dd>*Don Quijote de la Mancha*, primera y segunda parte, de Project Gutenberg: 10.594 oraciones.</dd></dl>
+<dl><dt>Herramientas</dt><dd>Python, Gensim (Word2Vec), NLTK, scikit-learn (t-SNE)</dd></dl>
+<dl><dt>Código</dt><dd>[Notebook en GitHub](https://github.com/cristhian-pettico/procesamiento-lenguaje-natural)</dd></dl>
+:::
+
+## Por qué un solo libro
+
+Los grandes modelos de lenguaje aprenden de miles de millones de palabras, y eso hace difícil ver qué aprenden y por qué. Entrenar un modelo chico sobre una novela que conozco bien permite contrastar cada resultado con el texto.
+
+## Preparación del texto
+
+- Recorté el encabezado y la licencia de Project Gutenberg, salteé el índice y reconstruí los párrafos que el archivo de texto plano corta en líneas.
+- Separé el texto en 10.594 oraciones con al menos dos palabras útiles.
+- Saqué las palabras funcionales. Eran el 54% del texto (de 381.311 a 173.650 tokens) y, con una ventana de cinco palabras, harían que todos los contextos se parecieran.
+
+![Izquierda: largo de las oraciones. Derecha: cuántas palabras aparecen pocas veces. Las palabras con menos de 10 apariciones quedaron afuera, porque unos pocos contextos no alcanzan para un vector confiable.](../../../assets/img/projects/w2v-corpus.png){fig-alt="Histograma del largo de las oraciones y gráfico de barras de frecuencias de palabras."}
+
+## Entrenamiento
+
+Elegí cada parámetro a partir de cómo era el texto y no por defecto: Skip-gram porque el corpus es chico, un mínimo de 10 apariciones por palabra (quedan 2.780 palabras), ventana de cinco palabras y 20 épocas. La pérdida cae fuerte en las tres primeras épocas y queda plana desde la decimoquinta.
+
+## Qué aprendió el modelo
+
+Cerca de cada palabra, el modelo ubica las palabras que aparecen en las mismas escenas. Aprende *dónde pasan las cosas*, no sinónimos de diccionario.
+
+![Zoom sobre seis vecindarios del mapa 2D de los embeddings.](../../../assets/img/projects/w2v-groups.png){fig-alt="Seis gráficos de dispersión, cada uno centrado en una palabra con sus vecinas más cercanas."}
+
+- **Lo que don Quijote toma por enemigos.** Alrededor de *gigantes* están *molinos*, *viento*, *ejércitos*, *frailes* y *pastores*. No son cosas parecidas entre sí: son todo lo que el protagonista confunde con un rival. El modelo reconstruyó el mecanismo central del libro.
+- **Las dos Dulcineas.** La idealizada (*hermosa*, *señora*) y la real o encantada (*labradora*, *fea*, *encantada*), junto con *Toboso*.
+- **El gobierno de la ínsula.** *Ínsula* aparece con *gobierno*, *gobernador*, *consejos*, *refranes* y *médico*: un episodio de pocos capítulos condensado en una zona.
+- **Números y dinero.** *Mil*, *escudos*, *reales*, *años*. Nadie le dijo al modelo qué es un número: los agrupa porque comparten contexto delante de algo que se cuenta.
+
+El par más fuerte es *yelmo* con *Mambrino* (similitud coseno de 0,91), el yelmo que don Quijote cree ver en una bacía de barbero.
+
+![Las historias intercaladas forman islas: la de los amores cruzados de Cardenio y la del cautivo y Zoraida.](../../../assets/img/projects/w2v-islands.png){fig-alt="Dos gráficos de dispersión centrados en Cardenio y Zoraida."}
+
+Las historias intercaladas forman **islas**. Sus personajes casi no comparten escenas con don Quijote y Sancho, así que sus vectores quedan lejos del núcleo del libro. El modelo recuperó la estructura de la novela sin que nadie se la indicara.
+
+## Límites
+
+- Los conceptos abstractos fallan. *Amor* tiene peores vecinas que *yelmo*, que aparece un tercio de las veces: importa más la consistencia del contexto que la frecuencia.
+- Las distintas formas de una misma palabra quedan lejos entre sí.
+- Las palabras "menos similares" no son antónimos sino palabras sin relación.
+- Al proyectar a dos dimensiones solo se conservan unas 2 de cada 10 vecinas, así que el mapa orienta pero no mide.
+
+La próxima vez sumaría más texto del mismo autor y época, y lematizaría las palabras o usaría fastText para que las distintas formas compartan información.
+
+*Trabajo práctico de Procesamiento de Lenguaje Natural, Especialización en Inteligencia Artificial, Universidad de Buenos Aires (2026). El mismo repositorio tiene un trabajo anterior sobre similitud de documentos con TF-IDF y un clasificador Naive Bayes para el dataset 20 Newsgroups.*

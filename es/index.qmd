@@ -1,0 +1,79 @@
+---
+title: "Cristhian Pettico"
+pagetitle: "Cristhian Pettico | Economista y analista de datos"
+description: "Economista y analista de datos de Argentina. Investigación por encuestas y de mercado, análisis económico e inteligencia artificial aplicada."
+title-block-banner: false
+page-layout: article
+listing:
+  id: featured
+  contents:
+    - ./projects/retail-prices/index.qmd
+    - ./projects/word2vec-quijote/index.qmd
+    - ./projects/job-search-app/index.qmd
+  sort: false
+  type: default
+  image-height: 160px
+  fields: [image, title, description, categories]
+---
+
+```{=html}
+<style>#title-block-header { display: none; }</style>
+```
+
+::: hero
+::: hero-name
+Cristhian Pettico
+:::
+
+::: hero-line
+Economista y analista de datos. Convierto datos de encuestas, precios y mercados en respuestas claras, y uso inteligencia artificial para llegar más rápido.
+:::
+
+::: btn-row
+[Ver mis proyectos](projects/index.qmd){.btn .btn-primary}
+[Leer mi CV](cv.qmd){.btn .btn-outline-primary}
+[Escribirme](mailto:cristhian.pettico@gmail.com){.btn .btn-outline-primary}
+:::
+:::
+
+::: hero-chart
+![](../assets/img/hero-salaries.svg){fig-alt="Histograma de los salarios anuales de 1.500 avisos de empleo en inteligencia artificial. Se destaca la barra que contiene la mediana, USD 180.000."}
+:::
+
+::: hero-chart-note
+Salarios anuales de 1.500 avisos de empleo en inteligencia artificial de 2025 y 2026. La barra dorada contiene la mediana, USD 180.000. Sale de mi [análisis del mercado laboral de IA](projects/ai-jobs-market/index.qmd).
+:::
+
+## En qué trabajo
+
+::: lines
+::: {}
+### Datos e insights
+Más de tres años en PYMNTS Intelligence analizando encuestas a consumidores y empresas para informes de clientes, con R, Python y Excel.
+:::
+
+::: {}
+### Investigación económica
+Posgrado en Economía en la Universidad Torcuato Di Tella, asesor económico en la Cámara de Diputados de la Nación e índices de desempeño de empresas.
+:::
+
+::: {}
+### Inteligencia artificial aplicada
+Especialización en Inteligencia Artificial en la Universidad de Buenos Aires: aprendizaje automático, modelos de lenguaje y visión por computadora.
+:::
+:::
+
+## Proyectos destacados
+
+::: {#featured}
+:::
+
+[Todos los proyectos](projects/index.qmd)
+
+::: now
+**Ahora mismo** estoy terminando el proyecto final de la especialización en IA: un sistema que predice oportunidades comerciales para exportadores e importadores. Busco puestos semi senior en análisis de datos, investigación de mercado y económica, e inteligencia artificial aplicada, en modalidad remota o en cualquier ciudad de Argentina.
+:::
+
+## Contacto
+
+La forma más rápida de contactarme es por correo a [cristhian.pettico@gmail.com](mailto:cristhian.pettico@gmail.com). También estoy en [LinkedIn](https://www.linkedin.com/in/cristhian-pettico-4b19a149) y [GitHub](https://github.com/cristhian-pettico).

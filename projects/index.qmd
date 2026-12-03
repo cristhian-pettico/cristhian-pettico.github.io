@@ -1,0 +1,12 @@
+---
+title: "Projects"
+description: "Analyses and tools I have built, from Argentine retail prices to language models. Each page explains the question, the data, the method and what I found."
+listing:
+  contents: "*/index.qmd"
+  type: default
+  sort: "date desc"
+  categories: true
+  image-height: 170px
+  date-format: "MMMM YYYY"
+  fields: [image, date, title, description, categories]
+---

@@ -1,0 +1,197 @@
+/*-- scss:defaults --*/
+
+// Palette
+$paper: #ffffff;
+$mist: #eef2f5;
+$ink: #17212b;
+$slate: #586574;
+$river: #1f5f8b;   // main accent: links, buttons
+$ochre: #b07d25;   // used only to highlight one value in charts
+
+$body-bg: $paper;
+$body-color: $ink;
+$link-color: $river;
+$primary: $river;
+$secondary: $slate;
+
+$font-family-sans-serif: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+$headings-font-family: "Newsreader", Georgia, serif;
+$headings-font-weight: 500;
+$headings-color: $ink;
+$font-size-root: 17px;
+$line-height-base: 1.6;
+
+$navbar-bg: $paper;
+$navbar-fg: $ink;
+$navbar-hl: $river;
+$footer-bg: $paper;
+$footer-fg: $slate;
+
+$border-radius: 4px;
+$code-block-bg: $mist;
+
+/*-- scss:rules --*/
+
+// Show only the text that matches the page language.
+html[lang^="es"] .l-en,
+html[lang^="en"] .l-es { display: none !important; }
+html[lang^="es"] .navbar .nav-item:has(.l-en),
+html[lang^="en"] .navbar .nav-item:has(.l-es) { display: none; }
+
+body { -webkit-font-smoothing: antialiased; }
+
+h1, h2, h3, .title { letter-spacing: -0.01em; }
+h2 { margin-top: 2.6rem; font-size: 1.75rem; border-bottom: none; }
+h3 { font-size: 1.3rem; }
+p, li { max-width: 68ch; }
+
+.navbar {
+  border-bottom: 1px solid $mist;
+  .navbar-brand .navbar-title {
+    font-family: $headings-font-family;
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+  .nav-link { font-size: 0.95rem; }
+  .nav-link.active { color: $river !important; }
+}
+
+.nav-footer { border-top: 1px solid $mist; font-size: 0.85rem; }
+
+// ---------- Home ----------
+.hero {
+  padding: 3.5rem 0 1rem;
+  .hero-name {
+    font-family: $headings-font-family;
+    font-weight: 500;
+    font-size: clamp(2.8rem, 7vw, 4.6rem);
+    line-height: 1.02;
+    margin: 0 0 1.2rem;
+    letter-spacing: -0.02em;
+  }
+  .hero-line {
+    font-family: $headings-font-family;
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    line-height: 1.35;
+    color: $slate;
+    max-width: 34ch;
+    margin-bottom: 1.6rem;
+  }
+}
+
+// The distribution strip under the hero is a real chart from one of the projects.
+.hero-chart {
+  margin: 2.2rem 0 0.4rem;
+  svg { width: 100%; height: auto; display: block; }
+}
+.hero-chart-note {
+  font-size: 0.82rem;
+  color: $slate;
+  margin-bottom: 2.5rem;
+}
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 1rem; }
+.btn-row .btn { padding: 0.5rem 1.1rem; font-weight: 500; }
+.btn-outline-primary { border-width: 1.5px; }
+
+// Three lines of work, presented as a plain list with a left rule.
+.lines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.8rem;
+  margin: 1.2rem 0 1rem;
+  > div {
+    border-left: 3px solid $river;
+    padding-left: 1rem;
+  }
+  h3 { margin: 0 0 0.4rem; font-size: 1.2rem; }
+  p { margin: 0; color: $slate; font-size: 0.95rem; }
+}
+
+.now {
+  background: $mist;
+  padding: 1.4rem 1.6rem;
+  border-radius: $border-radius;
+  margin: 1.5rem 0;
+  p:last-child { margin-bottom: 0; }
+}
+
+// ---------- Project listings ----------
+.quarto-listing-default .quarto-post {
+  border-bottom: 1px solid $mist;
+  padding-bottom: 1.6rem;
+  margin-bottom: 1.6rem;
+  .thumbnail img, .thumbnail .listing-item-img-placeholder {
+    border: 1px solid $mist;
+    border-radius: $border-radius;
+    object-fit: cover;
+  }
+  h3.listing-title { font-size: 1.35rem; margin-top: 0; }
+  .listing-description { color: $ink; }
+}
+#listing-featured .metadata { display: none; }
+.listing-categories .listing-category,
+.quarto-category {
+  font-size: 0.78rem;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  border-radius: 2px;
+  color: $slate;
+  border-color: #cdd5dc;
+}
+
+// ---------- Project pages ----------
+.project-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem 1.5rem;
+  border-top: 1px solid $mist;
+  border-bottom: 1px solid $mist;
+  padding: 1rem 0;
+  margin: 0.5rem 0 2rem;
+  font-size: 0.92rem;
+  dt { font-weight: 600; color: $slate; font-size: 0.8rem; margin-bottom: 0.15rem; }
+  dd { margin: 0; }
+}
+.figure-caption, figcaption { color: $slate; font-size: 0.85rem; }
+.quarto-figure img { border-radius: $border-radius; }
+
+// ---------- CV and publications ----------
+.cv-entry {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 0.2rem 1.5rem;
+  margin-bottom: 1.6rem;
+  .when { color: $slate; font-size: 0.9rem; padding-top: 0.2rem; }
+  h3 { margin: 0; font-size: 1.15rem; }
+  .where { color: $slate; margin-bottom: 0.4rem; }
+  ul { padding-left: 1.1rem; margin-bottom: 0; }
+  @media (max-width: 640px) { grid-template-columns: 1fr; }
+}
+
+.cv-downloads > p, .cv-downloads > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+  max-width: none;
+}
+.cv-downloads a {
+  display: block;
+  border: 1.5px solid #cdd5dc;
+  border-radius: $border-radius;
+  padding: 0.9rem 1rem;
+  text-decoration: none;
+  color: $ink;
+  &:hover, &:focus-visible { border-color: $river; }
+  strong { display: block; font-family: $headings-font-family; font-size: 1.15rem; font-weight: 500; color: $river; }
+  span { display: block; color: $slate; font-size: 0.88rem; margin-top: 0.2rem; }
+}
+
+.quarto-title-meta-heading { text-transform: none !important; letter-spacing: 0 !important; }
+
+a:focus-visible, .btn:focus-visible { outline: 2px solid $river; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

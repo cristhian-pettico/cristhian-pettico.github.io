@@ -1,0 +1,36 @@
+---
+title: "Un asistente con IA para mi propia búsqueda laboral"
+description: "Diseñé una app web que guarda mi CV como un banco de logros, lee cada aviso, evalúa el ajuste y redacta un CV adaptado, una carta y la preparación de la entrevista, en español o en inglés."
+date: 2026-12-02
+image: ../../../assets/img/projects/thumb-job-app-es.svg
+image-alt: "Diagrama: un aviso de empleo pasa por un análisis de ajuste que produce un CV adaptado, una carta y la preparación de la entrevista, todo con seguimiento en un solo lugar."
+categories: [Modelos de lenguaje, Diseño de producto]
+---
+
+::: project-facts
+<dl><dt>Problema</dt><dd>Adaptar el CV y la carta a cada aviso lleva horas, y es fácil perder el rastro de las postulaciones.</dd></dl>
+<dl><dt>Qué hace</dt><dd>Análisis de ajuste, CV y carta adaptados, preparación de entrevista, exportación a PDF y seguimiento de postulaciones.</dd></dl>
+<dl><dt>Hecha con</dt><dd>HTML y JavaScript, un modelo de lenguaje (Claude), jsPDF</dd></dl>
+<dl><dt>Estado</dt><dd>En uso desde diciembre de 2026. El código es privado porque contiene mis datos personales.</dd></dl>
+:::
+
+![Cómo avanza un aviso dentro de la app.](../../../assets/img/projects/thumb-job-app-es.svg){fig-alt="Diagrama de flujo desde el aviso de empleo al análisis de ajuste, luego al CV adaptado, la carta y la entrevista, y por último al seguimiento."}
+
+## Por qué la hice
+
+Mi perfil combina economía, análisis de datos e inteligencia artificial, y cada aviso pone el peso en un lugar distinto: algunos buscan un economista, otros un analista de datos o alguien que trabaje con IA. Cada uno merece un CV que empiece por lo que pide y una carta que le responda. Hacerlo a mano me dejaba menos tiempo para buscar buenos avisos.
+
+## Cómo funciona
+
+- **Un banco de logros en lugar de un CV.** Cada logro se guarda una vez y se etiqueta con los tipos de puesto a los que aporta, así la app puede elegir y ordenar los más relevantes para cada aviso.
+- **Bilingüe desde el diseño.** Cada texto tiene su versión en inglés, así que el mismo CV sale en cualquiera de los dos idiomas. Un botón completa solo las traducciones que faltan.
+- **Análisis de ajuste.** Para cada aviso guardado, el modelo compara los requisitos con mi banco y lista qué está cubierto y qué no.
+- **Documentos adaptados.** Redacta un CV y una carta para ese aviso usando solo hechos que ya están en mi banco, y lista los requisitos que no pudo cubrir para que yo decida qué hacer.
+- **Preparación de entrevista.** Preguntas probables con notas sobre cómo responderlas desde mi propia experiencia.
+- **Seguimiento.** Cada postulación pasa por guardada, postulada, entrevista, oferta y cerrada, con fechas, contactos y recordatorios, más un tablero simple.
+
+## Qué aprendí
+
+Lo difícil no fue que el modelo escribiera, sino definir lo que nunca debe hacer: inventar experiencia, cambiar fechas u omitir condiciones de un aviso. Guardar cada hecho en un banco estructurado, y dejar que el modelo solo elija y reformule a partir de él, es lo que hace confiable el resultado.
+
+Diseñé la app y la construí trabajando con Claude como asistente de programación, que es también como encaro hoy el trabajo con datos: defino el problema, las reglas y los controles, y uso la IA para avanzar más rápido en el resto.

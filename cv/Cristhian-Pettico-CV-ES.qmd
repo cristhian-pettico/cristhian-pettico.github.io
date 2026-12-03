@@ -1,0 +1,101 @@
+---
+lang: es
+format:
+  typst:
+    papersize: a4
+    margin: {x: 1.6cm, y: 1.2cm}
+    mainfont: "Public Sans"
+    fontsize: 9pt
+    font-paths: [fonts]
+    output-file: Cristhian-Pettico-CV-ES.pdf
+    include-in-header: _cv-style.typ
+---
+
+<!-- This file is generated from the CV bank in the job-search app. Edit the text here; the PDF is rebuilt when the site is published. -->
+
+```{=typst}
+#set document(title: "Cristhian Pettico | Economista | Análisis de datos e inteligencia artificial", author: "Cristhian Pettico")
+#show: cvstyle
+#cvheader("Cristhian Pettico", "Economista | Análisis de datos e inteligencia artificial", (
+  "Formosa, Argentina",
+  link("mailto:cristhian.pettico@gmail.com")[cristhian.pettico\@gmail.com],
+  link("https://www.linkedin.com/in/cristhian-pettico-4b19a149")[LinkedIn],
+  link("https://github.com/cristhian-pettico")[GitHub],
+  link("https://cristhian-pettico.github.io/es/")[cristhian-pettico.github.io/es/],
+))
+```
+
+## Perfil
+
+Economista con más de tres años de experiencia en análisis de datos en PYMNTS, donde transformé datos de encuestas en informes y presentaciones para empresas nacionales e internacionales y contribuí al desarrollo de índices de desempeño financiero y digital. Trabajo con Python, R, SQL y Excel, automatizo reportes recurrentes y aplico modelos de lenguaje (ChatGPT, Claude y Gemini) al procesamiento de datos y la elaboración de reportes. Completé la cursada de la Maestría en Economía de la Universidad Torcuato Di Tella, fui asesor económico en la Cámara de Diputados de la Nación y estoy terminando la Especialización en Inteligencia Artificial de la UBA.
+
+## Experiencia
+
+```{=typst}
+#entry("Analista de Datos", "PYMNTS", "Buenos Aires, Argentina (Híbrido)", "Dic 2021 – Mar 2025")
+```
+
+- Analicé conjuntos de datos de encuestas para identificar tendencias y generar insights destinados a informes y presentaciones para clientes.
+- Utilicé R y Excel para la manipulación, visualización y análisis estadístico de datos.
+- Diseñé presentaciones en PowerPoint alineadas con la identidad de marca de los clientes y los hallazgos analíticos.
+- Colaboré de forma interdisciplinaria para asegurar la calidad y precisión de la programación de encuestas y sus resultados.
+- Automaticé procesos de reporte recurrentes con Python y R, reduciendo el tiempo de preparación.
+- Contribuí al desarrollo de índices para evaluar el desempeño financiero y digital de las empresas.
+- Apliqué herramientas asistidas por IA para mejorar la eficiencia del procesamiento de datos y la elaboración de reportes.
+- Informe destacado: [Global Money Movement – Cómo las billeteras digitales están transformando los pagos transfronterizos](https://paymentsindustryintelligence.com/wp-content/uploads/2025/02/How-Digital-Wallets-Are-Transforming-Cross-Border-Transactions.pdf).
+
+```{=typst}
+#entry("Asesor económico", "Honorable Cámara de Diputados de la Nación", "Buenos Aires, Argentina (Presencial)", "May 2016 – Feb 2018")
+```
+
+- Colaboré en el equipo de un diputado nacional aplicando conocimientos técnicos en economía para analizar los impactos potenciales y los riesgos de proyectos de ley y políticas económicas implementadas por el gobierno.
+- Monitoreé datos económicos a nivel nacional y provincial.
+
+```{=typst}
+#entry("Analista de Precios de Transferencia", "Deloitte Argentina", "Buenos Aires, Argentina (Presencial)", "Abr 2016 – Oct 2016")
+```
+
+- Elaboré informes de precios de transferencia para clientes multinacionales.
+- Analicé estados económicos y financieros para garantizar el cumplimiento de las normativas nacionales.
+
+## Proyectos seleccionados
+
+- **Diferencias de precios minoristas en Argentina.** Limpié y uní un día de la base oficial de precios SEPA (millones de registros) y modelé cuánto de la diferencia de precio de un mismo producto depende de la cadena, la provincia y el tipo de comercio. [cristhian-pettico.github.io/es/projects/retail-prices/](https://cristhian-pettico.github.io/es/projects/retail-prices/)
+- **Embeddings de palabras para el Quijote.** Entrené Word2Vec sobre la novela completa y mostré que el modelo recupera sus episodios y su estructura narrativa. [cristhian-pettico.github.io/es/projects/word2vec-quijote/](https://cristhian-pettico.github.io/es/projects/word2vec-quijote/)
+- **Asistente de búsqueda laboral con IA.** App web que evalúa el ajuste con cada aviso y redacta un CV adaptado, una carta y la preparación de entrevista con un modelo de lenguaje. [cristhian-pettico.github.io/es/projects/job-search-app/](https://cristhian-pettico.github.io/es/projects/job-search-app/)
+
+## Formación
+
+```{=typst}
+#entry("Especialización en Inteligencia Artificial (CEIA)", "Universidad de Buenos Aires (UBA) – FIUBA", "", "2026")
+```
+
+Proyecto de trabajo final: Sistema de predicción de oportunidades comerciales para exportación e importación
+
+```{=typst}
+#entry("Maestría en Economía", "Universidad Torcuato Di Tella (UTDT)", "", "2017 – 2020")
+```
+
+Trabajo final: pendiente.
+
+```{=typst}
+#entry("Licenciatura en Economía", "Universidad Argentina de la Empresa (UADE)", "", "2013 – 2016")
+```
+
+Trabajo final: Determinantes de la presencia de instituciones microfinancieras en Argentina.
+
+```{=typst}
+#entry("Licenciatura en Comercio Internacional", "Universidad Argentina de la Empresa (UADE)", "", "2009 – 2012")
+```
+
+Trabajo final: Exportación de bebidas de arándanos antiestrés a Perú.
+
+## Competencias
+
+- **Análisis de Datos y Herramientas:** Python, R, SQL, Excel, Stata, Google Analytics.
+- **Visualización y Reportes:** Power BI, Tableau, PowerPoint, tableros en Excel.
+- **Encuestas e Investigación:** Qualtrics, limpieza de datos, análisis estadístico.
+- **Automatización y Optimización de Procesos:** Scripting en Python y R para mayor eficiencia de los flujos de trabajo.
+- **Inteligencia Artificial:** Modelos de lenguaje (LLM) como ChatGPT, Claude y Gemini aplicados a análisis y reportes.
+- **Herramientas de Colaboración:** Slack, Teams, Monday.
+- **Idiomas:** Español (nativo), inglés (C1)

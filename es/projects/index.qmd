@@ -1,0 +1,12 @@
+---
+title: "Proyectos"
+description: "Análisis y herramientas que construí, desde precios minoristas en Argentina hasta modelos de lenguaje. Cada página explica la pregunta, los datos, el método y lo que encontré."
+listing:
+  contents: "*/index.qmd"
+  type: default
+  sort: "date desc"
+  categories: true
+  image-height: 170px
+  date-format: "MMMM YYYY"
+  fields: [image, date, title, description, categories]
+---

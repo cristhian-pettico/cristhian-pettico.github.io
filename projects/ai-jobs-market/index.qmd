@@ -1,0 +1,148 @@
+---
+title: "What the AI job market pays, and for which roles"
+description: "An exploratory analysis of 1,500 AI and machine learning job postings from 2025 and 2026: data quality, salary distribution, roles, countries and work modality."
+date: 2026-03-18
+image: ../../assets/img/projects/thumb-ai-jobs.jpg
+image-alt: "Box plots of annual salary by job category."
+categories: [Economics, Data analysis]
+execute:
+  echo: true
+jupyter: python3
+---
+
+::: project-facts
+<dl><dt>Question</dt><dd>How are salaries in AI jobs distributed, and what is associated with higher pay?</dd></dl>
+<dl><dt>Data</dt><dd>1,500 job postings for AI and machine learning roles in 2025 and 2026, with 25 variables each.</dd></dl>
+<dl><dt>Tools</dt><dd>Python, pandas, matplotlib, seaborn</dd></dl>
+<dl><dt>Code</dt><dd>[Notebook on GitHub](https://github.com/cristhian-pettico/analisis-eda-ia-jobs)</dd></dl>
+:::
+
+This page runs the analysis itself: open any "Code" button to see the Python behind each chart.
+
+```{python}
+#| label: setup
+import pandas as pd
+import matplotlib.pyplot as plt
+
+INK, SLATE, RIVER, OCHRE, MIST = "#17212b", "#586574", "#1f5f8b", "#b07d25", "#c5d3de"
+plt.rcParams.update({
+    "figure.dpi": 110, "font.size": 11, "axes.edgecolor": SLATE,
+    "axes.labelcolor": SLATE, "xtick.color": SLATE, "ytick.color": SLATE,
+    "axes.spines.top": False, "axes.spines.right": False,
+})
+
+jobs = pd.read_csv("ai_jobs_market_2025_2026.csv")
+salary = jobs["annual_salary_usd"]
+```
+
+## Data quality first
+
+```{python}
+#| label: quality
+quality = pd.Series({
+    "Rows": len(jobs),
+    "Columns": jobs.shape[1],
+    "Missing values": int(jobs.isna().sum().sum()),
+    "Duplicate rows": int(jobs.duplicated().sum()),
+    "Job titles": jobs["job_title"].nunique(),
+    "Countries": jobs["country"].nunique(),
+})
+quality.to_frame("Value")
+```
+
+The file is clean: no missing values and no duplicates, so the analysis can go straight to the variables.
+
+## How salaries are distributed
+
+```{python}
+#| label: fig-salary
+#| fig-cap: "Annual salary across all postings. The distribution leans right: a group of very well paid roles pulls the mean above the median."
+q1, med, q3, mean = salary.quantile(.25), salary.median(), salary.quantile(.75), salary.mean()
+
+fig, ax = plt.subplots(figsize=(8, 3.8))
+ax.hist(salary / 1000, bins=40, color=MIST, edgecolor="white")
+for value, color, style, name in [(med, OCHRE, "-", "Median"), (mean, RIVER, "--", "Mean")]:
+    ax.axvline(value / 1000, color=color, ls=style, lw=2, label=f"{name}: USD {value:,.0f}")
+ax.axvspan(q1 / 1000, q3 / 1000, color=RIVER, alpha=.07, label="Middle 50%")
+ax.set_xlabel("Annual salary (USD thousands)")
+ax.set_ylabel("Postings")
+ax.legend(frameon=False)
+plt.show()
+```
+
+```{python}
+#| label: salary-numbers
+#| echo: false
+from IPython.display import Markdown
+Markdown(
+    f"Half of the postings pay between **USD {q1:,.0f}** and **USD {q3:,.0f}** a year. "
+    f"The median is USD {med:,.0f} and the mean is USD {mean:,.0f}."
+)
+```
+
+## Which roles pay more
+
+```{python}
+#| label: fig-category
+#| fig-cap: "Annual salary by job category, ordered by median. The gold line marks each median."
+order = jobs.groupby("job_category")["annual_salary_usd"].median().sort_values().index
+data = [jobs.loc[jobs["job_category"] == c, "annual_salary_usd"] / 1000 for c in order]
+
+fig, ax = plt.subplots(figsize=(8, 5))
+box = ax.boxplot(data, orientation="horizontal", patch_artist=True, widths=.6,
+                 showfliers=False, medianprops={"color": OCHRE, "lw": 2.5})
+for patch in box["boxes"]:
+    patch.set(facecolor=MIST, edgecolor=RIVER)
+ax.set_yticks(range(1, len(order) + 1), order)
+ax.set_xlabel("Annual salary (USD thousands)")
+plt.show()
+```
+
+```{python}
+#| label: top-titles
+top = (jobs.groupby("job_title")["annual_salary_usd"].median()
+           .sort_values(ascending=False).head(5).map("USD {:,.0f}".format))
+top.rename_axis("Job title").to_frame("Median salary")
+```
+
+## Where and how people work
+
+```{python}
+#| label: fig-modality
+#| fig-cap: "Share of postings by work modality, and the median salary in each one."
+mod = jobs.groupby("remote_work")["annual_salary_usd"].agg(["size", "median"])
+mod["share"] = mod["size"] / mod["size"].sum()
+mod = mod.sort_values("share")
+
+fig, ax = plt.subplots(figsize=(8, 2.6))
+ax.barh(mod.index, mod["share"] * 100, color=[MIST, MIST, RIVER])
+for i, (share, m) in enumerate(zip(mod["share"], mod["median"])):
+    ax.text(share * 100 + 1, i, f"{share:.0%} of postings, median USD {m:,.0f}", va="center", color=INK)
+ax.set_xlim(0, 100)
+ax.set_xlabel("Share of postings (%)")
+plt.show()
+```
+
+Modality barely changes pay: the median is almost the same for on-site, hybrid and fully remote roles. Seniority and the type of role matter far more.
+
+## Outliers
+
+```{python}
+#| label: outliers
+iqr = q3 - q1
+by_iqr = jobs[(salary < q1 - 1.5 * iqr) | (salary > q3 + 1.5 * iqr)]
+by_sd = jobs[(salary - mean).abs() > 3 * salary.std()]
+pd.Series({"Outliers by interquartile range": len(by_iqr),
+           "Outliers by 3 standard deviations": len(by_sd)}).to_frame("Postings")
+```
+
+The two rules disagree. The interquartile range flags a handful of very high salaries, while the standard deviation rule flags none. These postings are plausible senior roles rather than errors, so I kept them.
+
+## What I found
+
+- The data was ready to analyze: no gaps and no duplicates.
+- AI Engineering accounts for about half of all postings, and the United States for about a third.
+- Pay is skewed: the mean sits about USD 15,000 above the median.
+- Role and seniority explain pay much better than whether the job is remote: senior and lead roles have a median of USD 223,000, against USD 155,000 for the rest.
+
+*Course assignment for the Specialization in Artificial Intelligence, University of Buenos Aires (2026).*

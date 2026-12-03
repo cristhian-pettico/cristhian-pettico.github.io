@@ -1,0 +1,66 @@
+---
+title: "Por qué el mismo producto cuesta más en un supermercado que en otro"
+description: "Limpié y uní un día de la base oficial de precios minoristas de Argentina para medir cuánto cambia el precio de un mismo producto según la cadena, la provincia y el tipo de comercio."
+date: 2026-04-14
+image: ../../../assets/img/projects/thumb-prices.jpg
+image-alt: "Mapa de calor con la proporción de precios de cada cadena que cae en cada decil de precios."
+categories: [Economía, Análisis de datos]
+---
+
+::: project-facts
+<dl><dt>Pregunta</dt><dd>¿Cuánto de la diferencia de precio de un mismo producto se explica por la cadena, la provincia y el tipo de comercio?</dd></dl>
+<dl><dt>Datos</dt><dd>SEPA (Precios Claros), la base oficial de precios minoristas de Argentina: más de 70.000 productos y unos 12 millones de registros por día.</dd></dl>
+<dl><dt>Herramientas</dt><dd>Python, pandas, scikit-learn</dd></dl>
+<dl><dt>Código</dt><dd>[Notebook en GitHub](https://github.com/cristhian-pettico/TP-Datos)</dd></dl>
+:::
+
+## La pregunta
+
+En Argentina los precios cambian rápido, y el mismo artículo puede tener precios muy distintos según dónde se compre. Quería una base limpia que respondiera una pregunta económica simple: si comparo cada producto solo consigo mismo, ¿cuánto de su diferencia de precio viene de la cadena, de la provincia y del formato del comercio?
+
+## Preparación de los datos
+
+SEPA publica un archivo comprimido por día con tres tablas: productos, sucursales y comercios. Trabajé con el jueves, el día con mayor cobertura (20 comercios informando).
+
+![Cantidad de comercios que informaron precios cada día de la semana. El jueves tiene la mayor cobertura.](../../../assets/img/projects/prices-coverage-es.png){fig-alt="Gráfico de barras de comercios que informan por día, con el jueves como máximo en 20."}
+
+La mayor parte del trabajo fue lograr que las tres tablas encajaran:
+
+- **Diagnóstico de los archivos.** Escribí funciones para leer cada archivo dentro de los zip y marcar los que tenían filas rotas o problemas de codificación.
+- **Completar faltantes.** Limpié los nombres de marca y completé las marcas faltantes con la más frecuente para el mismo producto. También normalicé calle, localidad, provincia, código postal y horarios de las sucursales.
+- **Unificación.** Armé claves compuestas (comercio + bandera + sucursal) para unir las tablas. Cerca del 0,39% de las filas de productos no tenía sucursal asociada y se eliminó.
+- **Train y test.** Separé los datos 80/20 e hice toda la limpieza específica del precio solo sobre el conjunto de entrenamiento.
+
+## Precios desactualizados
+
+Los precios iguales a cero o menores a $600 se trataron como errores. El problema más difícil eran los precios que parecen válidos pero están desactualizados. Para encontrarlos ubiqué cada precio en deciles nacionales y miré cómo se distribuían los precios de cada comercio.
+
+![Proporción de los precios de cada comercio que cae en cada decil nacional de precios. Los comercios de arriba concentran sus precios en los deciles más baratos.](../../../assets/img/projects/prices-heatmap.png){fig-alt="Mapa de calor con comercios en filas y deciles de precio en columnas."}
+
+Dos comercios se destacaban. Uno era un autoservicio cuyos precios bajos coincidían con presentaciones más chicas, así que lo mantuve. El otro era un supermercado de Misiones con precios muy por debajo de lo que cobraban otras cadenas por los mismos artículos. Para ese comercio comparé cada producto con su precio mediano en el resto y descarté los precios menores al 70% de esa mediana.
+
+![Precios de un producto en distintos comercios. La mayoría se concentra en una franja; algunos valores quedan muy por debajo.](../../../assets/img/projects/prices-product.png){fig-alt="Dispersión de precios de un producto por comercio."}
+
+## Cómo medí la diferencia
+
+Para comparar productos de $500 con productos de $50.000, la variable objetivo es la diferencia logarítmica entre cada precio y el precio promedio del mismo producto:
+
+$$
+y_{ij} = \log(p_{ij}) - \log(\bar{p}_j)
+$$
+
+donde $p_{ij}$ es el precio del producto $j$ en la sucursal $i$. Solo usé productos vendidos en cinco o más sucursales, para que cada promedio sea estable.
+
+![Distribución de la diferencia logarítmica de precios. La mayoría de los precios está a pocos puntos porcentuales del promedio del producto.](../../../assets/img/projects/prices-target.png){fig-alt="Histograma de la diferencia logarítmica centrado en cero."}
+
+## Primer modelo
+
+Una regresión lineal con la cadena, la provincia y el tipo de sucursal como variables dummy explica cerca del 11% de la variación (R² dentro de la muestra de 0,108). El modelo capta una señal real, pero la mayor parte de la diferencia entre precios viene de otro lado. Es una buena línea de base, no una respuesta final.
+
+## Qué haría después
+
+- Revisar si todos los comercios tienen precios desactualizados, no solo el que se destacó.
+- Evaluar el modelo sobre el 20% reservado para test.
+- Pasar la codificación a un pipeline de scikit-learn para aplicar los mismos pasos a datos nuevos.
+
+*Trabajo práctico de Análisis de Datos, Especialización en Inteligencia Artificial, Universidad de Buenos Aires (2026).*
