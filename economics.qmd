@@ -4,7 +4,7 @@ description: "Short analyses where I use economics to answer concrete questions 
 page-layout: article
 listing:
   id: econ
-  contents: "economics/*/index.qmd"
+  contents: "/economics/*/index.qmd"
   type: grid
   grid-columns: 3
   image-height: 170px
