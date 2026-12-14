@@ -3,7 +3,7 @@ title: "Resume"
 pagetitle: "Cristhian Pettico | Resume"
 ---
 
-<!-- Generated from the CV bank in the job-search app. You can edit it by hand. -->
+<!-- Generated from my CV notes. You can edit it by hand. -->
 
 Economist with more than three years of experience in data analysis at PYMNTS, where I turned survey data into reports and presentations for domestic and international companies and contributed to indices of companies' financial and digital performance. I work with Python, R, SQL and Excel, automate recurring reports, and apply large language models (ChatGPT, Claude and Gemini) to data processing and reporting. I completed the coursework of the MA in Economics at Universidad Torcuato Di Tella, was an economic advisor at Argentina's Chamber of Deputies, and am completing the Specialization in Artificial Intelligence at the University of Buenos Aires.
 
@@ -25,7 +25,11 @@ Economist with more than three years of experience in data analysis at PYMNTS, w
 Spanish (native), English (C1)
 
 
-## Experience
+## Selected experience
+
+::: cv-note
+These are the roles most relevant to the work I am looking for now, not my full work history. You can see the complete list on [LinkedIn](https://www.linkedin.com/in/cristhian-pettico-4b19a149), and I am happy to share it on request.
+:::
 
 ::: cv-entry
 ::: when
@@ -86,7 +90,7 @@ Deloitte Argentina. Buenos Aires, Argentina (On-site)
 ::: where
 Universidad de Buenos Aires (UBA) – FIUBA
 :::
-Final project: Prediction system for export and import business opportunities
+Coursework completed; final project in progress.
 :::
 :::
 

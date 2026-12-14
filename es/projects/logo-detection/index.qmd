@@ -1,9 +1,9 @@
 ---
-title: "Encontrar un logotipo en cualquier foto sin falsos positivos"
-description: "Con un compañero construimos un detector que encuentra el logotipo de una marca en fotos de tamaño, color y perspectiva muy distintos, con visión por computadora clásica y un umbral calibrado con datos anotados a mano."
+title: "Un detector de logotipos sin falsas alarmas"
+description: "Encuentra el logotipo de una marca en fotos de productos, avisos antiguos y góndolas, en cualquier tamaño y color: 18 de 18 logos en una góndola, sin detecciones falsas."
 date: 2026-08-13
 image: ../../../assets/img/projects/thumb-logos.jpg
-image-alt: "Góndola de supermercado con un recuadro sobre cada logotipo detectado."
+image-alt: "Cuatro fotos muy distintas, cada una con un recuadro sobre el logotipo detectado."
 categories: [Visión por computadora]
 ---
 

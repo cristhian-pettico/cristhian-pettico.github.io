@@ -1,0 +1,75 @@
+---
+title: "From phone photos to 3D"
+description: "Three ways to recover 3D from an ordinary camera: depth estimated from a single photo, a Structure from Motion pipeline built step by step, and VGGT, a model that reconstructs a scene in one pass."
+date: 2026-12-01
+image: ../../assets/img/projects/thumb-3d.jpg
+image-alt: "Photos of fruit above their estimated depth maps, where brighter means closer."
+categories: [Computer vision]
+---
+
+::: project-facts
+<dl><dt>Question</dt><dd>How much 3D can you get from an ordinary camera, and when is it worth it?</dd></dl>
+<dl><dt>Data</dt><dd>Fruits-360 photos, short videos circling an object, and two videos I recorded with my phone.</dd></dl>
+<dl><dt>Tools</dt><dd>Python, PyTorch, Depth Anything V2, OpenCV (SIFT, RANSAC, PnP), SciPy, VGGT, Plotly</dd></dl>
+<dl><dt>Context</dt><dd>Three assignments for 3D Computer Vision, Specialization in AI, University of Buenos Aires</dd></dl>
+:::
+
+## 1. One photo, a 3D classifier
+
+The first exercise classifies eight kinds of fruit and vegetables by turning each photo into 3D. A pretrained model, **Depth Anything V2**, estimates how close each pixel is. The pinhole camera model turns those depths into a cloud of 1,024 points, which is then dropped into a grid of 32 × 32 × 32 voxels that a 3D convolutional network can read.
+
+![Top: one photo per class. Middle: the estimated depth, where brighter means closer. Bottom: the mask that separates the fruit from the white background.](../../assets/img/projects/3d-fruits-depth.png){fig-alt="Grid of eight fruits and vegetables with their depth maps and masks underneath."}
+
+The test set used a variety of each fruit that the networks never saw in training.
+
+| Model | Test accuracy |
+|---|---|
+| 3D network, shape only | 63% |
+| 3D network, shape and color | 79% |
+| 2D network on the photo itself | 95% |
+
+**The honest result: going through 3D did not pay off here.** A single photo only shows the side facing the camera, a 2.5D shell rather than a whole object, and its depth is relative, not in meters. The 2D network sees the same information directly. Data augmentation mattered: without it, the 3D network fell from 79% to 73%, because it memorized the exact size and color of the training fruit.
+
+![Three objects as voxels. A single photo fills barely 1% to 1.5% of the grid.](../../assets/img/projects/3d-voxels.png){fig-alt="Three voxelized fruits, each a sparse shell of colored cubes."}
+
+## 2. A video, a 3D scene built from scratch
+
+The second exercise implements **Structure from Motion** step by step, from a short video circling a small figurine.
+
+1. From 516 frames, keep the sharpest one in each of 24 segments.
+2. Find distinctive points in each photo with SIFT, and match them across photos with Lowe's ratio test and RANSAC.
+3. Chain the matches into 1,326 tracks: the same physical point seen in several photos.
+4. Recover the motion between two well-separated photos and triangulate the first 56 points.
+5. Add the other photos one by one (PnP), triangulate new points and refine cameras and points together with bundle adjustment.
+
+![Matches between two photos. Green pairs passed both the ratio test and the geometric check; red ones failed the geometry.](../../assets/img/projects/3d-sfm-matches.png){fig-alt="Two photos of a figurine side by side with green lines connecting matching points."}
+
+The result: all 24 cameras placed and **1,023 points with an average reprojection error of 0.34 pixels**. Drag the model below to turn it.
+
+```{=html}
+<figure class="embed-3d">
+  <iframe src="../../assets/3d/sfm-figurine.html" title="Interactive 3D reconstruction of the figurine and the 24 camera positions" loading="lazy"></iframe>
+  <figcaption>The reconstructed points, colored from the photos, and the 24 camera positions around the figurine. Drag to rotate, scroll to zoom.</figcaption>
+</figure>
+```
+
+Changing one parameter at a time showed how fragile the pipeline is:
+
+- **Half the photos (12 instead of 24):** neighboring photos are twice as far apart and share fewer points. Only 2 of 12 cameras get placed.
+- **A stricter or looser ratio test (0.6 or 0.95 instead of 0.8):** too few matches in one case, too many wrong ones in the other. Again, only 2 of 24 cameras.
+- **A larger minimum triangulation angle (3° instead of 1.5°):** 78 points are lost. With nearly parallel rays, a one-pixel error moves a point a long way in depth.
+
+## 3. VGGT: the whole scene in one pass
+
+The third exercise uses **VGGT**, a model that looks at all the photos together and returns cameras, depth and points in one step. I tried it on two videos I recorded myself.
+
+![A mug on a wooden table, reconstructed from 30 photos. Left: seen from above, with the camera path in red. Right: in 3D.](../../assets/img/projects/3d-vggt-mug.png){fig-alt="Point cloud of a mug on a table seen from above and in perspective, with the camera path drawn as a red line."}
+
+- **Ten photos were enough** to recognize the mug, its handle and the table as a plane. With 25, 30 or 40, the cloud barely changed.
+- **The cost did change.** Time went from 3 to 155 seconds and memory from 7.6 to 9.0 GB. On my 8 GB graphics card, more than 25 photos spilled into shared memory and slowed to a crawl: it failed because of memory, not quality.
+- **Order does not matter.** Shuffling the photos gave the same mug. Visual odometry, which tracks motion frame by frame, would lose its way.
+- **Moving people vanish.** In a video of myself walking toward a fixed camera, the floor, wall and palm tree were rebuilt but I was not: the model assumes a still scene, gives low confidence to anything that moves, and the filter drops it.
+
+## What I take away
+
+Classic geometry gives full control and explains every number, but breaks easily. Learned models like VGGT are far more robust and simpler to use, and their limit moves from the data to the hardware. And sometimes the 3D detour is not needed at all.

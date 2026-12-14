@@ -1,9 +1,9 @@
 ---
-title: "Por qué el mismo producto cuesta más en un supermercado que en otro"
-description: "Limpié y uní un día de la base oficial de precios minoristas de Argentina para medir cuánto cambia el precio de un mismo producto según la cadena, la provincia y el tipo de comercio."
+title: "Mismo producto, distinto precio"
+description: "Cuánto varía el precio de un mismo producto entre supermercados argentinos, con un día de la base oficial de precios SEPA: 12 millones de registros limpiados, unidos y modelados."
 date: 2026-04-14
 image: ../../../assets/img/projects/thumb-prices.jpg
-image-alt: "Mapa de calor con la proporción de precios de cada cadena que cae en cada decil de precios."
+image-alt: "Mapa de calor de cómo se reparten los precios de cada cadena entre los deciles nacionales."
 categories: [Análisis de datos]
 ---
 
@@ -35,7 +35,7 @@ La mayor parte del trabajo fue lograr que las tres tablas encajaran:
 
 Los precios iguales a cero o menores a $600 se trataron como errores. El problema más difícil eran los precios que parecen válidos pero están desactualizados. Para encontrarlos ubiqué cada precio en deciles nacionales y miré cómo se distribuían los precios de cada comercio.
 
-![Proporción de los precios de cada comercio que cae en cada decil nacional de precios. Los comercios de arriba concentran sus precios en los deciles más baratos.](../../../assets/img/projects/prices-heatmap.png){fig-alt="Mapa de calor con comercios en filas y deciles de precio en columnas."}
+![Proporción de los precios de cada comercio que cae en cada decil nacional de precios. Cuanto más oscura la celda, más precios del comercio caen ahí: los de arriba se concentran en los deciles más baratos, y el comercio 11 en el más caro.](../../../assets/img/projects/prices-heatmap-es.png){fig-alt="Mapa de calor con comercios en filas y deciles nacionales de precio en columnas."}
 
 Dos comercios se destacaban. Uno era un autoservicio cuyos precios bajos coincidían con presentaciones más chicas, así que lo mantuve. El otro era un supermercado de Misiones con precios muy por debajo de lo que cobraban otras cadenas por los mismos artículos. Para ese comercio comparé cada producto con su precio mediano en el resto y descarté los precios menores al 70% de esa mediana.
 

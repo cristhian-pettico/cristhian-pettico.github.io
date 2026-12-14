@@ -5,6 +5,7 @@ project:
   render:
     - "*.qmd"
     - "projects/**/*.qmd"
+    - "economics/**/*.qmd"
     - "es/**/*.qmd"
     - "cv/*.qmd"
   resources:
@@ -25,14 +26,22 @@ website:
   # styles/theme.scss shows only the entries that match the page's language.
   navbar:
     left:
+      - href: index.qmd
+        text: '<span class="l-en">Home</span>'
+      - href: es/index.qmd
+        text: '<span class="l-es">Inicio</span>'
       - href: projects/index.qmd
         text: '<span class="l-en">Projects</span>'
+      - href: economics.qmd
+        text: '<span class="l-en">Economic analysis</span>'
       - href: research.qmd
         text: '<span class="l-en">Research</span>'
       - href: resume.qmd
         text: '<span class="l-en">Resume</span>'
       - href: es/projects/index.qmd
         text: '<span class="l-es">Proyectos</span>'
+      - href: es/economics.qmd
+        text: '<span class="l-es">Análisis económico</span>'
       - href: es/research.qmd
         text: '<span class="l-es">Investigación</span>'
       - href: es/resume.qmd

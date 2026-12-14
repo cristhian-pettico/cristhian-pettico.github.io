@@ -1,0 +1,65 @@
+---
+title: "La economía de la Ruta del Café"
+description: "La Ruta del Café de Formosa entregó sellos por visitar cafeterías distintas. Analicé cómo planearía sus visitas un consumidor con y sin premios, y si el evento realmente lleva gente a cafeterías nuevas."
+date: 2026-12-06
+image: ../../../assets/img/projects/thumb-coffee.jpg
+image-alt: "Mapa ilustrado de calles con un recorrido numerado por seis cafeterías, dos de ellas marcadas con un premio."
+categories: [Análisis económico]
+---
+
+::: project-facts
+<dl><dt>Pregunta</dt><dd>¿Los sellos y los premios llevan a la gente a probar cafeterías que de otro modo no visitaría?</dd></dl>
+<dl><dt>Evento</dt><dd>Ruta del Café, Formosa, del 27 de noviembre al 8 de diciembre de 2026. 16 cafeterías. El tercer sello da un descuento del 25%, el sexto un combo gratis y el décimo la participación en un sorteo.</dd></dl>
+<dl><dt>Enfoque</dt><dd>Teoría del consumidor: cuánto vale cada taza para el consumidor, su precio y cómo se sacia del café y de repetir cafetería.</dd></dl>
+<dl><dt>Artículo completo</dt><dd>[Artículo interactivo](../../../assets/ruta-del-cafe/index.html)</dd></dl>
+:::
+
+## La pregunta
+
+La Ruta del Café la organizó la Subsecretaría de Empleo de Formosa para llevar clientes a cafeterías que todavía no conocían. Cada cafetería daba un sello por persona y los premios crecían con la cantidad de locales distintos visitados. Quería responder dos preguntas simples: ¿por qué no vamos siempre a nuestra cafetería favorita? ¿Y qué cambia cuando nos premian por visitar locales distintos?
+
+La respuesta la escribí como un artículo interactivo para el público general, donde el lector puede mover el precio y ver cómo cambia el recorrido. Esta página resume sus puntos principales.
+
+## Cómo elige un consumidor dónde tomar café
+
+El análisis tiene tres ingredientes:
+
+- **Cuánto vale para vos cada taza.** En cada cafetería hay un monto máximo que pagarías por la próxima taza. En las que todavía no probaste, es una expectativa.
+- **Cuánto ganás con cada visita.** Si una taza vale para vos $6.000 y cuesta $4.000, salís ganando. Los economistas llaman a esa ganancia excedente del consumidor. Es bienestar, no plata, por eso lo mido en puntos.
+- **Cómo te vas saciando.** Cada taza baja lo que pagarías por la siguiente en cualquier local (saciedad general) y lo baja un poco más en el local donde la tomaste (saciedad al repetir).
+
+Sin premios, lo mejor es elegir taza por taza la cafetería que más excedente deja y terminar cuando con cualquier taza perderías. En el ejemplo, un consumidor con cuatro cafeterías favoritas toma siete cafés, todos en esas cuatro, y gana 14.500 puntos. Eso responde la primera pregunta: la segunda taza en tu favorita vale menos que la primera en tu segunda favorita.
+
+Las dos formas de saciedad cumplen papeles distintos. La saciedad general decide **cuántas** tazas tomás; la saciedad al repetir decide **entre cuántas cafeterías** las repartís. Una cafetería nueva entra al recorrido cuando su primera taza promete más excedente que cualquier otra opción: porque baja su precio, porque una campaña mejora lo que se espera de ella o porque repetir ya cansa.
+
+## Qué cambia la Ruta
+
+**Más cafeterías a la vista.** El evento da a conocer cuatro cafeterías que el consumidor no conocía. Una que sabe mostrarse entra al recorrido aun sin premios: siete cafés en cinco cafeterías, 14.700 puntos.
+
+**Los sellos cambian cómo se planea el recorrido.** Con premios, una visita también vale por lo que habilita, así que el consumidor planea el recorrido completo en lugar de decidir taza por taza. Los premios valen más en sus dos favoritas: el café gratis en la primera y el descuento en la segunda suman 12.600 puntos. Hasta el sexto sello, el mejor plan tiene ocho cafés en seis cafeterías, dos de ellas nuevas. El desvío cuesta apenas 300 puntos durante la Ruta, a cambio de premios que suman hasta 12.600.
+
+![El mejor recorrido hasta el sexto sello. Arriba: lo que pagaría el consumidor por la próxima taza en cada cafetería, frente al precio. Abajo: el recorrido en un mapa ilustrativo.](../../../assets/img/projects/coffee-route-map.jpg){fig-alt="Gráfico de barras de lo que se pagaría por cafetería sobre un mapa ilustrado con un recorrido numerado por seis cafeterías; la segunda favorita entrega el descuento y la favorita el café gratis."}
+
+**El sorteo es el premio con más potencial.** Los sellos séptimo a noveno no dan nada, así que cuatro cafeterías nuevas más solo convienen si el sorteo compensa todo lo que se pierde en el camino. Ese costo suma 5.900 puntos: lo que el consumidor pierde en cafeterías que valora por debajo del precio, más lo que deja de ganar por no repetir en sus favoritas. Con un premio supuesto de $200.000, ir por el sorteo conviene cuando la chance de ganar supera 2,95%, una entre 34.
+
+![Beneficio esperado del sorteo frente al costo total, sello por sello, con una chance de ganar de 2,95%. Las dos líneas se tocan justo en el décimo sello.](../../../assets/img/projects/coffee-raffle.jpg){fig-alt="Gráfico de líneas en el que el costo de llegar al sorteo sube de 0 a 5.900 puntos entre el sexto y el décimo sello y se toca con la línea plana del beneficio esperado en 5.900."}
+
+## Qué logra el evento
+
+Bajo los supuestos del análisis, la Ruta del Café cumple parcialmente su objetivo, y cada parte del evento suma visitas a cafeterías nuevas.
+
+![Cafeterías distintas que visita el consumidor en cada caso.](../../../assets/img/projects/coffee-cafes-es.png){fig-alt="Gráfico de barras apiladas: 4 cafeterías favoritas en todos los casos, más 1 nueva con la Ruta a la vista, 2 hasta el sexto sello y 6 yendo por el sorteo."}
+
+- **Darse a conocer atrae visitas.** La cafetería que mejor muestra su propuesta entra al recorrido sin ningún premio.
+- **El descuento y el café gratis suman una cafetería nueva más** en el camino al sexto sello.
+- **El sorteo puede sumar cuatro más**, si la gente cree que sus chances son suficientes.
+- **Queda margen para llegar a más cafeterías.** Los sellos llevan gente a las cafeterías del medio de sus preferencias; las últimas todavía no reciben visitas.
+
+## Cuatro recomendaciones
+
+1. **Mostrar qué hace distinta a cada cafetería.** Darse a conocer es el incentivo más barato, porque no cuesta premios. Un mapa del evento con la especialidad de cada local ayudaría a que más cafeterías nuevas entren al recorrido.
+2. **Premiar también los sellos posteriores al sexto.** Un beneficio chico en cada uno baja el costo de seguir visitando cafeterías nuevas.
+3. **Dirigir al menos un premio hacia una cafetería nueva.** Si el descuento o el café gratis se canjearan en un local todavía no visitado, el premio generaría por sí mismo una visita nueva.
+4. **Comunicar los premios y las chances de ganar.** La decisión de ir por el décimo sello depende de lo que la gente espera ganar.
+
+[Leer el artículo interactivo completo](../../../assets/ruta-del-cafe/index.html){.btn .btn-primary}

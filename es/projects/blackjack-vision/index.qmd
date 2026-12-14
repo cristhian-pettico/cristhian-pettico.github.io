@@ -1,0 +1,70 @@
+---
+title: "Jugar al blackjack con una cámara"
+description: "Un prototipo que lee las cartas sobre una mesa real y entiende los gestos del jugador. Casi perfecto con datos sintéticos, necesitó 79 fotos de la mesa real para funcionar."
+date: 2026-10-20
+image: ../../../assets/img/projects/thumb-blackjack.jpg
+image-alt: "Vista desde arriba de una mano de blackjack con cada esquina de carta detectada y etiquetada."
+categories: [Visión por computadora]
+---
+
+::: project-facts
+<dl><dt>Pregunta</dt><dd>¿Puede una cámara seguir una partida real de blackjack, leyendo las cartas y los gestos del jugador, en una computadora común?</dd></dl>
+<dl><dt>Datos</dt><dd>10.100 imágenes sintéticas, 98 fotos reales de un dataset público y 130 cuadros de nuestra propia mesa, con 1.688 esquinas anotadas a mano.</dd></dl>
+<dl><dt>Herramientas</dt><dd>Python, YOLO11, ResNet-18, ByteTrack, MediaPipe Hands</dd></dl>
+<dl><dt>Equipo y código</dt><dd>Con Rodolfo Di Chiazza y Julián Blanco. [Código, modelos y datos en GitHub](https://github.com/dichiazzar/VpC_2_TP_2)</dd></dl>
+:::
+
+```{=html}
+<figure class="video-figure">
+  <video controls muted playsinline preload="metadata" poster="../../../assets/img/projects/blackjack-poster.jpg">
+    <source src="../../../assets/img/projects/blackjack-demo.mp4" type="video/mp4">
+  </video>
+  <figcaption>Dos partidas reales grabadas en nuestra mesa. El sistema lee cada carta, la asigna a la casa o al jugador y responde a sus gestos: apuntar con el índice para pedir carta, mostrar la palma para plantarse.</figcaption>
+</figure>
+```
+
+## El problema
+
+Una cámara sobre la mesa tiene que hacer dos cosas: leer el valor en la esquina de cada carta y entender cuándo el jugador pide carta o se planta. En el blackjack el palo no importa, así que la tarea es reconocer 13 valores. Parece simple, pero en una mesa real las cartas aparecen giradas, superpuestas, tapadas por las manos y con luz cambiante.
+
+![El sistema: los modelos se eligen fuera de línea (bloques 01 a 05). Durante la partida, cada cuadro pasa por la detección de cartas y el reconocimiento de gestos, que alimentan el motor de reglas y la interfaz.](../../../assets/img/projects/blackjack-architecture.jpg){fig-alt="Diagrama de flujo con doce bloques, desde el dataset hasta la interfaz, con una rama de cartas y otra de gestos que se unen en el motor de reglas del blackjack."}
+
+## Dos formas de leer una carta
+
+- **A, un paso.** Un detector YOLO11 de 13 clases encuentra cada esquina y lee su valor a la vez.
+- **B, dos pasos.** Un YOLO11 de una sola clase encuentra la esquina y una ResNet-18 clasifica el recorte. La idea era que separar *dónde* de *qué* facilitaría la tarea.
+
+## La brecha entre lo sintético y lo real
+
+Los dos modelos fueron casi perfectos con datos sintéticos: mAP50 de 0,995 y F1 de 1,00. Con fotos reales cayeron a 0,68–0,86. Un puntaje perfecto en datos sintéticos decía poco sobre la mesa donde el sistema iba a funcionar.
+
+El ajuste fino ayudó, pero sobre todo en el dominio con el que se hizo. Fotos de otro mazo casi no mejoraron nuestra mesa. **Apenas 79 fotos de nuestra propia mesa** subieron el F1 del modelo A en esa mesa de 0,78 a 0,96, y el recall de 0,66 a 0,96.
+
+| Modelo | F1, fotos reales públicas | F1, nuestra mesa |
+|---|---|---|
+| A, base | 0,72 | 0,78 |
+| A, ajustado con fotos públicas | 0,89 | 0,78 |
+| **A, ajustado con nuestra mesa** | 0,71 | **0,96** |
+| B, ajustado con nuestra mesa | 0,73 | 0,93 |
+
+Nos quedamos con el modelo A: fue más preciso en nuestra mesa y más rápido, con 100–114 ms por imagen contra 136–143 ms de B.
+
+## Qué tan robusto es
+
+Aplicamos las mismas perturbaciones a cada imagen y modelo: rotación, oclusión, brillo, contraste, sombras y distintos fondos.
+
+![Ejemplos de las perturbaciones usadas para medir la robustez. Los recuadros verdes marcan las esquinas anotadas.](../../../assets/img/projects/blackjack-perturbations.jpg){fig-alt="Grilla de ocho versiones de la misma foto de cartas: original, girada, parcialmente tapada, más oscura, con menos contraste, con sombras y más brillante."}
+
+- **La oclusión es lo más dañino.** Tapando el 20% de la esquina, el modelo ajustado mantiene un F1 de 0,89. Con el 50%, todos los modelos caen a 0,16 o menos.
+- **La luz pesa mucho más en fotos reales que en sintéticas.** Con muy poco brillo, el F1 del modelo B cae a cero.
+- **El fondo casi no influye.** Sobre ocho fondos distintos, el F1 se mantiene entre 0,90 y 1,00.
+
+En nuestra mesa, el error principal no fue leer mal una carta sino no encontrar la esquina.
+
+## De las esquinas a la partida
+
+Cada carta suele generar dos detecciones, una por esquina opuesta. Las emparejamos por distancia y ángulo, las seguimos entre cuadros con ByteTrack y estabilizamos cada valor con una votación sobre los últimos 15 cuadros. Los gestos salen de los puntos de la mano de MediaPipe, con cocientes entre largos de dedos para que funcionen con cualquier rotación.
+
+**El resultado: cuatro partidas reales grabadas y resueltas correctamente, a 7 a 10 cuadros por segundo en el procesador de una notebook.**
+
+*Trabajo final de Visión por Computadora II, Especialización en Inteligencia Artificial, Universidad de Buenos Aires (2026).*

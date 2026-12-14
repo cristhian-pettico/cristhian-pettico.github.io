@@ -1,0 +1,69 @@
+---
+title: "Pronóstico de la demanda eléctrica de Buenos Aires"
+description: "¿Qué pesa más al pronosticar la demanda eléctrica diaria de la semana siguiente: el modelo o la información que usa? Seis modelos evaluados durante un año completo, de Holt-Winters a Prophet."
+date: 2026-12-10
+image: ../../../assets/img/projects/thumb-electricity.jpg
+image-alt: "Dispersión de la demanda eléctrica diaria contra la temperatura, con forma de U."
+categories: [Análisis de datos]
+---
+
+::: project-facts
+<dl><dt>Pregunta</dt><dd>¿Qué tipo de modelo pronostica mejor la demanda diaria a 1 a 7 días, y cuánto aportan el tipo de día y la temperatura?</dd></dl>
+<dl><dt>Datos</dt><dd>CAMMESA, demanda diaria del Gran Buenos Aires, de enero de 2017 a octubre de 2026: 3.591 días.</dd></dl>
+<dl><dt>Herramientas</dt><dd>Python, statsmodels (Holt-Winters, SARIMA, SARIMAX), Prophet, scikit-learn</dd></dl>
+<dl><dt>Equipo</dt><dd>Con Rodolfo Di Chiazza</dd></dl>
+:::
+
+## Por qué importa
+
+El mercado eléctrico mayorista argentino se está abriendo a los contratos bilaterales. Quien compra energía tiene que anticipar cuánto va a consumir: si contrata de menos, compra el faltante a precio spot; si contrata de más, paga energía que no usa. El Gran Buenos Aires es la región eléctrica más grande del país, con el 37,4% de la demanda nacional.
+
+Planteamos el problema como lo enfrentaría una distribuidora: cada viernes, pronosticar la demanda media de cada día de la semana siguiente.
+
+## Dos hipótesis
+
+- **H1.** Los modelos que conocen el tipo de día (hábil o no) y la temperatura pronostican mejor que los que solo ven la historia de la serie.
+- **H2.** Agregar esa información baja el error más que cambiar de tipo de modelo.
+
+## Qué mostraron los datos
+
+La serie estaba completa: un dato por día, sin huecos ni duplicados. La exploración definió la mayoría de las decisiones de modelado.
+
+- **No hay tendencia sostenida.** La media anual se mueve entre 5.500 y 6.050 MW.
+- **El ciclo semanal es fijo.** El domingo está unos 1.000 MW por debajo de un día de semana, y un feriado se comporta como un domingo.
+- **La temperatura dibuja una U.** La demanda es mínima cerca de los 20 °C y crece tanto con el frío como con el calor.
+
+![Demanda diaria según la temperatura en los años de entrenamiento. Los días hábiles forman una nube paralela por encima de los fines de semana y feriados.](../../../assets/img/projects/elec-u-es.png){fig-alt="Dispersión en forma de U de la demanda contra la temperatura, con los días hábiles por encima de los no hábiles y una zona de confort sombreada entre 17,5 y 22,5 grados."}
+
+Como la relación es una U, la correlación entre demanda y temperatura es casi nula (−0,17), aunque la información mutua muestra una dependencia fuerte. Los modelos lineales no pueden usar una U tal cual, así que separamos la temperatura en dos variables, **grados de frío** y **grados de calor**, medidas desde una zona de confort de 17,5 a 22,5 °C elegida con los datos de entrenamiento. Con ellas, una regresión simple explica el 81% de la varianza, contra 17% con la temperatura sin transformar. Cada grado de calor suma más demanda (336 MW) que cada grado de frío (281 MW).
+
+## Los modelos
+
+- **Holt-Winters** (suavizado exponencial). La opción más simple, y no admite variables externas.
+- **SARIMA y SARIMAX.** Identificamos el orden con la ACF y la PACF, comparamos especificaciones cercanas con AIC, pruebas de razón de verosimilitud y diagnóstico de residuos, y llegamos a un SARIMA(3,0,0)(0,1,1)₇. Con temperatura, la mejor estructura fue (2,0,1).
+- **Prophet.** Suma ciclos anuales y semanales, pero no usa las observaciones más recientes.
+
+Los modelos que admiten variables externas se corrieron dos veces: solo con la historia, y con tipo de día y temperatura.
+
+## Evaluación
+
+El último año completo, de noviembre de 2025 a octubre de 2026, quedó reservado como prueba. Simulamos el uso real: 52 pronósticos semanales de siete días, incorporando los datos reales de cada semana antes del pronóstico siguiente. La referencia fue la regla ingenua de repetir el mismo día de la semana anterior.
+
+![Error absoluto medio de los 52 pronósticos semanales. Las barras oscuras usan tipo de día y temperatura.](../../../assets/img/projects/elec-mae-es.png){fig-alt="Gráfico de barras horizontales del error absoluto medio por modelo. Los dos modelos con tipo de día y temperatura tienen el menor error, entre 270 y 310 MW."}
+
+Agregar el tipo de día y la temperatura bajó el error unos 270 MW, cerca de la mitad. Cambiar de tipo de modelo con la misma información lo movió apenas entre 20 y 40 MW. Casi toda la ganancia viene de la temperatura: el tipo de día solo ahorra unos 20 MW.
+
+![Error según los días de anticipación. Sin temperatura, el error sube rápido después del primer día; con temperatura, las curvas quedan casi planas.](../../../assets/img/projects/elec-horizon-es.png){fig-alt="Gráfico de líneas del error absoluto medio para los días 1 a 7. Los dos modelos con temperatura quedan entre 240 y 340 MW."}
+
+## Qué encontramos
+
+- **Las dos hipótesis se confirman.** Los modelos con información le ganan a su versión solo con historia en 47 y 44 de las 52 semanas.
+- **El mejor modelo**, Prophet con tipo de día y temperatura, tuvo un error absoluto medio de 273 MW, cerca del 4,5% de la demanda. SARIMAX con la misma información quedó cerca, con 306 MW.
+- **Los dos se complementan.** SARIMAX es algo mejor a uno y dos días, porque usa los datos más recientes. Prophet es mejor desde el tercer día.
+- **Un año de prueba alcanza** para mostrar el efecto de la información. No alcanza para afirmar que un tipo de modelo sea mejor: Prophet le ganó a SARIMAX en solo 30 de 52 semanas.
+
+## Limitaciones
+
+Los modelos con temperatura usaron la temperatura que efectivamente ocurrió. En la práctica solo habría un pronóstico meteorológico, así que estos resultados son un techo. El tipo de día no tiene ese problema, porque los feriados se conocen de antemano.
+
+*Trabajo final de Análisis de Series de Tiempo, Especialización en Inteligencia Artificial, Universidad de Buenos Aires (2026).*

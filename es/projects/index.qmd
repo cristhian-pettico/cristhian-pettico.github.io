@@ -33,11 +33,21 @@ listing:
     sort: "date desc"
     fields: [image, title, description]
     max-description-length: 400
+  - id: tools
+    contents: "*/index.qmd"
+    include:
+      categories: "Herramientas para aprender"
+    type: grid
+    grid-columns: 3
+    image-height: 170px
+    sort: "date desc"
+    fields: [image, title, description]
+    max-description-length: 400
 ---
 
 ## Análisis de datos
 
-Limpiar, unir y explorar datos para responder preguntas económicas y de negocio.
+Limpiar, unir y explorar datos para responder preguntas de negocio y de mercado.
 
 ::: {#data}
 :::
@@ -54,4 +64,11 @@ Modelos de lenguaje y aprendizaje automático, desde entrenar mis propios modelo
 Enseñarle a una computadora a encontrar y reconocer cosas en imágenes.
 
 ::: {#vision}
+:::
+
+## Herramientas para aprender
+
+Apps interactivas que hago para estudiar.
+
+::: {#tools}
 :::

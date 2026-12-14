@@ -1,9 +1,9 @@
 ---
-title: "Finding a logo in any photo with zero false positives"
-description: "With a classmate, I built a detector that finds a brand's logo in photos of very different size, color and perspective, using classic computer vision and a threshold calibrated against hand-labeled data."
+title: "A logo detector with no false alarms"
+description: "Finds a brand's logo in product photos, vintage ads and supermarket shelves, at any size and color: 18 of 18 logos found on a shelf, with no false detections."
 date: 2026-08-13
 image: ../../assets/img/projects/thumb-logos.jpg
-image-alt: "Supermarket shelf with a box drawn around each detected logo."
+image-alt: "Four photos of very different kinds, each with a box around the detected logo."
 categories: [Computer vision]
 ---
 

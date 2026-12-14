@@ -1,0 +1,49 @@
+---
+title: "Reading emotions in faces, from scratch"
+description: "A convolutional network built and trained from zero to recognize seven emotions, with every preprocessing choice driven by the data. Then the real test: photos it had never seen."
+date: 2026-08-25
+image: ../../assets/img/projects/thumb-emotions.jpg
+image-alt: "Normalized confusion matrix of the emotion classifier."
+categories: [Computer vision]
+---
+
+::: project-facts
+<dl><dt>Question</dt><dd>How well can a CNN trained from scratch tell seven emotions apart, and does it hold up on new photos?</dd></dl>
+<dl><dt>Data</dt><dd>Face images labeled with seven emotions: about 12,000 for training and 3,068 for validation.</dd></dl>
+<dl><dt>Tools</dt><dd>Python, PyTorch, torchvision, OpenCV, scikit-learn</dd></dl>
+<dl><dt>Context</dt><dd>Deep Learning, Specialization in AI, University of Buenos Aires</dd></dl>
+:::
+
+## Decisions driven by the data
+
+The exploration came first, and each preprocessing choice answers something it showed.
+
+- **Grayscale.** Emotion lives in the geometry of the face: brows, mouth, wrinkles. The dataset also mixes color photos, black and white ones and even drawings, so color only added noise.
+- **Rebalanced sampling.** Joy had 4,772 training images and fear only 281, a 17-to-1 gap. Without compensating, the network would learn to predict the majority class.
+- **Augmentation.** Flips, small rotations, shifts, brightness and contrast changes, and random erasing to simulate glasses or hands. No vertical flips: an upside-down face is not a real case.
+- **Nothing extra in validation.** It has to measure the data as it arrives.
+
+## The network
+
+Four convolutional blocks, each with two 3 × 3 convolutions, batch normalization and increasing dropout, followed by a small classifier: 1.76 million parameters, two thirds of them in the convolutions. It was trained with AdamW, label smoothing and a learning rate that halves when validation stops improving, selecting the epoch with the best macro F1.
+
+![Loss, accuracy and macro F1 per epoch on training and validation. The dashed line marks the selected epoch.](../../assets/img/projects/emotions-curves.png){fig-alt="Three line charts of loss, accuracy and macro F1 for training and validation over about 70 epochs."}
+
+## Results
+
+On the 3,068 validation images: **82% accuracy and a macro F1 of 0.74**, which weighs all seven emotions equally.
+
+![Confusion matrices on validation, in counts and normalized by row.](../../assets/img/projects/emotions-confusion.png){fig-alt="Two confusion matrices for the seven emotions, with the strongest values on the diagonal."}
+
+- **Joy and surprise are the easiest**, with F1 of 0.92 and 0.84.
+- **Disgust is the weakest, and the problem is precision.** Its column collects errors from neutral, joy and sadness: of 268 predictions of disgust, only 107 were right.
+- **Fear has the fewest images and the lowest recall (0.65).** It gets confused with surprise, which shares wide eyes and raised brows. At 96 × 96 pixels in grayscale, the tension in the brows that separates them is almost lost.
+- **The rebalancing shows in the averages:** recall 0.78 against precision 0.72. Oversampling small classes makes the model predict them more often, which was the intended trade.
+
+## The real test
+
+On 12 new photos taken for the occasion, the model got only **2 right**. It was not random: it predicted anger for 7 of the 12. The photos were full portraits, while the training faces were tightly cropped, so resizing them distorted the face.
+
+Adding a face detector to crop each photo before classifying more than doubled the hits, to **5 of 12**. Both joy photos went from anger to joy with 96% and 99% confidence. The two hits from before turned out to be luck: with the distortion gone, those subtle expressions were read as neutral and sad. The remaining errors fall between emotions that also get confused in validation.
+
+**The lesson:** a validation score only holds when new data is prepared exactly like the training data. Here, the crop mattered more than the network.

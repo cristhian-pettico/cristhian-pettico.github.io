@@ -1,9 +1,9 @@
 ---
-title: "Why the same product costs more in one supermarket than in another"
-description: "I cleaned and joined a day of Argentina's official retail price database to measure how much the price of the same product changes across chains, provinces and store types."
+title: "Same product, different price"
+description: "How much the price of an identical product varies across Argentine supermarkets, using a day of the official SEPA price database: 12 million records cleaned, joined and modeled."
 date: 2026-04-14
 image: ../../assets/img/projects/thumb-prices.jpg
-image-alt: "Heatmap of the share of each chain's prices that falls in each price decile."
+image-alt: "Heatmap of how each supermarket chain's prices spread across national price deciles."
 categories: [Data analysis]
 ---
 
@@ -35,7 +35,7 @@ Most of the work was making the three tables fit together:
 
 Prices of zero or below ARS 600 were treated as errors. The harder problem was prices that look valid but are out of date. To find them I ranked every price into national deciles and looked at how each chain's prices spread across them.
 
-![Share of each chain's prices that falls in each national price decile. Chains at the top concentrate their prices in the cheapest deciles.](../../assets/img/projects/prices-heatmap.png){fig-alt="Heatmap with chains in rows and price deciles in columns."}
+![Share of each chain's prices that falls in each national price decile. Darker cells hold more of the chain's prices: chains at the top concentrate in the cheapest deciles, and chain 11 in the most expensive one.](../../assets/img/projects/prices-heatmap-en.png){fig-alt="Heatmap with chains in rows and national price deciles in columns."}
 
 Two chains stood out. One was a small-format store whose low prices matched its smaller package sizes, so I kept it. The other was a supermarket in Misiones whose prices sat well below what other chains charged for the same items. For that chain I compared each product with its median price elsewhere and dropped prices below 70% of that median.
 

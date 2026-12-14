@@ -7,9 +7,9 @@ page-layout: article
 listing:
   id: featured
   contents:
-    - /projects/retail-prices/index.qmd
-    - /projects/job-search-app/index.qmd
-    - /projects/logo-detection/index.qmd
+    - /economics/coffee-route/index.qmd
+    - /projects/electricity-demand/index.qmd
+    - /projects/blackjack-vision/index.qmd
   sort: false
   type: grid
   grid-columns: 3
@@ -65,7 +65,7 @@ Machine learning, language models and computer vision applied to real problems, 
 [All projects](projects/index.qmd)
 
 ::: now
-**Right now** I am finishing my final project for the AI specialization: a system that predicts business opportunities for exporters and importers. I am looking for semi-senior roles in data analysis, market and economic research, and applied AI, remote or anywhere in Argentina.
+**Right now** I am finishing my final project for the Specialization in Artificial Intelligence. I am looking for semi-senior roles in data analysis, market and economic research, and applied AI, remote or anywhere in Argentina.
 :::
 
 ## Contact

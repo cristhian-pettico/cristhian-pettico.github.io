@@ -1,0 +1,75 @@
+---
+title: "De fotos del celular a 3D"
+description: "Tres maneras de obtener 3D con una cámara común: profundidad estimada a partir de una sola foto, un Structure from Motion armado paso a paso y VGGT, un modelo que reconstruye la escena de una sola vez."
+date: 2026-12-01
+image: ../../../assets/img/projects/thumb-3d.jpg
+image-alt: "Fotos de frutas sobre sus mapas de profundidad estimados, donde más claro significa más cerca."
+categories: [Visión por computadora]
+---
+
+::: project-facts
+<dl><dt>Pregunta</dt><dd>¿Cuánto 3D se puede sacar de una cámara común, y cuándo conviene?</dd></dl>
+<dl><dt>Datos</dt><dd>Fotos de Fruits-360, videos cortos alrededor de un objeto y dos videos que grabé con mi celular.</dd></dl>
+<dl><dt>Herramientas</dt><dd>Python, PyTorch, Depth Anything V2, OpenCV (SIFT, RANSAC, PnP), SciPy, VGGT, Plotly</dd></dl>
+<dl><dt>Contexto</dt><dd>Tres tareas de Visión por Computadora 3D, Especialización en IA, Universidad de Buenos Aires</dd></dl>
+:::
+
+## 1. Una foto, un clasificador 3D
+
+La primera tarea clasifica ocho tipos de frutas y verduras convirtiendo cada foto en 3D. Un modelo preentrenado, **Depth Anything V2**, estima qué tan cerca está cada píxel. El modelo de cámara pinhole convierte esas profundidades en una nube de 1.024 puntos, que después se vuelca en una grilla de 32 × 32 × 32 vóxeles que puede leer una red convolucional 3D.
+
+![Arriba: una foto por clase. En el medio: la profundidad estimada, donde más claro es más cerca. Abajo: la máscara que separa la fruta del fondo blanco.](../../../assets/img/projects/3d-fruits-depth.png){fig-alt="Grilla de ocho frutas y verduras con sus mapas de profundidad y máscaras debajo."}
+
+El conjunto de prueba usó una variedad de cada fruta que las redes nunca vieron al entrenar.
+
+| Modelo | Accuracy en prueba |
+|---|---|
+| Red 3D, solo forma | 63% |
+| Red 3D, forma y color | 79% |
+| Red 2D sobre la foto | 95% |
+
+**El resultado honesto: pasar por 3D no convino en este caso.** Una sola foto muestra solo la cara que mira a la cámara, una cáscara 2,5D y no el objeto entero, y su profundidad es relativa, no en metros. La red 2D ve la misma información en forma directa. El aumento de datos importó: sin él, la red 3D bajó de 79% a 73%, porque memorizaba el tamaño y el color exactos de las frutas de entrenamiento.
+
+![Tres objetos en vóxeles. Una sola foto ocupa apenas entre el 1% y el 1,5% de la grilla.](../../../assets/img/projects/3d-voxels.png){fig-alt="Tres frutas en vóxeles, cada una como una cáscara rala de cubitos de color."}
+
+## 2. Un video, una escena 3D desde cero
+
+La segunda tarea implementa **Structure from Motion** paso a paso, a partir de un video corto que rodea una figurita.
+
+1. De 516 cuadros, quedarse con el más nítido de cada uno de 24 tramos.
+2. Encontrar puntos distintivos en cada foto con SIFT y emparejarlos entre fotos con el test de Lowe y RANSAC.
+3. Encadenar las parejas en 1.326 tracks: el mismo punto físico visto en varias fotos.
+4. Calcular el movimiento entre dos fotos bien separadas y triangular los primeros 56 puntos.
+5. Sumar las demás fotos de a una (PnP), triangular puntos nuevos y ajustar cámaras y puntos a la vez con bundle adjustment.
+
+![Parejas entre dos fotos. Las verdes pasaron el test de Lowe y el control geométrico; las rojas fallaron la geometría.](../../../assets/img/projects/3d-sfm-matches.png){fig-alt="Dos fotos de una figurita lado a lado, con líneas verdes que unen puntos emparejados."}
+
+El resultado: las 24 cámaras ubicadas y **1.023 puntos con un error de reproyección medio de 0,34 píxeles**. Arrastrá el modelo para girarlo.
+
+```{=html}
+<figure class="embed-3d">
+  <iframe src="../../../assets/3d/sfm-figurine.html" title="Reconstrucción 3D interactiva de la figurita y las 24 posiciones de la cámara" loading="lazy"></iframe>
+  <figcaption>Los puntos reconstruidos, con el color de las fotos, y las 24 posiciones de la cámara alrededor de la figurita. Arrastrá para girar y usá la rueda para acercar.</figcaption>
+</figure>
+```
+
+Cambiar un parámetro por vez mostró lo frágil que es el proceso:
+
+- **La mitad de las fotos (12 en vez de 24):** las fotos vecinas quedan al doble de distancia y comparten menos puntos. Solo se ubican 2 de 12 cámaras.
+- **Un test de Lowe más estricto o más laxo (0,6 o 0,95 en vez de 0,8):** en un caso quedan pocas parejas y en el otro se suman parejas falsas. Otra vez, solo 2 de 24 cámaras.
+- **Un ángulo mínimo de triangulación mayor (3° en vez de 1,5°):** se pierden 78 puntos. Con rayos casi paralelos, un error de un píxel mueve mucho el punto en profundidad.
+
+## 3. VGGT: la escena entera de una vez
+
+La tercera tarea usa **VGGT**, un modelo que mira todas las fotos juntas y devuelve cámaras, profundidad y puntos en un solo paso. Lo probé con dos videos que grabé yo.
+
+![Una taza sobre una mesa de madera, reconstruida con 30 fotos. A la izquierda, vista desde arriba con el recorrido de la cámara en rojo. A la derecha, en 3D.](../../../assets/img/projects/3d-vggt-mug.png){fig-alt="Nube de puntos de una taza sobre una mesa vista desde arriba y en perspectiva, con el recorrido de la cámara como una línea roja."}
+
+- **Con diez fotos alcanzó** para reconocer la taza, su asa y la mesa como un plano. Con 25, 30 o 40, la nube casi no cambió.
+- **Lo que sí cambió fue el costo.** El tiempo pasó de 3 a 155 segundos y la memoria de 7,6 a 9,0 GB. En mi placa de 8 GB, desde 25 fotos empezó a usar memoria compartida y se volvió muy lenta: falló por memoria, no por calidad.
+- **El orden no importa.** Con las fotos mezcladas salió la misma taza. La odometría visual, que sigue el movimiento cuadro a cuadro, perdería el rumbo.
+- **Lo que se mueve desaparece.** En un video donde camino hacia una cámara fija, se reconstruyeron el piso, el muro y la palmera, pero yo no aparezco: el modelo supone una escena quieta, le da poca confianza a lo que se mueve y el filtro lo descarta.
+
+## Qué me llevo
+
+La geometría clásica da control total y explica cada número, pero se rompe fácil. Los modelos aprendidos como VGGT son mucho más robustos y simples de usar, y su límite pasa de los datos al hardware. Y a veces el desvío por el 3D directamente no hace falta.

@@ -33,11 +33,21 @@ listing:
     sort: "date desc"
     fields: [image, title, description]
     max-description-length: 400
+  - id: tools
+    contents: "*/index.qmd"
+    include:
+      categories: "Learning tools"
+    type: grid
+    grid-columns: 3
+    image-height: 170px
+    sort: "date desc"
+    fields: [image, title, description]
+    max-description-length: 400
 ---
 
 ## Data analysis
 
-Cleaning, joining and exploring data to answer economic and business questions.
+Cleaning, joining and exploring data to answer business and market questions.
 
 ::: {#data}
 :::
@@ -54,4 +64,11 @@ Language models and machine learning, from training my own models to building to
 Teaching a computer to find and recognize things in images.
 
 ::: {#vision}
+:::
+
+## Learning tools
+
+Interactive apps I build to study.
+
+::: {#tools}
 :::

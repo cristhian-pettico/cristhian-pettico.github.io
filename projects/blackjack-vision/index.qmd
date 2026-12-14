@@ -1,0 +1,70 @@
+---
+title: "Playing blackjack with a camera"
+description: "A prototype that reads the cards on a real table and understands the player's hand gestures. Near-perfect on synthetic data, it took 79 photos of the real table to make it work."
+date: 2026-10-20
+image: ../../assets/img/projects/thumb-blackjack.jpg
+image-alt: "Overhead view of a blackjack hand with every card corner detected and labeled."
+categories: [Computer vision]
+---
+
+::: project-facts
+<dl><dt>Question</dt><dd>Can a camera follow a real game of blackjack, reading the cards and the player's gestures, on an ordinary computer?</dd></dl>
+<dl><dt>Data</dt><dd>10,100 synthetic images, 98 real photos from a public dataset and 130 frames from our own table, with 1,688 hand-labeled corners.</dd></dl>
+<dl><dt>Tools</dt><dd>Python, YOLO11, ResNet-18, ByteTrack, MediaPipe Hands</dd></dl>
+<dl><dt>Team and code</dt><dd>With Rodolfo Di Chiazza and Julián Blanco. [Code, models and data on GitHub](https://github.com/dichiazzar/VpC_2_TP_2)</dd></dl>
+:::
+
+```{=html}
+<figure class="video-figure">
+  <video controls muted playsinline preload="metadata" poster="../../assets/img/projects/blackjack-poster.jpg">
+    <source src="../../assets/img/projects/blackjack-demo.mp4" type="video/mp4">
+  </video>
+  <figcaption>Two real games recorded at our table. The system reads each card, deals it to the house or the player, and responds to the player's gestures: pointing to ask for a card, an open palm to stand.</figcaption>
+</figure>
+```
+
+## The problem
+
+A camera above the table has to do two things: read the value in the corner of every card, and understand when the player asks for a card or stands. In blackjack the suit does not matter, so the task is recognizing 13 values. It sounds simple, but on a real table cards appear rotated, overlapping, partly covered by hands and under changing light.
+
+![The system: models are chosen offline (blocks 01 to 05). During the game every frame goes through card detection and gesture recognition, which feed the rules engine and the interface.](../../assets/img/projects/blackjack-architecture.jpg){fig-alt="Flow diagram with twelve blocks from dataset to interface, with card and gesture branches that join in a blackjack rules engine."}
+
+## Two ways to read a card
+
+- **A, one step.** A YOLO11 detector with 13 classes finds each card corner and reads its value at once.
+- **B, two steps.** A single-class YOLO11 finds the corner, and a ResNet-18 classifies the cropped image. The idea was that separating *where* from *what* would make the task easier.
+
+## The synthetic-to-real gap
+
+Both models were almost perfect on synthetic data: mAP50 of 0.995 and F1 of 1.00. On real photos they dropped to 0.68–0.86. A perfect score on synthetic data said little about the table where the system would actually run.
+
+Fine-tuning helped, but mainly on the domain used for tuning. Photos of a different deck barely improved our table. **Just 79 photos of our own table** raised model A's F1 on that table from 0.78 to 0.96, with recall going from 0.66 to 0.96.
+
+| Model | F1, public real photos | F1, our table |
+|---|---|---|
+| A, base | 0.72 | 0.78 |
+| A, tuned on public photos | 0.89 | 0.78 |
+| **A, tuned on our table** | 0.71 | **0.96** |
+| B, tuned on our table | 0.73 | 0.93 |
+
+We kept model A: it was more accurate on our table and faster, at 100–114 ms per image against 136–143 ms for B.
+
+## How robust it is
+
+We applied the same perturbations to every image and model: rotation, occlusion, brightness, contrast, shadows and different backgrounds.
+
+![Examples of the perturbations used to test robustness. Green boxes mark the labeled corners.](../../assets/img/projects/blackjack-perturbations.jpg){fig-alt="Grid of eight versions of the same card photo: original, rotated, partly covered, darker, lower contrast, with shadows and brighter."}
+
+- **Occlusion is the most damaging.** Covering 20% of the corner, the tuned model keeps an F1 of 0.89. At 50%, every model drops to 0.16 or less.
+- **Light matters much more on real photos than on synthetic ones.** At very low brightness, model B's F1 falls to zero.
+- **The background barely matters.** On eight different backgrounds, F1 stays between 0.90 and 1.00.
+
+On our table, the main error was not misreading a card but not finding the corner at all.
+
+## From corners to a game
+
+Each card usually produces two detections, one per opposite corner. We pair them by distance and angle, track them across frames with ByteTrack and stabilize each value with a vote over the last 15 frames. Gestures come from MediaPipe hand landmarks, using ratios between finger lengths so they work at any rotation.
+
+**The result: four real games recorded and resolved correctly, at 7 to 10 frames per second on a laptop CPU.**
+
+*Final project for Computer Vision II, Specialization in Artificial Intelligence, University of Buenos Aires (2026).*

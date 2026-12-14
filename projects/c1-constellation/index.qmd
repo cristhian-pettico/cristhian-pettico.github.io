@@ -1,0 +1,38 @@
+---
+title: "C1 Constellation: 539 phrases as a map of stars"
+description: "A web app I built to prepare for the Cambridge C1 Advanced exam. Each phrase is a star linked to related phrases, and every topic has an illustrated story that uses all of its phrases."
+date: 2026-12-11
+image: ../../assets/img/projects/thumb-c1.jpg
+image-alt: "Night sky with 17 bright stars labeled with exam topics, each surrounded by small stars joined by thin lines."
+categories: [Learning tools]
+---
+
+::: project-facts
+<dl><dt>Goal</dt><dd>Learn the vocabulary of the C1 Advanced exam as a connected network instead of a list.</dd></dl>
+<dl><dt>Content</dt><dd>539 phrases in 17 exam topics, each with its meaning, a Spanish translation and an example sentence, plus 17 illustrated stories.</dd></dl>
+<dl><dt>Tools</dt><dd>HTML, CSS and JavaScript in a single file that runs in the browser, with no server.</dd></dl>
+<dl><dt>App</dt><dd>[Open C1 Constellation](../../assets/c1-constellation/index.html)</dd></dl>
+:::
+
+## The idea
+
+Vocabulary lists are easy to read and hard to remember. Phrases stick better when they are tied to other phrases and to a situation where you would use them. So instead of a list, I built a sky: each exam topic is a bright star, each phrase is a small star around it, and thin lines join phrases that belong together.
+
+![The full map. Each bright star is an exam topic and each small star is a phrase. Lines join topics that share a sentence.](../../assets/img/projects/c1-map.jpg){fig-alt="Dark map with 17 colored topic stars such as Work, Health and Technology, surrounded by hundreds of small stars joined by faint lines."}
+
+## How it works
+
+- **Links between phrases.** Each link says how two phrases relate: similar, opposite, goes with, same word family or used in the same sentence. Tapping a star opens its phrase and lets you travel from one related phrase to the next.
+- **Bridges between topics.** A sentence such as "a heavy workload with no work-life balance leads to burnout" joins Work and Health. The *Path* button finds the chain of sentences that leads from one topic to another, which is useful for the essays in the exam.
+- **A story per topic.** Each topic has an illustrated story in several scenes that uses every one of its phrases.
+- **Progress.** Stars light up as you learn the phrases, and quizzes in several formats, including typing a phrase from its first letters, focus on the weak ones. Progress is saved in the browser.
+
+![Opening the Health topic shows its 50 phrases and the lines that connect it to other topics.](../../assets/img/projects/c1-health.jpg){fig-alt="Close-up of the Health topic star with phrases such as balanced diet, side effects and recover from around it, and pink lines leading to other topics."}
+
+![The story for Work and careers. Every highlighted phrase belongs to the topic; tapping one shows its meaning.](../../assets/img/projects/c1-text.jpg){fig-alt="A text titled Ten years in one company with about twenty highlighted phrases such as earn a living, hands-on experience and entry-level job."}
+
+## What I learned
+
+Designing the app was a way of studying: to write the links and the stories I had to understand exactly how each phrase is used. It also gave me practice turning a large set of content into an interface that stays simple to use.
+
+[Open C1 Constellation](../../assets/c1-constellation/index.html){.btn .btn-primary}

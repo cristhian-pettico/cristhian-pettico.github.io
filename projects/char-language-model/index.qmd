@@ -1,0 +1,49 @@
+---
+title: "A language model that writes like a 1911 book"
+description: "I trained three recurrent networks, character by character, on a 1911 book about Argentine society, then compared how they generate text with greedy search, beam search and sampling."
+date: 2026-10-08
+image: ../../assets/img/projects/thumb-charlm.jpg
+image-alt: "Generated sentence: 'la sociedad argentina en la época de la constitución de los progresos...'"
+categories: [Artificial intelligence]
+---
+
+::: project-facts
+<dl><dt>Question</dt><dd>What does a small character-level model learn from one book, and which generation strategy gives the best text?</dd></dl>
+<dl><dt>Data</dt><dd>*Las transformaciones de la sociedad argentina y sus consecuencias institucionales (1853 à 1910)*, by H. C. Rivarola (1911), from Project Gutenberg.</dd></dl>
+<dl><dt>Tools</dt><dd>Python, TensorFlow/Keras (SimpleRNN, LSTM, GRU)</dd></dl>
+<dl><dt>Context</dt><dd>Natural Language Processing, Specialization in AI, University of Buenos Aires</dd></dl>
+:::
+
+## Why a 1911 book
+
+The book describes how immigration, the 1853 constitution and economic growth changed Argentina. Its prose is formal and consistent, with old spellings such as *á* instead of *a*, which makes it easy to tell whether a model really learned the style.
+
+I removed the Project Gutenberg header and license, the index, statistical tables, footnotes and headings, keeping only the prose: 219,129 characters with a vocabulary of 60. The last 10% of the text was held out for validation.
+
+## Three recurrent networks
+
+Each model reads 100 characters and learns to predict the next one at every position. I compared a SimpleRNN, an LSTM and a GRU with the same settings and measured perplexity on the validation text after every epoch.
+
+![Validation perplexity by epoch. Lower is better.](../../assets/img/projects/charlm-perplexity.png){fig-alt="Line chart of validation perplexity for SimpleRNN, LSTM and GRU over about 35 epochs."}
+
+- **The LSTM was best**, with a perplexity of 4.24, followed by the GRU (4.34) and the SimpleRNN (4.50).
+- **The GRU learned fastest but overfit first:** its best epoch was the seventh, after which validation got worse while training kept improving.
+- **Regularization weighed as much as architecture.** With recurrent dropout, the SimpleRNN reached 4.17, better than the LSTM without it. I could not use it in the LSTM and GRU, because it disables the fast GPU implementation and each epoch went from seconds to minutes.
+
+## Generating text
+
+Starting from a seed phrase, the model writes one character at a time. How it chooses each character changes everything.
+
+| Strategy | Text generated from *"la inmigración"* |
+|---|---|
+| Greedy | la inmigración en el contrato de la constitución de la constitución de la constitución… |
+| Beam search | la inmigración argentina en la constitución de la inmigración argentina de la constitución… |
+| Beam search with sampling, T = 0.5 | la inmigración de los progresos que los progresos que se presentan en la época de la provincia de buenos aires… |
+
+- **Greedy falls into a loop** within 20 to 35 characters. Once it writes *"de la constitución"*, the context asks for the same phrase again.
+- **Beam search starts better** but loops on a longer cycle.
+- **Sampling with a temperature** breaks the loops. At 0.25 it behaves almost like beam search; at 2.0 it invents words such as *"insimestos"* and *"centidad"*. The best temperature depended on the seed and fell between 0.5 and 1.5.
+
+## What it shows
+
+The model learned the form of the book, its spelling, vocabulary and register, but not its content. It writes sentences that sound like 1911 and say nothing. That is the gap that larger models and word-level training try to close.

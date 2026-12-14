@@ -1,0 +1,69 @@
+---
+title: "Forecasting Buenos Aires' electricity demand"
+description: "Which matters more for a one-week forecast of daily electricity demand: the model or the information it gets? Six models over a full test year, from Holt-Winters to Prophet."
+date: 2026-12-10
+image: ../../assets/img/projects/thumb-electricity.jpg
+image-alt: "Scatter of daily electricity demand against temperature, forming a U shape."
+categories: [Data analysis]
+---
+
+::: project-facts
+<dl><dt>Question</dt><dd>Which type of model best forecasts daily demand 1 to 7 days ahead, and how much do the day type and the temperature add?</dd></dl>
+<dl><dt>Data</dt><dd>CAMMESA, daily demand of Greater Buenos Aires, January 2017 to October 2026: 3,591 days.</dd></dl>
+<dl><dt>Tools</dt><dd>Python, statsmodels (Holt-Winters, SARIMA, SARIMAX), Prophet, scikit-learn</dd></dl>
+<dl><dt>Team</dt><dd>With Rodolfo Di Chiazza</dd></dl>
+:::
+
+## Why it matters
+
+Argentina's wholesale electricity market is opening up to bilateral contracts. Whoever buys energy has to anticipate how much they will use: buying too little means paying spot prices for the shortfall, buying too much means paying for energy nobody uses. Greater Buenos Aires is the country's largest electricity region, with 37.4% of national demand.
+
+We framed the problem as a distributor would face it: every Friday, forecast the average demand of each day of the following week.
+
+## Two hypotheses
+
+- **H1.** Models that know the day type (working day or not) and the temperature forecast better than models that only see the history of the series.
+- **H2.** Adding that information lowers the error more than switching to a different type of model.
+
+## What the data showed
+
+The series was complete: one value per day, no gaps, no duplicates. The exploration settled most of the modeling decisions.
+
+- **No sustained trend.** The yearly average moves between 5,500 and 6,050 MW.
+- **A fixed weekly cycle.** Sunday is about 1,000 MW below a mid-week day, and a holiday behaves like a Sunday.
+- **Temperature draws a U.** Demand is lowest around 20 °C and grows with both cold and heat.
+
+![Daily demand against temperature in the training years. Working days form a parallel cloud above weekends and holidays.](../../assets/img/projects/elec-u-en.png){fig-alt="U-shaped scatter of demand against temperature, with working days above non-working days and a shaded comfort zone between 17.5 and 22.5 degrees."}
+
+Because the relationship is a U, the correlation between demand and temperature is almost zero (−0.17), even though mutual information shows a strong dependence. Linear models cannot use a U directly, so we split temperature into two variables, **degrees of cold** and **degrees of heat**, measured from a comfort zone of 17.5 to 22.5 °C chosen on the training data. With them, a simple regression explains 81% of the variance, against 17% with raw temperature. Each degree of heat adds more demand (336 MW) than each degree of cold (281 MW).
+
+## The models
+
+- **Holt-Winters** (exponential smoothing). The simplest option, and it cannot use outside variables.
+- **SARIMA and SARIMAX.** We identified the order from the ACF and PACF, compared nearby specifications with AIC, likelihood-ratio tests and residual checks, and settled on SARIMA(3,0,0)(0,1,1)₇. With temperature, a (2,0,1) structure fit best.
+- **Prophet.** It adds yearly and weekly cycles but does not use the latest observations.
+
+The models that accept outside variables were run twice: with history only, and with day type and temperature.
+
+## Evaluation
+
+The last full year, November 2025 to October 2026, was held out as test data. We simulated how the model would be used: 52 weekly forecasts of seven days each, adding each week's real data before the next forecast. The benchmark was the naive rule of repeating the same weekday from the previous week.
+
+![Mean absolute error over the 52 weekly forecasts. Dark bars use day type and temperature.](../../assets/img/projects/elec-mae-en.png){fig-alt="Horizontal bar chart of mean absolute error by model. The two models with day type and temperature have the lowest error, around 270 to 310 MW."}
+
+Adding day type and temperature cut the error by about 270 MW, close to half. Switching between model types with the same information moved it by only 20 to 40 MW. Almost all of the gain comes from temperature: day type alone saves about 20 MW.
+
+![Error by days ahead. Without temperature, error climbs quickly after the first day; with it, the curves stay almost flat.](../../assets/img/projects/elec-horizon-en.png){fig-alt="Line chart of mean absolute error for days 1 to 7. The two models with temperature stay between 240 and 340 MW."}
+
+## What we found
+
+- **Both hypotheses hold.** The models with information beat their history-only versions in 47 and 44 of the 52 weeks.
+- **The best model**, Prophet with day type and temperature, had a mean absolute error of 273 MW, about 4.5% of demand. SARIMAX with the same information was close behind, at 306 MW.
+- **The two complement each other.** SARIMAX is slightly better one or two days ahead, because it uses the latest data. Prophet is better from the third day on.
+- **One year of testing is enough** to show the effect of information. It is not enough to declare one model type better: Prophet beat SARIMAX in only 30 of 52 weeks.
+
+## Limitations
+
+The temperature models used the temperature that actually occurred. In practice there would only be a weather forecast, so these results are an upper bound. The day type has no such problem, since holidays are known in advance.
+
+*Final project for Time Series Analysis, Specialization in Artificial Intelligence, University of Buenos Aires (2026).*

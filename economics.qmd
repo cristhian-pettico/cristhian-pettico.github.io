@@ -1,0 +1,17 @@
+---
+title: "Economic analysis"
+description: "Short analyses where I use economics to answer concrete questions about markets, consumers and incentives, written for anyone, not only economists."
+page-layout: article
+listing:
+  id: econ
+  contents: "economics/*/index.qmd"
+  type: grid
+  grid-columns: 3
+  image-height: 170px
+  sort: "date desc"
+  fields: [image, title, description]
+  max-description-length: 400
+---
+
+::: {#econ}
+:::

@@ -11,7 +11,7 @@ format:
     include-in-header: _cv-style.typ
 ---
 
-<!-- This file is generated from the CV bank in the job-search app. Edit the text here; the PDF is rebuilt when the site is published. -->
+<!-- This file is generated from my CV notes. Edit the text here; the PDF is rebuilt when the site is published. -->
 
 ```{=typst}
 #set document(title: "Cristhian Pettico | Economist | Data Analysis & Applied AI", author: "Cristhian Pettico")
@@ -39,7 +39,7 @@ Economist with more than three years of experience in data analysis at PYMNTS, w
 - **Collaboration Tools:** Slack, Teams, Monday.
 - **Languages:** Spanish (native), English (C1)
 
-## Experience
+## Selected experience
 
 ```{=typst}
 #entry("Data Analyst", "PYMNTS", "Buenos Aires, Argentina (Hybrid)", "Dec 2021 – Mar 2025")
@@ -70,9 +70,9 @@ Economist with more than three years of experience in data analysis at PYMNTS, w
 
 ## Selected projects
 
+- **The economics of a coffee route.** Consumer theory applied to a stamp promotion across 16 cafés: how prizes change the consumer's route. [cristhian-pettico.github.io/economics/coffee-route/](https://cristhian-pettico.github.io/economics/coffee-route/)
 - **Retail price gaps in Argentina.** Cleaned and joined a day of the official SEPA price database (millions of records) and modeled how much of the price gap for the same product depends on chain, province and store type. [cristhian-pettico.github.io/projects/retail-prices/](https://cristhian-pettico.github.io/projects/retail-prices/)
-- **Word embeddings for Don Quixote.** Trained Word2Vec on the full novel and showed that the model recovers its episodes and narrative structure. [cristhian-pettico.github.io/projects/word2vec-quijote/](https://cristhian-pettico.github.io/projects/word2vec-quijote/)
-- **AI job-search assistant.** Web app that scores the fit with each posting and drafts a tailored CV, cover letter and interview prep with a language model. [cristhian-pettico.github.io/projects/job-search-app/](https://cristhian-pettico.github.io/projects/job-search-app/)
+- **Blackjack with a camera.** Cards and gestures on a real table with YOLO11 and MediaPipe; 79 photos of our table raised F1 from 0.78 to 0.96. [cristhian-pettico.github.io/projects/blackjack-vision/](https://cristhian-pettico.github.io/projects/blackjack-vision/)
 
 ## Education
 
@@ -80,7 +80,7 @@ Economist with more than three years of experience in data analysis at PYMNTS, w
 #entry("Specialization in Artificial Intelligence (CEIA)", "Universidad de Buenos Aires (UBA) – FIUBA", "", "2026")
 ```
 
-Final project: Prediction system for export and import business opportunities
+Coursework completed; final project in progress.
 
 ```{=typst}
 #entry("MA in Economics", "Universidad Torcuato Di Tella (UTDT)", "", "2017 – 2020")

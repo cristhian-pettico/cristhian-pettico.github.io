@@ -3,7 +3,7 @@ title: "CV"
 pagetitle: "Cristhian Pettico | CV"
 ---
 
-<!-- Generated from the CV bank in the job-search app. You can edit it by hand. -->
+<!-- Generated from my CV notes. You can edit it by hand. -->
 
 Economista con más de tres años de experiencia en análisis de datos en PYMNTS, donde transformé datos de encuestas en informes y presentaciones para empresas nacionales e internacionales y contribuí al desarrollo de índices de desempeño financiero y digital. Trabajo con Python, R, SQL y Excel, automatizo reportes recurrentes y aplico modelos de lenguaje (ChatGPT, Claude y Gemini) al procesamiento de datos y la elaboración de reportes. Completé la cursada de la Maestría en Economía de la Universidad Torcuato Di Tella, fui asesor económico en la Cámara de Diputados de la Nación y estoy terminando la Especialización en Inteligencia Artificial de la UBA.
 
@@ -25,7 +25,11 @@ Economista con más de tres años de experiencia en análisis de datos en PYMNTS
 Español (nativo), inglés (C1)
 
 
-## Experiencia
+## Experiencia seleccionada
+
+::: cv-note
+Estos son los puestos más relevantes para el trabajo que busco hoy, no toda mi trayectoria laboral. La lista completa está en [LinkedIn](https://www.linkedin.com/in/cristhian-pettico-4b19a149) y la comparto con gusto si me la piden.
+:::
 
 ::: cv-entry
 ::: when
@@ -86,7 +90,7 @@ Deloitte Argentina. Buenos Aires, Argentina (Presencial)
 ::: where
 Universidad de Buenos Aires (UBA) – FIUBA
 :::
-Proyecto de trabajo final: Sistema de predicción de oportunidades comerciales para exportación e importación
+Cursada completa; trabajo final en curso.
 :::
 :::
 

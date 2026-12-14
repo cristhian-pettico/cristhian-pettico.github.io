@@ -1,0 +1,38 @@
+---
+title: "C1 Constellation: 539 frases como un mapa de estrellas"
+description: "Una app web que hice para preparar el examen C1 Advanced de Cambridge. Cada frase es una estrella unida a frases relacionadas, y cada tema tiene una historia ilustrada que usa todas sus frases."
+date: 2026-12-11
+image: ../../../assets/img/projects/thumb-c1.jpg
+image-alt: "Cielo nocturno con 17 estrellas brillantes con nombres de temas del examen, cada una rodeada de estrellas chicas unidas por líneas finas."
+categories: [Herramientas para aprender]
+---
+
+::: project-facts
+<dl><dt>Objetivo</dt><dd>Aprender el vocabulario del examen C1 Advanced como una red conectada y no como una lista.</dd></dl>
+<dl><dt>Contenido</dt><dd>539 frases en 17 temas del examen, cada una con su significado, traducción al español y una oración de ejemplo, más 17 historias ilustradas.</dd></dl>
+<dl><dt>Herramientas</dt><dd>HTML, CSS y JavaScript en un solo archivo que funciona en el navegador, sin servidor.</dd></dl>
+<dl><dt>App</dt><dd>[Abrir C1 Constellation](../../../assets/c1-constellation/index.html) (en inglés)</dd></dl>
+:::
+
+## La idea
+
+Las listas de vocabulario son fáciles de leer y difíciles de recordar. Las frases se fijan mejor cuando están unidas a otras frases y a una situación donde se usarían. Por eso, en lugar de una lista, armé un cielo: cada tema del examen es una estrella brillante, cada frase es una estrella chica a su alrededor y unas líneas finas unen las frases que van juntas.
+
+![El mapa completo. Cada estrella brillante es un tema del examen y cada estrella chica es una frase. Las líneas unen temas que comparten una oración.](../../../assets/img/projects/c1-map.jpg){fig-alt="Mapa oscuro con 17 estrellas de colores para temas como Work, Health y Technology, rodeadas de cientos de estrellas chicas unidas por líneas tenues."}
+
+## Cómo funciona
+
+- **Vínculos entre frases.** Cada vínculo dice cómo se relacionan dos frases: parecidas, opuestas, que van juntas, de la misma familia o usadas en la misma oración. Al tocar una estrella se abre su frase y se puede viajar de una frase relacionada a la siguiente.
+- **Puentes entre temas.** Una oración como "a heavy workload with no work-life balance leads to burnout" une Work con Health. El botón *Path* encuentra la cadena de oraciones que lleva de un tema a otro, algo útil para los ensayos del examen.
+- **Una historia por tema.** Cada tema tiene una historia ilustrada en varias escenas que usa todas sus frases.
+- **Progreso.** Las estrellas se encienden a medida que se aprenden las frases, y hay ejercicios en varios formatos, como escribir una frase a partir de sus primeras letras, que se concentran en las más flojas. El progreso se guarda en el navegador.
+
+![Al abrir el tema Health aparecen sus 50 frases y las líneas que lo unen con otros temas.](../../../assets/img/projects/c1-health.jpg){fig-alt="Vista cercana de la estrella del tema Health con frases como balanced diet, side effects y recover from alrededor, y líneas rosas hacia otros temas."}
+
+![La historia de Work and careers. Cada frase resaltada pertenece al tema; al tocarla se ve su significado.](../../../assets/img/projects/c1-text.jpg){fig-alt="Un texto titulado Ten years in one company con unas veinte frases resaltadas como earn a living, hands-on experience y entry-level job."}
+
+## Lo que aprendí
+
+Diseñar la app fue una forma de estudiar: para escribir los vínculos y las historias tuve que entender exactamente cómo se usa cada frase. También me sirvió para practicar cómo convertir un conjunto grande de contenido en una interfaz que siga siendo simple de usar.
+
+[Abrir C1 Constellation](../../../assets/c1-constellation/index.html){.btn .btn-primary}

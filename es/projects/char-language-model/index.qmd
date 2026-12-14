@@ -1,0 +1,49 @@
+---
+title: "Un modelo de lenguaje que escribe como un libro de 1911"
+description: "Entrené tres redes recurrentes, carácter por carácter, con un libro de 1911 sobre la sociedad argentina, y comparé cómo generan texto con búsqueda greedy, beam search y muestreo."
+date: 2026-10-08
+image: ../../../assets/img/projects/thumb-charlm.jpg
+image-alt: "Frase generada: 'la sociedad argentina en la época de la constitución de los progresos...'"
+categories: [Inteligencia artificial]
+---
+
+::: project-facts
+<dl><dt>Pregunta</dt><dd>¿Qué aprende un modelo chico, carácter por carácter, a partir de un solo libro, y qué estrategia de generación da el mejor texto?</dd></dl>
+<dl><dt>Datos</dt><dd>*Las transformaciones de la sociedad argentina y sus consecuencias institucionales (1853 à 1910)*, de H. C. Rivarola (1911), de Project Gutenberg.</dd></dl>
+<dl><dt>Herramientas</dt><dd>Python, TensorFlow/Keras (SimpleRNN, LSTM, GRU)</dd></dl>
+<dl><dt>Contexto</dt><dd>Procesamiento de Lenguaje Natural, Especialización en IA, Universidad de Buenos Aires</dd></dl>
+:::
+
+## Por qué un libro de 1911
+
+El libro describe cómo la inmigración, la Constitución de 1853 y el crecimiento económico transformaron la Argentina. Su prosa es formal y pareja, con grafías antiguas como *á* en lugar de *a*, lo que hace fácil ver si un modelo realmente aprendió el estilo.
+
+Saqué el encabezado y la licencia de Project Gutenberg, el índice, las tablas estadísticas, las notas al pie y los títulos, y me quedé solo con la prosa: 219.129 caracteres con un vocabulario de 60. El último 10% del texto quedó reservado para validación.
+
+## Tres redes recurrentes
+
+Cada modelo lee 100 caracteres y aprende a predecir el siguiente en cada posición. Comparé una SimpleRNN, una LSTM y una GRU con la misma configuración y medí la perplejidad sobre el texto de validación después de cada época.
+
+![Perplejidad de validación por época. Menor es mejor.](../../../assets/img/projects/charlm-perplexity.png){fig-alt="Gráfico de líneas de la perplejidad de validación de SimpleRNN, LSTM y GRU a lo largo de unas 35 épocas."}
+
+- **La LSTM fue la mejor**, con una perplejidad de 4,24, seguida por la GRU (4,34) y la SimpleRNN (4,50).
+- **La GRU aprendió más rápido pero sobreajustó antes:** su mejor época fue la séptima, y después la validación empeoró mientras el entrenamiento seguía mejorando.
+- **Regularizar pesó tanto como la arquitectura.** Con recurrent dropout, la SimpleRNN llegó a 4,17, mejor que la LSTM sin él. No pude usarlo en la LSTM y la GRU, porque desactiva la implementación rápida en GPU y cada época pasaba de segundos a minutos.
+
+## Generar texto
+
+A partir de una frase semilla, el modelo escribe un carácter por vez. Cómo elige cada carácter lo cambia todo.
+
+| Estrategia | Texto generado a partir de *"la inmigración"* |
+|---|---|
+| Greedy | la inmigración en el contrato de la constitución de la constitución de la constitución… |
+| Beam search | la inmigración argentina en la constitución de la inmigración argentina de la constitución… |
+| Beam search con muestreo, T = 0,5 | la inmigración de los progresos que los progresos que se presentan en la época de la provincia de buenos aires… |
+
+- **Greedy entra en un bucle** a los 20 o 35 caracteres. Una vez que escribe *"de la constitución"*, el contexto vuelve a pedir la misma frase.
+- **Beam search arranca mejor**, pero entra en un ciclo más largo.
+- **El muestreo con temperatura** rompe los bucles. Con 0,25 se comporta casi como beam search; con 2,0 inventa palabras como *"insimestos"* y *"centidad"*. La mejor temperatura dependió de la semilla y quedó entre 0,5 y 1,5.
+
+## Qué muestra
+
+El modelo aprendió la forma del libro, su ortografía, su vocabulario y su registro, pero no su contenido. Escribe frases que suenan a 1911 y no dicen nada. Esa es la brecha que intentan cerrar los modelos más grandes y el entrenamiento por palabras.

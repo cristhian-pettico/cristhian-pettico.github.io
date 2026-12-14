@@ -1,0 +1,49 @@
+---
+title: "Leer emociones en rostros, desde cero"
+description: "Una red convolucional armada y entrenada desde cero para reconocer siete emociones, con cada decisión de preprocesamiento basada en los datos. Después, la prueba real: fotos que nunca había visto."
+date: 2026-08-25
+image: ../../../assets/img/projects/thumb-emotions.jpg
+image-alt: "Matriz de confusión normalizada del clasificador de emociones."
+categories: [Visión por computadora]
+---
+
+::: project-facts
+<dl><dt>Pregunta</dt><dd>¿Qué tan bien distingue siete emociones una CNN entrenada desde cero, y se sostiene con fotos nuevas?</dd></dl>
+<dl><dt>Datos</dt><dd>Imágenes de rostros etiquetadas con siete emociones: unas 12.000 para entrenamiento y 3.068 para validación.</dd></dl>
+<dl><dt>Herramientas</dt><dd>Python, PyTorch, torchvision, OpenCV, scikit-learn</dd></dl>
+<dl><dt>Contexto</dt><dd>Aprendizaje Profundo, Especialización en IA, Universidad de Buenos Aires</dd></dl>
+:::
+
+## Decisiones basadas en los datos
+
+Primero vino la exploración, y cada decisión de preprocesamiento responde a algo que mostró.
+
+- **Escala de grises.** La emoción está en la geometría del rostro: cejas, boca, arrugas. Además el dataset mezcla fotos a color, en blanco y negro y hasta dibujos, así que el color solo sumaba ruido.
+- **Muestreo rebalanceado.** Alegría tenía 4.772 imágenes de entrenamiento y miedo apenas 281, una diferencia de 17 a 1. Sin compensarla, la red aprendería a predecir la clase mayoritaria.
+- **Aumento de datos.** Espejado, rotaciones chicas, desplazamientos, cambios de brillo y contraste, y borrado al azar para simular anteojos o manos. Sin espejado vertical: una cara dada vuelta no es un caso real.
+- **Nada extra en validación.** Tiene que medir los datos tal como llegan.
+
+## La red
+
+Cuatro bloques convolucionales, cada uno con dos convoluciones de 3 × 3, normalización por lotes y dropout creciente, seguidos de un clasificador chico: 1,76 millones de parámetros, dos tercios en las convoluciones. Se entrenó con AdamW, label smoothing y una tasa de aprendizaje que se reduce a la mitad cuando la validación deja de mejorar, eligiendo la época con mejor F1 macro.
+
+![Pérdida, accuracy y F1 macro por época en entrenamiento y validación. La línea punteada marca la época elegida.](../../../assets/img/projects/emotions-curves.png){fig-alt="Tres gráficos de líneas de pérdida, accuracy y F1 macro de entrenamiento y validación a lo largo de unas 70 épocas."}
+
+## Resultados
+
+Sobre las 3.068 imágenes de validación: **82% de accuracy y un F1 macro de 0,74**, que pondera igual a las siete emociones.
+
+![Matrices de confusión en validación, en cantidades y normalizadas por fila.](../../../assets/img/projects/emotions-confusion.png){fig-alt="Dos matrices de confusión de las siete emociones, con los valores más altos en la diagonal."}
+
+- **Alegría y sorpresa son las más fáciles**, con F1 de 0,92 y 0,84.
+- **Disgusto es la más débil, y el problema está en la precisión.** Su columna junta errores de seriedad, alegría y tristeza: de 268 predicciones de disgusto, solo 107 fueron correctas.
+- **Miedo tiene menos imágenes y el peor recall (0,65).** Se confunde con sorpresa, que comparte ojos muy abiertos y cejas levantadas. A 96 × 96 píxeles en grises, la tensión de las cejas que las distingue casi se pierde.
+- **El rebalanceo se nota en los promedios:** recall de 0,78 contra precisión de 0,72. Sobremuestrear las clases chicas hace que el modelo las prediga más seguido, que era el intercambio buscado.
+
+## La prueba real
+
+Con 12 fotos nuevas, el modelo acertó apenas **2**. No fue al azar: predijo enojo en 7 de las 12. Las fotos eran retratos completos, mientras que los rostros de entrenamiento venían recortados, así que al redimensionarlas la cara se deformaba.
+
+Agregar un detector de rostros para recortar cada foto antes de clasificarla más que duplicó los aciertos, a **5 de 12**. Las dos fotos de alegría pasaron de enojo a alegría con 96% y 99% de confianza. Los dos aciertos anteriores resultaron ser de casualidad: sin la deformación, esas expresiones sutiles se leyeron como seriedad y tristeza. Los errores que quedan caen entre emociones que también se confunden en validación.
+
+**La lección:** un puntaje de validación solo se sostiene si los datos nuevos se preparan exactamente como los de entrenamiento. Acá, el recorte importó más que la red.

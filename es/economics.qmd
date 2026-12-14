@@ -1,0 +1,17 @@
+---
+title: "Análisis económico"
+description: "Análisis breves en los que uso la economía para responder preguntas concretas sobre mercados, consumidores e incentivos, escritos para cualquier lector, no solo para economistas."
+page-layout: article
+listing:
+  id: econ
+  contents: "economics/*/index.qmd"
+  type: grid
+  grid-columns: 3
+  image-height: 170px
+  sort: "date desc"
+  fields: [image, title, description]
+  max-description-length: 400
+---
+
+::: {#econ}
+:::

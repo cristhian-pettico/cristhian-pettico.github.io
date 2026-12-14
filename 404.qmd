@@ -1,0 +1,8 @@
+---
+title: "Page not found"
+pagetitle: "Cristhian Pettico | Page not found"
+---
+
+The page you are looking for does not exist or has moved. Go to the [home page](/index.html) or see [all my projects](/projects/index.html).
+
+*La página que buscás no existe o cambió de lugar. Andá a la [página de inicio](/es/index.html) o mirá [todos mis proyectos](/es/projects/index.html).*

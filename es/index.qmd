@@ -7,9 +7,9 @@ page-layout: article
 listing:
   id: featured
   contents:
-    - ./projects/retail-prices/index.qmd
-    - ./projects/job-search-app/index.qmd
-    - ./projects/logo-detection/index.qmd
+    - ./economics/coffee-route/index.qmd
+    - ./projects/electricity-demand/index.qmd
+    - ./projects/blackjack-vision/index.qmd
   sort: false
   type: grid
   grid-columns: 3
@@ -65,7 +65,7 @@ Aprendizaje automático, modelos de lenguaje y visión por computadora aplicados
 [Todos los proyectos](projects/index.qmd)
 
 ::: now
-**Ahora mismo** estoy terminando el proyecto final de la especialización en IA: un sistema que predice oportunidades comerciales para exportadores e importadores. Busco puestos semi senior en análisis de datos, investigación de mercado y económica, e inteligencia artificial aplicada, en modalidad remota o en cualquier ciudad de Argentina.
+**Ahora mismo** estoy terminando el proyecto final de la Especialización en Inteligencia Artificial. Busco puestos semi senior en análisis de datos, investigación de mercado y económica, e inteligencia artificial aplicada, en modalidad remota o en cualquier ciudad de Argentina.
 :::
 
 ## Contacto
