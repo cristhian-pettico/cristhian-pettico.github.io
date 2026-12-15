@@ -5,7 +5,7 @@ pagetitle: "Cristhian Pettico | Resume"
 
 <!-- Generated from my CV notes. You can edit it by hand. -->
 
-Economist with more than three years of experience in data analysis at PYMNTS, where I turned survey data into reports and presentations for domestic and international companies and contributed to indices of companies' financial and digital performance. I work with Python, R, SQL and Excel, automate recurring reports, and apply large language models (ChatGPT, Claude and Gemini) to data processing and reporting. I completed the coursework of the MA in Economics at Universidad Torcuato Di Tella, was an economic advisor at Argentina's Chamber of Deputies, and am completing the Specialization in Artificial Intelligence at the University of Buenos Aires.
+Economist specializing in data analysis and applied artificial intelligence. I have experience turning survey and market data into clear reports, indices and presentations for companies, and analyzing the economic impact of public policy. I have worked with Python, R, PowerPoint and Excel, and I also know SQL, Power BI and large language models (LLMs). I am interested in making processes more efficient, identifying winners and losers in different systems, and uncovering what isn't obvious at first glance. Academically, I completed the coursework of an MA in Economics at Universidad Torcuato Di Tella and am finishing a Specialization in Artificial Intelligence at the University of Buenos Aires.
 
 ::: btn-row
 [Download my resume (PDF)](cv/Cristhian-Pettico-Resume.pdf){.btn .btn-primary download=""}

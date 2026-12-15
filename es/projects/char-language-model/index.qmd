@@ -4,7 +4,7 @@ description: "Entrené tres redes recurrentes, carácter por carácter, con un l
 date: 2026-10-08
 image: ../../../assets/img/projects/thumb-charlm.jpg
 image-alt: "Frase generada: 'la sociedad argentina en la época de la constitución de los progresos...'"
-categories: [Inteligencia artificial]
+categories: [Procesamiento de lenguaje]
 ---
 
 ::: project-facts

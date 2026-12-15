@@ -4,7 +4,7 @@ description: "I trained three recurrent networks, character by character, on a 1
 date: 2026-10-08
 image: ../../assets/img/projects/thumb-charlm.jpg
 image-alt: "Generated sentence: 'la sociedad argentina en la época de la constitución de los progresos...'"
-categories: [Artificial intelligence]
+categories: [Language processing]
 ---
 
 ::: project-facts

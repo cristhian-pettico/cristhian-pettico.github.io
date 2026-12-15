@@ -1,10 +1,10 @@
 ---
-title: "C1 Constellation: 539 frases como un mapa de estrellas"
+title: "Aprender inglés recorriendo un mapa de estrellas"
 description: "Una app web que hice para preparar el examen C1 Advanced de Cambridge. Cada frase es una estrella unida a frases relacionadas, y cada tema tiene una historia ilustrada que usa todas sus frases."
 date: 2026-12-11
 image: ../../../assets/img/projects/thumb-c1.jpg
 image-alt: "Cielo nocturno con 17 estrellas brillantes con nombres de temas del examen, cada una rodeada de estrellas chicas unidas por líneas finas."
-categories: [Herramientas para aprender]
+categories: [Lenguajes]
 ---
 
 ::: project-facts

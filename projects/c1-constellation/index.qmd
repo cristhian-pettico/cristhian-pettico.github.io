@@ -1,10 +1,10 @@
 ---
-title: "C1 Constellation: 539 phrases as a map of stars"
+title: "Learning English by exploring a map of stars"
 description: "A web app I built to prepare for the Cambridge C1 Advanced exam. Each phrase is a star linked to related phrases, and every topic has an illustrated story that uses all of its phrases."
 date: 2026-12-11
 image: ../../assets/img/projects/thumb-c1.jpg
 image-alt: "Night sky with 17 bright stars labeled with exam topics, each surrounded by small stars joined by thin lines."
-categories: [Learning tools]
+categories: [Languages]
 ---
 
 ::: project-facts

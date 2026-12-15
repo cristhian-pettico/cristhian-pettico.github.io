@@ -16,7 +16,7 @@ listing:
   - id: ai
     contents: "*/index.qmd"
     include:
-      categories: "Inteligencia artificial"
+      categories: "Procesamiento de lenguaje"
     type: grid
     grid-columns: 3
     image-height: 170px
@@ -36,7 +36,7 @@ listing:
   - id: tools
     contents: "*/index.qmd"
     include:
-      categories: "Herramientas para aprender"
+      categories: "Lenguajes"
     type: grid
     grid-columns: 3
     image-height: 170px
@@ -47,14 +47,14 @@ listing:
 
 ## Análisis de datos
 
-Limpiar, unir y explorar datos para responder preguntas de negocio y de mercado.
+Limpiar, unir, explorar o generar pronósticos con datos para responder preguntas de negocio y de mercado.
 
 ::: {#data}
 :::
 
-## Inteligencia artificial
+## Procesamiento de lenguaje
 
-Modelos de lenguaje y aprendizaje automático, desde entrenar mis propios modelos hasta construir herramientas sobre ellos.
+Modelos que aprenden del texto, desde captar el significado de las palabras hasta escribir texto nuevo.
 
 ::: {#ai}
 :::
@@ -66,9 +66,9 @@ Enseñarle a una computadora a encontrar y reconocer cosas en imágenes.
 ::: {#vision}
 :::
 
-## Herramientas para aprender
+## Lenguajes
 
-Apps interactivas que hago para estudiar.
+Programas y aplicaciones que creo para aprender idiomas más rápido.
 
 ::: {#tools}
 :::

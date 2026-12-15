@@ -27,7 +27,7 @@ format:
 
 ## Perfil
 
-Economista con más de tres años de experiencia en análisis de datos en PYMNTS, donde transformé datos de encuestas en informes y presentaciones para empresas nacionales e internacionales y contribuí al desarrollo de índices de desempeño financiero y digital. Trabajo con Python, R, SQL y Excel, automatizo reportes recurrentes y aplico modelos de lenguaje (ChatGPT, Claude y Gemini) al procesamiento de datos y la elaboración de reportes. Completé la cursada de la Maestría en Economía de la Universidad Torcuato Di Tella, fui asesor económico en la Cámara de Diputados de la Nación y estoy terminando la Especialización en Inteligencia Artificial de la UBA.
+Economista especializado en análisis de datos e inteligencia artificial aplicada. Tengo experiencia transformando datos de encuestas y de mercado en informes, índices y presentaciones claras para empresas, y analizando el impacto económico de políticas públicas. Trabajé con Python, R, PowerPoint y Excel, y también tengo conocimientos de SQL, Power BI y modelos de lenguaje (LLM). Me interesa hacer los procesos más eficientes, detectar ganadores y perdedores en distintos sistemas y descubrir lo que no está a simple vista. En lo académico, cursé una Maestría en Economía en la Universidad Torcuato Di Tella y estoy terminando una Especialización en Inteligencia Artificial en la UBA.
 
 ## Competencias
 

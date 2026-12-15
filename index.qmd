@@ -66,9 +66,6 @@ Machine learning, language models and computer vision applied to real problems, 
 
 [All projects](projects/index.qmd)
 
-::: now
-**Right now** I am finishing [my final project](research/historical-press/index.qmd) for the Specialization in Artificial Intelligence, which reads Argentina's historical press with AI. I am looking for semi-senior roles in data analysis, market and economic research, and applied AI, remote or anywhere in Argentina.
-:::
 
 ## Contact
 

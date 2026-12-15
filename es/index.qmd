@@ -66,9 +66,6 @@ Aprendizaje automático, modelos de lenguaje y visión por computadora aplicados
 
 [Todos los proyectos](projects/index.qmd)
 
-::: now
-**Ahora mismo** estoy terminando [mi trabajo final](research/historical-press/index.qmd) de la Especialización en Inteligencia Artificial, que lee con IA la prensa histórica argentina. Busco puestos semi senior en análisis de datos, investigación de mercado y económica, e inteligencia artificial aplicada, en modalidad remota o en cualquier ciudad de Argentina.
-:::
 
 ## Contacto
 

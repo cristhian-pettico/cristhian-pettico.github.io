@@ -16,7 +16,7 @@ listing:
   - id: ai
     contents: "*/index.qmd"
     include:
-      categories: "Artificial intelligence"
+      categories: "Language processing"
     type: grid
     grid-columns: 3
     image-height: 170px
@@ -36,7 +36,7 @@ listing:
   - id: tools
     contents: "*/index.qmd"
     include:
-      categories: "Learning tools"
+      categories: "Languages"
     type: grid
     grid-columns: 3
     image-height: 170px
@@ -47,14 +47,14 @@ listing:
 
 ## Data analysis
 
-Cleaning, joining and exploring data to answer business and market questions.
+Cleaning, joining, exploring and forecasting with data to answer business and market questions.
 
 ::: {#data}
 :::
 
-## Artificial intelligence
+## Language processing
 
-Language models and machine learning, from training my own models to building tools on top of them.
+Models that learn from text, from capturing what words mean to writing new text.
 
 ::: {#ai}
 :::
@@ -66,9 +66,9 @@ Teaching a computer to find and recognize things in images.
 ::: {#vision}
 :::
 
-## Learning tools
+## Languages
 
-Interactive apps I build to study.
+Programs and apps I build to learn languages faster.
 
 ::: {#tools}
 :::
