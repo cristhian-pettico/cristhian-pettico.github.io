@@ -1,0 +1,551 @@
+<!doctype html><html lang="en"><head><link rel="alternate" hreflang="es" href="index.html"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>An economic analysis of the Ruta del Café</title><meta name="description" content="A simple microeconomic explanation of how we spread our visits among cafés and of how the stamps and prizes of the Ruta del Café change that decision."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Public+Sans:wght@400..800&display=swap"><style>*{box-sizing:border-box}html{background:#faf8f2;color:#28251f;font:17px/1.62 var(--body)}body{margin:0}main{max-width:1280px;margin:auto;padding:clamp(20px,3.5vw,48px)}header{padding:2rem 0 1.3rem;border-top:5px solid #754125}h1,h2,h3,figcaption{font-family:var(--display);line-height:1.17}h1{font-size:clamp(1.9rem,3.5vw,3rem);letter-spacing:-.035em;margin:0}.subtitle{font-size:1.2rem;color:#575048;margin:.9em 0 0}nav{display:flex;gap:1.5rem;flex-wrap:wrap;padding:.8rem 0;border-block:1px solid #bdb6a6}a{color:#714027;text-underline-offset:.23em}h2{font-size:2.25rem;margin:2.2rem 0 1rem}h3{font-size:1.48rem;margin:2rem 0 .8rem}p{margin:.8rem 0}figure{background:#eeeade;padding:1.3rem;margin:1.5rem 0}figcaption{font-size:1.35rem;margin-bottom:1rem}.barrow{display:grid;grid-template-columns:6em 1fr 4em;gap:.6rem;align-items:center;font-size:.9rem}.barrow b{text-align:right;font-variant-numeric:tabular-nums}.track i{display:block;height:.78rem;background:#976e54}.barrow+.barrow i{background:#356555}small{display:block;margin-top:.85rem}.pending{font-size:.9rem;color:#5d554c;border-left:2px solid #ad937c;padding-left:.8rem}.equation{overflow-x:auto;padding:.8rem .65rem;background:#f1eee5;margin:.65rem 0;text-align:center}.equation math{math-style:normal}math{font-family:'Cambria Math',math}@media print{main{max-width:none;padding:0}nav{display:none}figure,.equation{break-inside:avoid}h2,h3{break-after:avoid}}.knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:.7rem 1.3rem}.knob{display:grid;grid-template-columns:1fr auto;font-size:.85rem}.knob input{grid-column:1;max-width:95%;accent-color:#356555}.knob output{grid-column:2;font-variant-numeric:tabular-nums}.sim{background:#f1eee5;padding:1rem;margin:1.5rem 0}.sim svg{width:100%;max-width:460px;font:10px var(--body)}.sim table{width:100%;border-collapse:collapse;font-size:.84rem}.sim th,.sim td{padding:.32rem;text-align:right;border:1px solid #c6c2b8}.sim th:first-child{text-align:left}.sim caption{text-align:left}.peak{background:#315e50;color:white}.gain{background:#e1eade}.loss{background:#f2e4db}.overflow{overflow-x:auto}.sim h4{margin-bottom:.5rem}.cfpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;max-width:980px;margin:1rem auto}.cfpanel{margin:0;padding:clamp(1rem,3vw,1.6rem);background:#fffdf7;border:1px solid #d8d0bf;border-radius:12px;min-width:0}.cfwide{max-width:790px;margin:1rem auto}.cfpanel figcaption{margin:0 0 .8rem;font-size:1.3rem}.cfintro,.cfpanel small{font-size:.86rem;color:#514b43}.cfbuttons{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}.cfbuttons button{font:inherit;font-size:.83rem;padding:.3rem .7rem;color:#3a443e;background:#faf7ee;border:1px solid #cdc4b4;border-radius:99px;cursor:pointer}.cfbuttons button[aria-pressed=true]{color:white;background:#30594f;border-color:#30594f}.cfbuttons button:disabled{opacity:.45;cursor:default}.cfbuttons strong{font-size:.85rem;padding:0 .35rem}.cfmap{display:block;width:100%;max-width:275px;margin:0 auto}.shop{cursor:pointer}.shop circle{fill:var(--tone)}.shop text{fill:#fff;text-anchor:middle;font:bold 10px var(--body);pointer-events:none}.shop[aria-pressed=true] circle,.shop:focus-visible circle{stroke:#201c17;stroke-width:3}.cfmap:not(.revealed) .shop3{visibility:hidden}.cfmap.revealed .shop3{animation:cfAppear .55s ease-out}.cflegend{display:flex;flex-wrap:wrap;gap:.2rem .8rem;font-size:.76rem}.cflegend b{color:var(--tone)}.cfvals{display:grid;gap:.85rem;margin:1.3rem 0}.cfvalname{display:flex;justify-content:space-between;gap:.5rem;font-size:.88rem}.cftrack{background:#eee9df;height:.65rem;border-radius:10px;overflow:hidden}.cftrack i{display:block;background:var(--tone);height:100%;border-radius:inherit;transition:width .35s}.cfvalname+.cftrack i{transform-origin:left}.cfvals.play .cftrack i{animation:cfGrow .85s ease-out}.cfreading{display:grid;grid-template-columns:7em 1fr 5em;align-items:center;gap:.6rem;margin:.8rem 0;font-size:.9rem}.cfreading b{text-align:right}.cfduo{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.85rem}.cfduo>div{padding:.8rem;background:#f2ede3;border-radius:6px}.cfduo .chosen{background:#e0eee4;box-shadow:inset 0 0 0 1px #83a18b}.cfduo b,.cfduo span{display:block}.cfduo span{font-size:.8rem}.cfdecision{font-weight:600;font-size:.95rem}@keyframes cfGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes cfAppear{from{opacity:0}to{opacity:1}}@media(max-width:720px){.cfpair{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.cfpanel *{animation:none!important;transition:none!important}}.visitPanel{max-width:940px;margin:1rem auto}.visitKnobs,.visitGroup{display:grid;gap:.3rem}.visitGroup{row-gap:0}.visitKnobs{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1rem 0}.visitKnobs label{font-size:.88rem;font-weight:600}.visitKnobs input{display:block;width:100%;accent-color:#27695e}.visitKnobs output{float:right}.visitGroup h4{font-size:.92rem;margin:.9rem 0 .25rem}.visitRow{font:inherit;font-size:.85rem;color:inherit;width:100%;display:grid;grid-template-columns:2.2rem 1fr 4.4rem;gap:.5rem;align-items:center;background:transparent;border:1px solid transparent;border-radius:4px;padding:.16rem .4rem;cursor:pointer}.visitRow:hover{background:#f8fbf5}.visitBest{background:#fff7d8;border-color:#a77c36}.visitTrack{display:block;height:.53rem;position:relative;background:#d6dfd4;border-radius:3px}.visitTrack i{display:block;height:100%;background:var(--hue);border-radius:3px;transition:width .25s}.visitTrack em{position:absolute;top:-3px;height:18px;width:2px;background:#29251f}.visitValue{text-align:right;font-variant-numeric:tabular-nums}.visitPanel .cfbuttons{margin:1rem 0 .3rem}.visitColumns{margin-top:1rem}.visitPanel .cfintro:after{content:' En este ejemplo, todas cobran $4.000.'}#visitTrail{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:.3rem 0;padding:0}#visitTrail li{background:#fffdf7;padding:.1rem .4rem;border-radius:4px;font-size:.85rem}#visitTrail li+li:before{content:'→ ';color:#69513e}.routeMapPanel{max-width:650px;margin:1rem auto}.visitPanel{max-width:1120px}.visitPanel .cfintro:after{content:none}.visitColumns{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(235px,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:start}.visitSide{background:#f4efe5;padding:1rem;border-radius:8px;position:sticky;top:.75rem}.visitPanel h4{margin:.65rem 0 .4rem}.visitSide h4{margin-top:0}.visitScore{display:grid;gap:.1rem;margin:.5rem 0}.visitScore span{font-size:.85rem}.visitScore strong{font:600 1.9rem var(--display);color:#255749}.visitPrices{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;font-size:.9rem}.visitPrices select{padding:.25rem}.visitPrices input{accent-color:#76523a;max-width:36%}.visitKnobs small,.visitCompare small{font-weight:400;margin:.2rem 0 .6rem}.visitCompare{margin-top:1rem;border-top:1px solid #d8d0bf}.visitCompare table{width:100%;border-collapse:collapse;font-size:.85rem}.visitCompare th,.visitCompare td{text-align:left;padding:.45rem;border-bottom:1px solid #ddd4c6}.visitCompare td:nth-child(3),.visitCompare td:nth-child(4){white-space:nowrap}.visitCompare tr:first-child{background:#e8efe7}.visitCompare button{background:none;border:0;text-decoration:underline;cursor:pointer}.visitPanel,.visitLesson{font-size:.9rem}.visitPanel .cfintro{font-size:inherit}.visitPanel small{font-size:smaller}#visitAuto{background:#754125;color:white;border-color:#754125}#visitTrail{max-height:9rem;overflow:auto}#visitAdvice{font-size:.9rem}@media(max-width:700px){.visitColumns{grid-template-columns:1fr}.visitSide{position:static}.visitCompare table{min-width:500px}}.visitRow{cursor:default}.visitRow .pickCafe,.visitRow .pickBar{border:0;padding:0;background:transparent;cursor:pointer;color:inherit;font:inherit}.visitRow .pickCafe{font-weight:bold}.pickBar{display:block;width:100%;height:100%}.priceHandle{position:absolute;top:50%;transform:translate(-50%,-50%);width:20px;height:27px;cursor:ew-resize;touch-action:none;z-index:1}.priceHandle:before{content:'';position:absolute;left:9px;top:6px;height:15px;width:2px;background:#27231d;border-radius:2px;box-shadow:0 0 0 1px white}.priceHandle:after{content:'';position:absolute;top:5px;left:7px;background:#29251f;width:6px;height:3px;border-radius:3px}.priceHandle:focus-visible{outline:2px solid #28685c;border-radius:4px}.visitRow{padding:0 4px}.visitValue{line-height:1.05}.visitPanel{border:0}.visitPanel,.visitLesson{margin:1.2rem 0 0;background:#e7f0e7;border-left:5px solid #396a52;border-radius:6px;padding:1rem 1.2rem}.visitPanel figcaption,.visitLesson h4{font:600 1.25rem var(--display)}.visitLesson button{background:white}.visitLesson #visitExampleNote{font-weight:600}.visitLesson #visitExampleNote:empty{display:none}.visitRow{grid-template-columns:2.2rem 1fr 6.2rem}.visitValue small{display:block;margin:0;font-size:.7rem;line-height:1.05}.visitRail{display:grid;align-content:start;gap:.8rem;min-width:0}.visitRail .visitSide{position:static}.visitRail .visitLesson{margin:0}.visitRail .visitLesson h4{margin-top:0}#visitExampleTrail{display:flex;flex-wrap:wrap;gap:.35rem;padding:0;margin:.5rem 0 0;list-style:none}#visitExampleTrail:empty{display:none}#visitExampleTrail li{background:#fffdf7;border-radius:4px;padding:.12rem .45rem;font-size:.85rem}#visitExampleTrail .foundC1{background:#29594c;color:white;font-weight:bold}.exRow{display:grid;grid-template-columns:2.1rem minmax(40px,1fr) 4rem;align-items:center;gap:.35rem;padding:1px 4px;font-size:.76rem;line-height:1.4}.exRow:nth-child(4n+1){margin-top:.4rem}.exRow.chosen{background:#fff7d8;outline:1px solid #a77c36;border-radius:3px}.exTrack{position:relative;height:.53rem;border-radius:4px;background:#d6dfd4}.exTrack i{display:block;height:100%;border-radius:4px;background:var(--tone);transition:width .45s ease}.exTrack b{position:absolute;top:-3px;height:calc(100% + 6px);width:2px;background:#332f2a;transition:left .4s}.exRow output{text-align:right;font-variant-numeric:tabular-nums}@media(prefers-reduced-motion:reduce){.exTrack>*{transition:none}}.visitPanel,.exampleSection{max-width:1120px;margin:1.25rem auto;padding:clamp(1rem,3vw,1.8rem)}.exampleSection h4{margin-top:0}.exampleColumns{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(220px,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:start;margin-top:1rem}.visitSide,.exampleSummary{background:#f8fbf5;border-radius:8px;padding:.8rem 1rem}.exampleSummary p:first-child{margin-top:0}.visitRow,.exampleSection .exRow{min-height:1.5rem;font-size:.76rem;line-height:1.4;column-gap:.35rem}@media(max-width:700px){.exampleColumns{grid-template-columns:1fr}}.plan{width:100%;border-collapse:collapse;font-size:.92rem;margin:1rem 0;background:#fffdf7}.plan th,.plan td{padding:.45rem .65rem;border:1px solid #d8d0bf;text-align:left;font-variant-numeric:tabular-nums}.plan thead th{background:#eeeade}.plan tbody th{font-weight:600}.plan.totals td:last-child,.plan.totals thead th:last-child{text-align:right}.plan.totals td:last-child{font-weight:600}.plan.nums td,.plan.nums thead th+th{text-align:right}.plan .best th,.plan .best td{background:#e0eee4}.rules{padding-left:1.2rem;margin:.8rem 0}.rules li{margin:.4rem 0}.prop{border-left:3px solid #ad937c;padding:.1rem 0 .1rem 1rem;margin:1.3rem 0}.simTitle{font:600 1.48rem/1.17 var(--display);margin:.6rem 0 .8rem}.sim h5{font-size:1rem;margin:1.5rem 0 .5rem}@media print{.prop,.plan{break-inside:avoid}}.next{margin-top:1.6rem;padding-top:1rem;border-top:1px solid #bdb6a6}:root{--price:#b42a1a}.barKey{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin:.2rem 0 .5rem;font-size:.82rem;color:#3d3832}.barKey span{display:inline-flex;align-items:center;gap:.45rem}.keyBar{display:inline-block;width:1.7rem;height:.53rem;border-radius:3px;background:#27695e}.keyPrice{display:inline-block;width:3px;height:1.1rem;border-radius:2px;background:var(--price);box-shadow:0 0 0 1.5px #fff}.priceHandle:before{left:8.5px;top:4px;height:20px;width:3px;background:var(--price);border-radius:2px;box-shadow:0 0 0 1.5px #fff}.priceHandle:after{top:1px;left:5.5px;width:9px;height:9px;border-radius:50%;background:var(--price);box-shadow:0 0 0 1.5px #fff}.exTrack b{top:-5px;height:calc(100% + 10px);width:3px;margin-left:-1.5px;border-radius:2px;background:var(--price);box-shadow:0 0 0 1.5px #fff}.visitValue small{color:var(--price);font-weight:600}.visitPresets{margin-bottom:.2rem}.visitPresets+small{margin:.3rem 0 .2rem}.routeToggle{justify-content:center;max-width:980px;margin:1.2rem auto 0}.routePair{align-items:stretch}.routePair .routeMapPanel{max-width:none;margin:0}.wtpPanel svg{display:block;width:100%;height:auto;overflow:visible}.wtpGrid{stroke:#e2dccf;stroke-width:1}.wtpTick{font:9px var(--body);fill:#6b645b;text-anchor:end}.wtpBar{transition:transform .55s ease,opacity .45s ease;cursor:default;outline:none}.wtpBar.off{opacity:0;pointer-events:none}.wtpHit{fill:transparent}.wtpBar:hover .wtpHit,.wtpBar:focus-visible .wtpHit{fill:#efe9dc}.wtpName{font:600 9px var(--body);fill:#3d3832;text-anchor:middle}.wtpVal{font:600 8.5px var(--body);fill:#3d3832;text-anchor:middle}.wtpPrice{stroke:var(--price);stroke-width:1.5}.wtpPriceLabel{font:600 9px var(--body);fill:var(--price);text-anchor:end}.wtpPanel small{min-height:2.6em}.pzPair{align-items:start}.pzPair .cfpanel figcaption{font-size:1.15rem}.pzRow{display:grid;grid-template-columns:2.1rem minmax(40px,1fr) 3.9rem;align-items:center;gap:.4rem;padding:1px 5px;font-size:.78rem;line-height:1.5;border-radius:3px}.pzRow.chosen{background:#fff7d8;outline:1px solid #a77c36}.pzTrack{height:.55rem;border-radius:4px;background:#eee9df}.pzTrack i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--tone)}.pzRow output{text-align:right;font-variant-numeric:tabular-nums}.pzLegend{max-width:980px;margin:.2rem auto 1rem;justify-content:center;font-size:.8rem}@media(prefers-reduced-motion:reduce){.wtpBar{transition:none}}main{max-width:56rem}.abstract p,#explicacion>p,#explicacion>ul li,.cfintro{text-align:justify;hyphens:auto;-webkit-hyphens:auto}.abstract{margin:1.6rem 0 0;padding:1.1rem 1.4rem 1.2rem;background:#f1eee5;border-left:4px solid #754125;border-radius:0 6px 6px 0}.abstract h2{font-size:1.3rem;margin:0 0 .5rem}.abstract p{margin:0;font-size:.97rem;line-height:1.6}.caseNote{margin:0 0 .8rem;padding-bottom:.7rem;border-bottom:1px solid #d8d0bf;font-weight:600;font-size:.88rem}.caseNote:empty{display:none}#visitTrail .foundNew{background:#29594c;color:#fff;font-weight:bold}#visitTrail li.foundNew:before{color:#fff}.visitPresets strong{flex-basis:100%;padding:0}.wtpBar.sel .wtpHit{fill:#efe9dc}.wtpBar.sel .wtpName{font-size:10.5px;font-weight:800}.stepPanel{margin:1.2rem 0}.stepPanel .cflegend{margin:1rem 0 .2rem}.stepMap{margin:1rem 0 1.1rem}.stepMap svg{display:block;width:100%;height:auto}.mapLand{fill:#f1ecdf;stroke:#ddd4c2}.mapPark{fill:#dfe8d6}.mapStreet{stroke:#fbf8f1;stroke-width:9;stroke-linecap:round}.mapHome circle{fill:#fffdf7;stroke:#4a3324;stroke-width:1.5}.mapHome path{fill:#4a3324}.mapHome text{font:600 9px var(--body);fill:#4a3324;text-anchor:middle}.mapCafe .dot{fill:#fffdf7;stroke:var(--tone);stroke-width:2}.mapCafe .name{font:bold 10px var(--body);fill:var(--tone);text-anchor:middle}.mapCafe.seen .dot{fill:var(--tone)}.mapCafe.seen .name{fill:#fff}.mapCafe .ring{fill:none;stroke:none}.mapCafe.reserved .ring{stroke:#b0892f;stroke-width:2;stroke-dasharray:4 3}.mapCafe.won .ring{stroke:#b0892f;stroke-width:3}.mapCafe.here .dot{stroke:#28251f;stroke-width:3}.mapCafe .order,.mapCafe .twice{display:none}.mapCafe.seen .order,.mapCafe.two .twice{display:inline}.mapCafe .order circle{fill:#fffdf7;stroke:#4a3324;stroke-width:1}.mapCafe .order text,.mapCafe .twice text{font:bold 8.5px var(--body);fill:#28251f;text-anchor:middle}.mapCafe .twice rect{fill:#fffdf7;stroke:#4a3324;stroke-width:1}.mapCafe .tag{font:600 8.5px var(--body);fill:#6e531a;text-anchor:middle;paint-order:stroke;stroke:#f1ecdf;stroke-width:3px}.mapCafe.won .tag{fill:#28251f;font-weight:800}.leg{stroke:#9a8266;stroke-width:2;stroke-linecap:round;opacity:.75}.leg.lastLeg{stroke:#4a3324;stroke-width:2.8;opacity:1}.leg.fresh{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:legDraw .6s ease-out forwards}@keyframes legDraw{to{stroke-dashoffset:0}}.mapWalker{transition:transform .6s ease-out,opacity .3s}.mapWalker circle{fill:#28251f;stroke:#fffdf7;stroke-width:2}@media(prefers-reduced-motion:reduce){.leg.fresh{animation:none;stroke-dasharray:none}.mapWalker{transition:none}}.stampStrip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.3rem;list-style:none;margin:1rem 0 1.2rem;padding:.9rem .5rem .7rem;background:#f4efe5;border-radius:8px}.stampStrip li{display:grid;justify-items:center;align-content:start;gap:.45rem;font-size:.7rem;color:#5d554c;text-align:center;line-height:1.2}.stampStrip b{display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:50%;font:bold .78rem var(--body);border:1.5px dashed #b9ad97;color:#8a8072;background:#fffdf7;transition:transform .25s}.stampStrip .got b{border:0;background:var(--tone);color:#fff}.stampStrip .prize b{box-shadow:0 0 0 2px #f4efe5,0 0 0 4.5px #b0892f}.stampStrip em{font-style:normal;font-weight:700;color:#28251f}.stampStrip .now b{transform:scale(1.14)}.stampStrip .off{opacity:.38}.stepColumns{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(210px,1fr);gap:clamp(1rem,3vw,2rem);align-items:start}.stepCount{margin:0;font-size:.8rem;color:#5d554c}.stepNow h4{margin:.15rem 0 .5rem;font:600 1.3rem var(--display)}.stepNow p{margin:.55rem 0;font-size:.93rem}.stepPrize{font-weight:600;color:#6e531a}.stepEnd{padding:.6rem .8rem;background:#e0eee4;border-radius:6px;font-weight:600}.stepPrize:empty,.stepEnd:empty{display:none}.stepNow .cfbuttons{margin-top:.9rem}#stepNext{background:#30594f;color:#fff;border-color:#30594f}.stepSide{background:#f4efe5;border-radius:8px;padding:.9rem 1rem}.stepSide .visitScore{margin-top:0}.stepSide .visitScore strong{font-size:1.7rem}.stepWonBox{display:grid;gap:.1rem;margin:.7rem 0;font-size:.85rem}.stepWonBox strong{font-size:.9rem}.stepTrailLabel{margin:.7rem 0 0;font-size:.85rem}.trail{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;margin:.35rem 0 0;padding:0}.trail li{background:#fffdf7;border-radius:4px;padding:.1rem .45rem;font-size:.85rem}.trail .new{background:#29594c;color:#fff;font-weight:bold}@media(max-width:700px){.stepColumns{grid-template-columns:1fr}.stampStrip{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:.8rem}}@media(prefers-reduced-motion:reduce){.stampStrip b{transition:none}}.newLab{display:grid;gap:.1rem}.newLab small{margin:0;font-size:.8rem;color:#5d554c;line-height:1.35}.newPanel .cfintro{margin-bottom:.4rem}.stampPanel,.newPanel{margin:1.2rem 0}.visitPanel,.cfpair,.routeToggle,.pzLegend{max-width:none}.stampCard{display:grid;grid-template-columns:3fr 3fr 4fr;gap:.8rem;margin:1rem 0 .8rem}.stampSeg{background:#f4efe5;border-radius:8px;padding:.8rem .9rem;min-width:0}.stampSeg.maybe{background:transparent;border:1.5px dashed #b9ad97}.stampSeg h5{margin:0 0 .6rem;font-size:.9rem}.stampSeg h5 span{font-weight:400;color:#5d554c}.stampSeg p{margin:.35rem 0 0;font-size:.84rem;line-height:1.45}.stamps{display:flex;gap:.45rem;list-style:none;margin:0 0 .7rem;padding:0}.stamps li{display:grid;justify-items:center;gap:.2rem;font-size:.7rem;color:#5d554c;text-align:center;min-width:2.6rem}.stamps b,.newDots b{display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--tone);color:#fff;font:bold .78rem var(--body)}.stamps .prize b{box-shadow:0 0 0 2px #fffdf7,0 0 0 4.5px #b0892f}.stamps .prize span{font-weight:700;color:#28251f}.newRow{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 1.5rem;align-items:center;gap:.8rem;padding:.45rem 0;border-top:1px solid #e6dfd0;font-size:.92rem}.newRow:first-child{border-top:0}.newRow>.newNum{text-align:right;font:600 1.3rem var(--display);color:#255749}.newDots{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;min-height:2.3rem}.newDots em{color:#6b645b;font-size:.85rem}@media(max-width:720px){.stampCard{grid-template-columns:1fr}.newRow{grid-template-columns:minmax(0,1fr) 1.2rem}.newRow .newDots{grid-column:1;grid-row:2}.newRow .newNum{grid-row:1;grid-column:2}.stamps{flex-wrap:wrap}}.pzPanel{margin:1.2rem 0}.pzPick{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:.6rem 0}.pzPick>strong{font-size:.88rem;min-width:11.5rem}.pzKey{margin:1rem 0 .2rem}.keyPaid{display:inline-block;width:1.7rem;height:.53rem;border-radius:3px;background:#e3b3a8}.pzBars{display:grid;gap:.9rem;margin:.6rem 0 .8rem}.pzHead{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-size:.9rem;margin-bottom:.3rem}.pzHead strong{white-space:nowrap}.pzBar{display:flex;gap:2px;height:1rem;border-radius:5px;overflow:hidden;background:#eee9df}.pzBar i{display:block;height:100%}.pzBar .paid{background:#e3b3a8}.pzBar .gain{background:var(--tone);border-radius:0 5px 5px 0}.pzTotal{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:.6rem 0 0;padding-top:.7rem;border-top:1px solid #d8d0bf;font-size:.92rem}.pzTotal strong{font:600 1.6rem var(--display);color:#255749;white-space:nowrap}.pzVerdict{margin:.3rem 0 0;font-weight:600;font-size:.92rem}@media(max-width:700px){.pzHead{flex-direction:column;gap:.1rem}.pzPick>strong{min-width:100%}}.pzGrid{display:grid;gap:1px;margin:.3rem 0 .6rem}.pzR{display:grid;grid-template-columns:4.2rem minmax(0,1fr) minmax(0,1fr);gap:.8rem;align-items:center;font-size:.8rem;line-height:1.5}.pzH{font-weight:700;font-size:.82rem;padding-bottom:.25rem;border-bottom:1px solid #d8d0bf;margin-bottom:.25rem}.pzCell{display:grid;grid-template-columns:minmax(40px,1fr) 2.9rem 5.3rem;gap:.45rem;align-items:center;padding:1px 6px;border-radius:4px}.pzCell.best{background:#fff7d8;outline:1px solid #a77c36}.pzT{display:block;height:.55rem;border-radius:4px;background:#eee9df}.pzT i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--tone)}.pzCell output{text-align:right;font-variant-numeric:tabular-nums}.pzCell em{font-style:normal;font-weight:700;font-size:.74rem;color:#6e531a;white-space:nowrap}.pzPanel small{margin-top:.5rem}@media(max-width:700px){.pzR{grid-template-columns:2.6rem minmax(0,1fr) minmax(0,1fr);gap:.4rem}.pzCell{grid-template-columns:minmax(24px,1fr) 2.7rem;padding:1px 3px}.pzCell em{display:none}}.stepPanel{padding:1rem 1.2rem .9rem}.cfpanel .stepTop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem 1rem;margin:0 0 .7rem;font-size:1.2rem}.stepBody{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:1.1rem;align-items:start}.stepBody .stepMap{margin:0}.stepNow h4{margin:.05rem 0 .3rem;font:600 1.12rem var(--display)}.stepNow p{margin:.3rem 0;font-size:.85rem;line-height:1.45}.stepNow .stepCount{font-size:.76rem}.stepNow .stepGain{font-weight:700;font-size:.95rem}.stepNow .stepMath{color:#5d554c;font-size:.76rem}.stepGain:empty,.stepMath:empty{display:none}.stepNow .stepEnd{padding:.45rem .6rem;font-size:.82rem}.stepNow .cfbuttons{margin-top:.6rem}.stepStats{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin:.7rem 0 .2rem;padding:.5rem .8rem;background:#f4efe5;border-radius:8px;font-size:.85rem}.stepStats strong{margin-left:.25rem}.stepPanel>small{margin-top:.45rem;font-size:.75rem}@media(max-width:700px){.stepBody{grid-template-columns:1fr}}.cfpanel.stepPanel>figcaption{margin:0 0 .6rem;font-size:1.2rem}.stepViz{display:grid;gap:.5rem;min-width:0}.stepBars svg{display:block;width:100%;height:auto;overflow:visible}.sbBar .ghost{fill:#e9e2d3}.sbBar .now{transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s ease}.sbName{font:600 9px var(--body);fill:#5d554c;text-anchor:middle}.sbBar.chosen .sbName{fill:#28251f;font-weight:800;font-size:10px}.sbTitle{font:600 9.5px var(--body);fill:#3d3832;text-anchor:end}.sbBar .gain{fill:rgba(255,255,255,.38);stroke:#28251f;stroke-width:1.6}.sbBar.gold .gain{fill:#e0b23f;stroke:#6e531a}.gainLabel{font:800 10px var(--body);fill:#28251f;text-anchor:middle;paint-order:stroke;stroke:#fffdf7;stroke-width:3px}.sbBar.gold .gainLabel{fill:#6e531a}.sumBox{margin:.8rem 0 .2rem;padding:.6rem .8rem .55rem;background:#f4efe5;border-radius:8px}.sumHead{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:0 0 .45rem;font-size:.86rem}.sumHead strong{font:600 1.3rem var(--display);color:#255749;white-space:nowrap}.sumBar{position:relative;display:flex;gap:2px;height:.95rem;border-radius:5px;background:#e6dfd0;margin-bottom:1.25rem}.sumBar i{display:block;height:100%;transition:width .5s ease;box-sizing:border-box}.sumBar i:first-child{border-radius:5px 0 0 5px}.sumBar .route{background:#27695e}.sumBar .prize{background:repeating-linear-gradient(135deg,#f0dca6 0 5px,#fbf2d6 5px 10px);outline:1.5px dashed #b0892f;outline-offset:-1.5px}.sumBar .prize.used{background:#d6a93a;outline:0}.sumMark{position:absolute;top:-3px;bottom:-3px;width:2px;background:#28251f}.sumMark span{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);white-space:nowrap;font:600 .7rem var(--body);color:#28251f}.sumKey{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;margin:0;font-size:.8rem}.sumKey span{display:inline-flex;align-items:center;gap:.35rem}.sumKey .k{display:inline-block;width:.8rem;height:.8rem;border-radius:3px}.sumKey .k.route{background:#27695e}.sumKey .k.prize{background:#d6a93a}@media(prefers-reduced-motion:reduce){.sbBar .now,.sumBar i{transition:none}}.capNote{display:block;margin-top:.15rem;font:400 .82rem var(--body);color:#5d554c}.stepGiven{margin:0 0 .7rem;padding:.45rem .7rem;background:#f4efe5;border-radius:6px;font-size:.8rem;line-height:1.45}.stepNow .stepAlert{margin:.35rem 0 .45rem;padding:.5rem .65rem;background:#fbe9e3;border-left:4px solid #b42a1a;border-radius:0 6px 6px 0;font-size:.84rem;color:#5f1a10}.stepAlert[hidden]{display:none}.leg.again{stroke:#b42a1a;stroke-dasharray:5 4;opacity:1}.leg.again.fresh{animation:none;stroke-dashoffset:0}.sumBar{margin-bottom:.5rem}.sumBar .prize{background:repeating-linear-gradient(135deg,#e6bf5c 0 5px,#f7e7b6 5px 10px);outline:1.5px dashed #9a741f}.sumKey .k.prize{background:repeating-linear-gradient(135deg,#e6bf5c 0 3px,#f7e7b6 3px 6px);outline:1px dashed #9a741f}.mapCafe.two .twice rect{fill:#b42a1a;stroke:#fffdf7}.mapCafe.two .twice text{fill:#fff}.rafPanel{margin:1.2rem 0;padding:1rem 1.2rem .9rem}.cfpanel.rafPanel>figcaption{margin:0 0 .6rem;font-size:1.2rem}.rafStart svg{display:block;width:100%;max-width:680px;height:auto;margin:0 auto;overflow:visible}.rafStart .ghost{fill:#e9e2d3}.zoneSeen{fill:#eef2ea}.zoneNew{fill:#fbeeea}.zoneLabel{font:600 9px var(--body);fill:#3d3832;text-anchor:middle}.rafKnobs{display:grid;grid-template-columns:1fr 1fr auto;gap:.6rem 1.4rem;align-items:end;margin:.9rem 0 .8rem}.rafKnobs label{font-size:.86rem;font-weight:600}.rafKnobs output{float:right;font-weight:700}.rafKnobs input{display:block;width:100%;accent-color:#9a741f}.rafExp{display:grid;gap:.05rem;margin:0;font-size:.8rem;text-align:right}.rafExp strong{font:600 1.35rem var(--display);color:#6e531a}.rafRows{display:grid;gap:.5rem}.rafRow{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 6.6rem;gap:.8rem;align-items:center;padding:.4rem .6rem;border:1.5px solid transparent;border-radius:8px}.rafRow p{margin:0;font-size:.84rem;line-height:1.35}.rafRow output{text-align:right;font-weight:700;font-size:.9rem;white-space:nowrap}.rafRow.pick{background:#e0eee4;border-color:#83a18b}.rafBar{position:relative;height:1.35rem;background:#eee9df;border-radius:4px}.rafBar i{position:absolute;top:0;bottom:0;box-sizing:border-box;border-left:1.5px solid #fffdf7;font:700 .66rem/1.35rem var(--body);color:#fff;text-align:center;overflow:hidden;white-space:nowrap;transition:width .25s}.rafBar .gainSeg{background:#27695e}.rafBar .lossSeg{background:#b42a1a}.rafBar .rafSeg{background:#d6a93a;color:#3d2c07}.rafBar .zero{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:#28251f;z-index:1}.rafKey{margin:.6rem 0 .2rem}.rafKey .k{display:inline-block;width:.8rem;height:.8rem;border-radius:3px}.gainK{background:#27695e}.lossK{background:#b42a1a}.rafK{background:#d6a93a}.rafVerdict{margin:.5rem 0;padding:.55rem .75rem;border-radius:6px;background:#f4efe5;font-weight:600;font-size:.9rem}.rafVerdict.goes{background:#fbf0cf}.rafNewLine{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem;margin:.5rem 0 .2rem;font-size:.86rem}.rafNewLine .newDots b{width:1.9rem;height:1.9rem;font-size:.68rem;transition:opacity .25s}.rafNewLine .newDots b.off{opacity:.22}.rafNewLine>strong{font:600 1.3rem var(--display);color:#255749}@media(max-width:700px){.rafKnobs{grid-template-columns:1fr}.rafExp{text-align:left}.rafRow{grid-template-columns:1fr;gap:.3rem}.rafRow output{text-align:left}}@media(prefers-reduced-motion:reduce){.rafBar i,.rafNewLine .newDots b{transition:none}}.rafKnobs2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.6rem;margin:.9rem 0 .9rem}.rafKnobs2 label{font-size:.86rem;font-weight:600}.rafKnobs2 output{float:right;font-weight:700}.rafKnobs2 input{display:block;width:100%;accent-color:#9a741f}.rafCompare{display:grid;gap:.45rem}.rafLine{display:grid;grid-template-columns:13.5rem minmax(0,1fr) 6.8rem;gap:.8rem;align-items:center;font-size:.86rem}.rafLine strong{text-align:right;white-space:nowrap;font-size:.95rem}.rafTrack{height:1.25rem;background:#eee9df;border-radius:5px;overflow:hidden}.rafTrack i{display:block;height:100%;border-radius:0 5px 5px 0;transition:width .25s}.rafTrack .cost{background:#b42a1a}.rafTrack .value{background:#d6a93a}.rafPanel .rafVerdict{margin:.8rem 0 .5rem;background:#e0eee4}.rafPanel .rafVerdict.goes{background:#fbf0cf}@media(max-width:700px){.rafKnobs2{grid-template-columns:1fr}.rafLine{grid-template-columns:1fr 5.8rem;gap:.2rem .6rem}.rafLine span{grid-column:1/-1}}@media(prefers-reduced-motion:reduce){.rafTrack i{transition:none}}.rafCostTrack{display:flex;gap:2px}.rafCostTrack i{border-radius:0;font:700 .68rem/1.25rem var(--body);color:#fff;text-align:center;white-space:nowrap;overflow:hidden}.rafTrack .oppo{background:repeating-linear-gradient(135deg,#b42a1a 0 4px,#e9a79c 4px 8px);border-radius:0 5px 5px 0}.rafHow{margin:.7rem 0 0;font-size:.84rem;line-height:1.45}.rafHow p{margin:.2rem 0}.rafHow summary{cursor:pointer;color:#714027;font-weight:600;margin:.3rem 0}.rafHow ul{margin:.3rem 0;padding-left:1.2rem}.rafHow li{margin:.15rem 0}.rafTargets{margin:.2rem 0 .5rem}.rafTargets strong{padding:0 .3rem 0 0}.rafWhere{margin:0 0 .5rem;font-size:.86rem}.rafKnobs2.one{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center}.rafNeedBox{display:grid;grid-template-columns:1fr auto;gap:0 .6rem;align-items:baseline;margin:0;padding:.45rem .7rem;background:#f4efe5;border-radius:6px;font-size:.8rem}.rafNeedBox strong{font:600 1.3rem var(--display);color:#6e531a;grid-row:1/3;grid-column:2;align-self:center}.rafNeedBox em{font-style:normal;color:#5d554c}.rafCostTrack i{transition:width .25s}@media(max-width:700px){.rafKnobs2.one{grid-template-columns:1fr}}#stepPlay{background:#754125;color:#fff;border-color:#754125}.rafAsk{margin:.1rem 0 .35rem;font-weight:700;font-size:.9rem}.rafPanel .rafTargets{margin:0 0 .6rem}.rafCostTitle{margin:.8rem 0 .45rem;font-weight:700;font-size:.95rem}.rafCosts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.rafCard{padding:.6rem .8rem .55rem;background:#f4efe5;border-radius:8px;border-left:5px solid #b42a1a;min-width:0}.rafCard.oppo{border-left:5px solid transparent;border-image:repeating-linear-gradient(135deg,#b42a1a 0 4px,#e9a79c 4px 8px) 1}.rafCard h5{display:flex;justify-content:space-between;gap:.6rem;margin:0 0 .25rem;font-size:.92rem}.rafCard h5 span{white-space:nowrap}.rafCard p{margin:0 0 .35rem;font-size:.8rem;line-height:1.4;color:#3d3832}.rafCard ul{list-style:none;margin:0;padding:0;font-size:.82rem}.rafCard li{padding:.14rem 0;border-top:1px solid #e2dacb}.rafCard li b{display:inline-block;min-width:1.9rem}.rafTotal{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.8rem;align-items:center;margin:.7rem 0 .2rem;font-size:.9rem;font-weight:700}.rafTotal strong{font-size:1rem;white-space:nowrap}.rafResult{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:.6rem 0 .1rem;padding:.65rem .9rem;background:#fbf0cf;border-radius:8px;font-size:.92rem}.rafResult em{display:block;margin-top:.1rem;font-style:normal;font-size:.8rem;color:#5d554c}.rafResult>strong{font:600 1.8rem var(--display);color:#6e531a;white-space:nowrap}@media(max-width:700px){.rafCosts{grid-template-columns:1fr}.rafTotal{grid-template-columns:1fr auto}.rafTotal .rafTrack{grid-column:1/-1;grid-row:2}}#rafOppo b{padding:0 .35rem;border-radius:3px;background:#8f2114;color:#fff}.rafTag{font:700 8.5px var(--body);fill:#28251f;text-anchor:middle}.rafProbRow{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;margin:0 0 .45rem}.rafProbRow .rafAsk{margin:0}.rafBenefit{margin:0 0 .5rem;font-size:.9rem}.rafBenefit strong{color:#28251f}.rafLines{width:100%;min-width:0}.rafLines svg{display:block;max-width:100%;overflow:visible}.rlGrid{stroke:#ece5d6;stroke-width:1}.rlAxis{stroke:#b9b09f;stroke-width:1}.rlTick{font:10px var(--body);fill:#6b645b;text-anchor:end}.rlUnit{font:10px var(--body);fill:#6b645b;text-anchor:end}.rlStamp{font:600 11px var(--body);fill:#28251f;text-anchor:middle}.rlCafe{font:11px var(--body);fill:#5d554c;text-anchor:middle}.rlPill{fill:#fffdf7;stroke:#d8d0bf;stroke-width:1}.rlPillText{font:700 11px var(--body);fill:#28251f;text-anchor:middle}.rlGain{transition:transform .35s ease}.rlGainLabel{font:600 11px var(--body);fill:#28251f;paint-order:stroke;stroke:#fffdf7;stroke-width:3px}.rafLegend{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;list-style:none;margin:.5rem 0 0;padding:0;font-size:.8rem;color:#3d3832}.rafLegend li{display:flex;align-items:center;gap:.4rem}.rafLegend .kLine{display:inline-block;width:1.3rem;height:3px;border-radius:2px}.rafLegend .kLine.gain{background:#2f6ca6}.rafLegend .kLine.cost{background:#b42a1a}.rafLegend .kBox{display:inline-block;width:.85rem;height:.85rem;border-radius:3px}.rafLegend .kBox.direct{background:#f0d4cf}.rafLegend .kBox.oppo{background:repeating-linear-gradient(135deg,#cf7b70 0 3px,#f3d3cc 3px 7px)}.rafPanel .rafVerdict{margin:.7rem 0 .1rem;padding:.6rem .85rem;border-radius:8px;font-weight:400;font-size:.9rem;line-height:1.45;background:#f4efe5}.rafPanel .rafVerdict.goes{background:#e0eee4}.rafPanel .rafVerdict.even{background:#fbf0cf}.rafPanel .rafVerdict.no{background:#fbeeea}@media(prefers-reduced-motion:reduce){.rlGain{transition:none}}#explicacion>ol li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+/* ===== Diseño v3: una sola hoja de papel cálido, tipografía del sitio, un acento café ===== */
+:root{--paper:#faf8f3;--card:#fffdf8;--soft:#f4efe5;--ink:#221f1a;--muted:#5f584e;--line:#ddd5c5;--accent:#6f3f22;--green:#27695e;--gold:#9a741f;--display:'Newsreader',Georgia,'Times New Roman',serif;--body:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color-scheme:light}
+html{background:var(--paper);color:var(--ink);font:18px/1.65 var(--body)}
+body{background:var(--paper)}
+main{padding:clamp(18px,3.5vw,44px);counter-reset:fig}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3,figcaption{font-family:var(--display);text-wrap:balance}
+/* encabezado */
+header{padding:1.6rem 0 1.4rem;border-top:4px solid var(--accent)}
+.kicker{margin:0 0 .7rem;font:700 .72rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(2.1rem,5.2vw,3.3rem);font-weight:600;line-height:1.08;letter-spacing:-.02em}
+.subtitle{font:400 1.25rem/1.4 var(--display);color:var(--muted);margin:.7rem 0 0}
+.byline{margin:1rem 0 0;font-size:.82rem;color:var(--muted)}
+.byline strong{color:var(--ink);font-weight:600}
+nav{position:sticky;top:0;z-index:5;gap:1.4rem;padding:.65rem 0;background:var(--paper);border-block:1px solid var(--line);font-size:.84rem}
+nav a{text-decoration:none;color:var(--muted);font-weight:600;white-space:nowrap}
+nav a:hover{color:var(--accent)}
+h2[id],h3[id],section[id]{scroll-margin-top:3.4rem}
+/* resumen y cifras */
+.abstract{margin:1.8rem 0 0;padding:1.2rem 1.5rem 1.3rem;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0}
+.abstract h2{font:700 .72rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .7rem}
+.abstract p{font-size:.95rem;line-height:1.62}
+.keyFigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;list-style:none;margin:1.4rem 0 0;padding:0;border-block:1px solid var(--line)}
+.keyFigs li{padding:1rem 1.2rem 1.05rem;border-left:1px solid var(--line)}
+.keyFigs li:first-child{border-left:0;padding-left:0}
+.keyFigs strong{display:block;font:600 2.5rem/1.05 var(--display);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:lining-nums}
+.keyFigs strong i{font-style:normal;color:var(--accent);padding:0 .12em}
+.keyFigs span{display:block;margin-top:.35rem;font-size:.84rem;line-height:1.4;color:var(--muted)}
+.keyNote{margin:.5rem 0 0;font-size:.78rem;color:var(--muted)}
+/* títulos de sección */
+#explicacion>h2{font-size:1.7rem;font-weight:600;margin:2.6rem 0 .8rem}
+#explicacion>h3{font-size:clamp(1.5rem,3.4vw,1.95rem);font-weight:600;line-height:1.18;margin:3.2rem 0 1rem;padding-top:1.3rem;border-top:1px solid var(--line)}
+#explicacion>h4{font:700 1.12rem/1.3 var(--body);margin:2.1rem 0 .6rem}
+#explicacion>p{margin:.85rem 0}
+.rules li{margin:.5rem 0}
+.takeaway{margin:1.4rem 0;padding:.9rem 1.2rem;background:var(--soft);border-left:4px solid var(--green);border-radius:0 8px 8px 0;font-size:.97rem}
+#explicacion>p.takeaway{text-align:left}
+/* figuras: una sola tarjeta para todas */
+.cfpanel,.cfpanel.visitPanel,.cfpanel.stepPanel,.cfpanel.rafPanel{margin:1.5rem 0;padding:clamp(1rem,2.6vw,1.5rem);background:var(--card);border:1px solid var(--line);border-radius:10px;max-width:none}
+.cfpair{margin:1rem 0 1.5rem}
+.cfpair .cfpanel,.routePair .routeMapPanel{margin:0}
+.cfpanel>figcaption,.visitPanel figcaption,.cfpanel.stepPanel>figcaption,.cfpanel.rafPanel>figcaption{margin:0 0 .8rem;font:600 1.3rem/1.22 var(--display)}
+.cfpanel>figcaption::before{counter-increment:fig;content:"Figure " counter(fig);display:block;margin-bottom:.4rem;font:700 .66rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.capNote{margin-top:.25rem;font:400 .84rem/1.4 var(--body);color:var(--muted)}
+.cfintro,.cfpanel small{color:var(--muted)}
+/* botones: un solo sistema */
+.cfbuttons{gap:.45rem}
+.cfbuttons button{min-height:2.25rem;padding:.38rem .95rem;font-size:.84rem;font-weight:600;color:var(--ink);background:#fff;border:1px solid #cfc6b4;border-radius:99px;transition:background .15s,border-color .15s}
+.cfbuttons button:hover:not(:disabled){border-color:var(--accent)}
+.cfbuttons button[aria-pressed=true]{color:#fff;background:#2b2620;border-color:#2b2620}
+#visitAuto,#stepPlay{color:#fff;background:var(--accent);border-color:var(--accent)}
+#stepNext{color:var(--accent);background:#fff;border-color:var(--accent)}
+.cfbuttons button:disabled{opacity:.4}
+.cfbuttons strong{font-size:.8rem;color:var(--muted)}
+/* figura 1 */
+.visitPanel{font-size:.9rem}
+.visitPanel .cfbuttons{margin:.7rem 0 .2rem}
+.visitPresets{margin:.5rem 0 0}
+.visitPresets strong{font-weight:700;letter-spacing:.02em}
+.visitActions{margin-top:1rem!important;padding-top:.9rem;border-top:1px solid var(--line)}
+.visitColumns{margin-top:.9rem}
+.visitHint{margin:.6rem 0 0}
+.visitRow{min-height:1.7rem}
+.visitSide{background:var(--soft)}
+.visitMore{margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.visitMore h4{margin:0 0 .2rem;font:700 .9rem var(--body)}
+.visitMore .visitKnobs{margin:.6rem 0 0}
+.visitScore strong,.sumHead strong{color:var(--green)}
+/* pasaporte */
+.pass{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.4rem;list-style:none;margin:.2rem 0 1.1rem;padding:1.2rem .9rem 1rem;background:var(--soft);border-radius:10px}
+.pass li{display:grid;justify-items:center;align-content:start;gap:.45rem;text-align:center;font-size:.74rem;line-height:1.25;color:var(--muted)}
+.pass b{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;border:1.5px dashed #b9ad97;background:var(--card);color:#8a8072;font:700 .9rem var(--body)}
+.pass .prize b{border:0;background:var(--gold);color:#fff;box-shadow:0 0 0 3px var(--soft),0 0 0 4.5px var(--gold)}
+.pass em{font-style:normal;font-weight:700;color:var(--ink)}
+.passNotes{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:.9rem 1.4rem;list-style:none;margin:0;padding:0;font-size:.88rem;line-height:1.5}
+.passNotes strong{display:block;margin-bottom:.1rem}
+/* texto de los gráficos, un poco más grande */
+.wtpTick,.wtpName,.wtpPriceLabel{font-size:10px}
+.sbName,.sbTitle{font-size:10.5px}
+footer{margin-top:3rem;padding:1.1rem 0 .4rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+@media(max-width:700px){
+html{font-size:17px}
+.abstract p,#explicacion>p,#explicacion>ul li,#explicacion>ol li,.cfintro{text-align:left;hyphens:manual;-webkit-hyphens:manual}
+nav{flex-wrap:nowrap;overflow-x:auto;gap:1.1rem;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.keyFigs{grid-template-columns:1fr}
+.keyFigs li{display:grid;grid-template-columns:6.2rem 1fr;align-items:center;gap:.8rem;padding:.7rem 0;border-left:0;border-top:1px solid var(--line)}
+.keyFigs li:first-child{border-top:0}
+.keyFigs strong{font-size:2rem}
+.keyFigs span{margin:0}
+.pass{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:.9rem}
+.passNotes{grid-template-columns:1fr}
+.sbTitle{font-size:10px}
+.zoneLabel{font-size:9.5px}
+.mapIn{transform:scale(1.5)}
+.mapWalker circle{r:9px}
+}
+@media print{nav{position:static}}
+.topRow{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:0 0 .7rem}.topRow .kicker{margin:0}.langSwitch{padding:.28rem .8rem;font:600 .78rem/1.2 var(--body);text-decoration:none;color:var(--accent);background:#fff;border:1px solid #cfc6b4;border-radius:99px;white-space:nowrap}.langSwitch:hover{border-color:var(--accent)}@media print{.langSwitch{display:none}}</style></head><body><main><header><div class="topRow"><p class="kicker">Economic analysis</p><a id="langSwitch" class="langSwitch" href="index.html" lang="es" hreflang="es">Español</a></div><h1>The economics of the Ruta del Café</h1>
+<p class="subtitle">How commercial incentives change our consumption decisions</p><p class="byline"><strong>Cristhian Pettico</strong> · December 2026 · 13-minute read</p></header><nav aria-label="Sections"><a href="#resumen">Summary</a><a href="#antes">I. Starting point</a><a href="#durante">II. During the Route</a><a href="#efectos">III. Effects of the event</a><a href="#recomendaciones">IV. Recommendations</a></nav>
+<section id="resumen" class="abstract"><h2>Summary</h2>
+<p>This article offers a simple economic explanation of how a consumer spreads their visits among cafés, and uses it to analyze the Ruta del Café (the Coffee Route), a 12-day event in Formosa, Argentina, in which 16 cafés hand out stamps to people who visit different places: the third stamp gives a discount, the sixth a free combo and the tenth an entry to a raffle. The consumer compares what they would pay for each cup with its price and gets tired along the way, both of coffee in general and of going back to the same café. The analysis assumes a rational, well-informed consumer who already has four favorite cafés, the same price in every café and a few additional assumptions. Under those assumptions, the Route partly meets its goal of bringing people to new cafés: the consumer goes from spreading their coffees among their four favorites to visiting six cafés, two of them new. One joins the route just by becoming known and the other thanks to the sixth stamp. The raffle is the prize with the most potential, because it can add four more new cafés when the chance of winning is high enough, about 3% with a prize assumed to be worth $200,000 (Argentine pesos). The article closes with four recommendations to strengthen that effect: show each café better, reward more stamps, steer the prizes toward new cafés and communicate the raffle prizes.</p>
+</section>
+<ul class="keyFigs" aria-label="Main results of the example"><li><strong>4<i>→</i>6</strong><span>cafés visited: from the four favorites to six with the Route and its prizes</span></li><li><strong>2</strong><span>new cafés join the route</span></li><li><strong>2.95%</strong><span>minimum chance of winning for the raffle to be worth going for</span></li></ul><p class="keyNote">Results of the example analyzed, under the article's assumptions.</p>
+<section id="explicacion"><h2>Introduction</h2>
+<p>Why don't we always go to our favorite café? And what changes when we are rewarded for visiting different ones? This article first explains how people choose where to have coffee when there is no promotion. Then it brings in the rules of the Ruta del Café and shows why they change that decision. Finally, it compares the two cases to see what effects the event produces, and proposes some recommendations.</p>
+<h3 id="antes">I. Starting point: a possible explanation of how we choose which cafés to visit</h3>
+<p>Imagine you have 12 cafés in mind and you are going to decide where to have coffee over the next 12 days, the length of the Route. You have already tried eight. <strong>A1 to A4</strong> are the four you like, ranked from your favorite (A1). <strong>B1 to B4</strong> are the four you don't like, where you would not pay for another cup. You know <strong>C1 to C4</strong> only by name. C1 is the most tempting of that group, although at first you would pay less to try it than to have a coffee at A4.</p>
+<p>The explanation has three ingredients.</p>
+<p><strong>What each cup is worth to you.</strong> In every café there is a maximum amount you would pay for the next cup, which depends on how much you like having coffee there. For the cafés you have not tried yet, that amount is an expectation. For the ones you tried and did not like, it is 0.</p>
+<p><strong>What you gain with each visit.</strong> If you would pay up to $6,000 for a cup and it costs $4,000, you come out ahead: the cup is worth more to you than what you paid. Economists call that gain consumer surplus. It is not money you receive, it is wellbeing. To be able to add it up I measure it in points, one for each peso of difference: that visit makes you gain 2,000 points of surplus. If you pay more than the cup is worth to you, you lose surplus. All prices are in Argentine pesos.</p>
+<p><strong>How you get tired.</strong> Every cup you have lowers what you would pay for the next one in any café. That is general satiety. It also lowers a bit more what you would pay for another cup in the café where you had it. That is repeat satiety.</p>
+<p>With those ingredients the decision rule is simple. The next stop is the café whose cup makes you gain the most surplus, and the route ends when you would lose with any cup. If two cafés tie, either one can be the next stop. Without prizes, deciding cup by cup leads to the best possible route.</p>
+<figure class="cfpanel visitPanel" id="visitPanel">
+<figcaption>How much surplus does your route leave you?</figcaption>
+<p class="cfintro">Each bar shows the most you would pay for the next cup in that café, and the red mark shows the price. The accumulated surplus adds, visit by visit, one point for each peso of difference between the two.</p>
+<p>On the optimal route you choose, each time, the cup that gains you the most surplus. When the chart opens you start at A1. Then A2 is the better choice, because you already had a cup at A1 and a second one there appeals to you less.</p>
+<div class="cfbuttons visitPresets"><strong>The two kinds of satiety</strong><button type="button" id="visitPresetBase">Initial values</button><button type="button" id="visitPresetAlpha">General satiety at minimum</button><button type="button" id="visitPresetBeta">Repeat satiety at minimum</button></div><div class="cfbuttons visitPresets"><strong>For a new café to join</strong><button type="button" id="visitCheap">C1 lowers its price</button><button type="button" id="visitVariety">Repeating tires you more</button><button type="button" id="visitCampaign">C1 launches a campaign</button></div><small>Each button starts from the initial values and changes one thing only.</small><div class="cfbuttons visitActions"><button type="button" id="visitAuto">Play the best route step by step</button><button type="button" id="visitNext">Take the recommended cup</button><button type="button" id="visitUndo">Undo</button><button type="button" id="visitReset">Reset</button></div><div class="visitColumns"><div>
+<p class="barKey"><span><i class="keyBar"></i>What you would pay for the next cup</span><span><i class="keyPrice"></i>Price of the cup: $4,000, unless you change it</span></p><div id="visitBars"></div><small class="visitHint">Tap a bar to have a coffee there. To change a price, drag its red mark or use the arrow keys when it is selected.</small></div>
+<div class="visitRail"><aside class="visitSide"><p id="visitCaseNote" class="caseNote" role="status"></p><h4>Your route</h4><p class="visitScore"><span>Accumulated surplus</span><strong id="visitTotal"></strong></p><ol id="visitTrail"></ol>
+<p id="visitAdvice" aria-live="polite"></p>
+</aside></div></div><div class="visitMore"><h4>Adjust satiety by hand</h4><div class="visitKnobs">
+<label>General satiety <output id="visitAlphaOut" for="visitAlpha"></output><input id="visitAlpha" type="range" min="100" max="1500" step="50" value="300"><small>How much your valuation drops in every café for each cup you have.</small></label>
+<label>Repeat satiety <output id="visitBetaOut" for="visitBeta"></output><input id="visitBeta" type="range" min="0" max="4000" step="100" value="1200"><small>How much more it drops in the café where you had that cup.</small></label>
+</div></div></figure>
+<p>With the <strong>initial values</strong>, the optimal route has seven cups: A1, A2, A3, A1, A4, A2 and A3. In total you gain 14,500 points of surplus. That route answers the question of why we don't always go to our favorite café. A1 is the one you like most, but the second cup there is worth less than the first one at A2, which is why you only return to your favorite after going through two others. </p>
+<p>The two kinds of satiety, in turn, play different roles.</p>
+<p><strong>General satiety at minimum.</strong> If general satiety is lowered, the route grows from seven to twelve cups and the consumer's surplus goes up. You keep spreading your visits, because repeating is as tiring as before, and you get to try two new cafés, C1 and C2 (which you had never tried). General satiety determines how many cups you have.</p>
+<p><strong>Repeat satiety at minimum.</strong> If going back to the same café takes nothing extra away, there is no reason to change cafés. The route has fourteen cups, all at A1. So it is repeat satiety that determines among how many cafés you spread your cups. The higher it is, the more varied and the shorter the route.</p>
+<h4>Three ways for a new café to join the route</h4>
+<p>On the initial route no new café gets a visit, and it does not take a promotion to change that. A café you have not tried yet joins the route when you expect its first cup to gain you more surplus than any other option. That can happen in three ways. <strong>If it lowers its price</strong>, trying it costs you less. <strong>If an advertising campaign improves what you expect from its coffee</strong>, you are willing to pay more even at the same price. And <strong>if repeating tires you more</strong>, another cup at your favorites appeals to you so little that you prefer to try the new one, even though nothing about it has changed.</p>
+<p class="takeaway"><strong>In short.</strong> Even without promotions you spread your coffees among several cafés, because repeating is tiring. A new café joins the route when its first cup promises more surplus than going back to a favorite.</p>
+<p><strong>The Ruta del Café</strong> adds something that was not there so far: prizes that depend on how many different cafés you visited.</p>
+<h3 id="durante">II. During the Ruta del Café: what changes</h3>
+<p>The Route changes two things: how many cafés you have in mind and what you get for visiting them.</p>
+<h4>More cafés in view</h4>
+<p>The publicity around the event introduces you, by name, to four more cafés, D1 to D4. Now you can choose among 16 cafés. Of the eight you have not tried yet, four were already among your options and four come in with the event.</p>
+<p>The new cafés do not necessarily end up at the bottom of your ranking. What you expect from each one depends on how it positions itself during the event, that is, what it shows, what it offers and what you hear about it. In the example, D1 gets you to expect more from it than from any of the cafés you knew by name, D2 and D3 fall in between those, and D4 comes last among the ones you have not tried.</p>
+<p><strong>First positive effects:</strong> cafés that were not so well known become known. And a café that positions itself well has a high chance of being visited.</p>
+<div class="cfbuttons routeToggle" id="cfMapButtons"><button type="button" aria-pressed="true">Before the Route</button><button type="button" aria-pressed="false">With the Route</button></div><div class="cfpair routePair"><figure class="cfpanel routeMapPanel"><figcaption>How many cafés can you choose from?</figcaption><svg class="cfmap" id="cfMap" viewBox="0 0 296 248" aria-label="You, surrounded by the cafés you can choose from"><ellipse cx="148" cy="124" rx="100" ry="98" fill="none" stroke="#d6cdb8" stroke-dasharray="3 4"/><line id="cfPath" x1="148" y1="124" x2="148" y2="124" stroke="#755137" stroke-width="2" stroke-dasharray="4 3"/><circle cx="148" cy="124" r="42" fill="#eee4d3"/><circle cx="148" cy="109" r="8" fill="#694b37"/><path d="M133 130 Q135 115 148 117 Q161 115 163 130Z" fill="#694b37"/><text x="148" y="148" text-anchor="middle" font-size="11">You</text><g class="shop shop0" data-shop="0" style="--tone:#27695e" role="button" tabindex="0" aria-label="Favorite 1"><circle cx="231.1" cy="69.6" r="15"/><text x="231.1" y="73.6">A1</text></g><g class="shop shop0" data-shop="1" style="--tone:#27695e" role="button" tabindex="0" aria-label="Favorite 2"><circle cx="246.1" cy="104.9" r="15"/><text x="246.1" y="108.9">A2</text></g><g class="shop shop0" data-shop="2" style="--tone:#27695e" role="button" tabindex="0" aria-label="Favorite 3"><circle cx="246.1" cy="143.1" r="15"/><text x="246.1" y="147.1">A3</text></g><g class="shop shop0" data-shop="3" style="--tone:#27695e" role="button" tabindex="0" aria-label="Favorite 4"><circle cx="231.1" cy="178.4" r="15"/><text x="231.1" y="182.4">A4</text></g><g class="shop shop1" data-shop="4" style="--tone:#916052" role="button" tabindex="0" aria-label="Already tried, not appealing 1"><circle cx="203.6" cy="205.5" r="15"/><text x="203.6" y="209.5">B1</text></g><g class="shop shop1" data-shop="5" style="--tone:#916052" role="button" tabindex="0" aria-label="Already tried, not appealing 2"><circle cx="167.5" cy="220.1" r="15"/><text x="167.5" y="224.1">B2</text></g><g class="shop shop1" data-shop="6" style="--tone:#916052" role="button" tabindex="0" aria-label="Already tried, not appealing 3"><circle cx="128.5" cy="220.1" r="15"/><text x="128.5" y="224.1">B3</text></g><g class="shop shop1" data-shop="7" style="--tone:#916052" role="button" tabindex="0" aria-label="Already tried, not appealing 4"><circle cx="92.4" cy="205.5" r="15"/><text x="92.4" y="209.5">B4</text></g><g class="shop shop2" data-shop="8" style="--tone:#8c681e" role="button" tabindex="0" aria-label="Known by name 1"><circle cx="64.9" cy="178.4" r="15"/><text x="64.9" y="182.4">C1</text></g><g class="shop shop2" data-shop="9" style="--tone:#8c681e" role="button" tabindex="0" aria-label="Known by name 2"><circle cx="49.9" cy="143.1" r="15"/><text x="49.9" y="147.1">C2</text></g><g class="shop shop2" data-shop="10" style="--tone:#8c681e" role="button" tabindex="0" aria-label="Known by name 3"><circle cx="49.9" cy="104.9" r="15"/><text x="49.9" y="108.9">C3</text></g><g class="shop shop2" data-shop="11" style="--tone:#8c681e" role="button" tabindex="0" aria-label="Known by name 4"><circle cx="64.9" cy="69.6" r="15"/><text x="64.9" y="73.6">C4</text></g><g class="shop shop3" data-shop="12" style="--tone:#446991" role="button" tabindex="0" aria-label="Newly discovered 1"><circle cx="92.4" cy="42.5" r="15"/><text x="92.4" y="46.5">D1</text></g><g class="shop shop3" data-shop="13" style="--tone:#446991" role="button" tabindex="0" aria-label="Newly discovered 2"><circle cx="128.5" cy="27.9" r="15"/><text x="128.5" y="31.9">D2</text></g><g class="shop shop3" data-shop="14" style="--tone:#446991" role="button" tabindex="0" aria-label="Newly discovered 3"><circle cx="167.5" cy="27.9" r="15"/><text x="167.5" y="31.9">D3</text></g><g class="shop shop3" data-shop="15" style="--tone:#446991" role="button" tabindex="0" aria-label="Newly discovered 4"><circle cx="203.6" cy="42.5" r="15"/><text x="203.6" y="46.5">D4</text></g></svg><div class="cflegend"><span style="--tone:#27695e"><b>A</b> You like them</span><span style="--tone:#916052"><b>B</b> You don't like them</span><span style="--tone:#8c681e"><b>C</b> You know them by name</span><span style="--tone:#446991"><b>D</b> You discover them with the Route</span></div><small id="cfMapNote" aria-live="polite"></small></figure><figure class="cfpanel wtpPanel"><figcaption>How much would you pay for the first cup?</figcaption><div id="wtpChart"></div><small id="wtpNote" aria-live="polite"></small></figure></div>
+<h4>Stamps and prizes</h4>
+<p>Each café gives at most one stamp per person, and there are 3 kinds of rewards:</p>
+<figure class="cfpanel passPanel"><figcaption>The Route's passport <span class="capNote">One stamp for each different café. Three of the ten stamps carry a prize</span></figcaption><ol class="pass" aria-label="Ten stamps; the third, the sixth and the tenth carry a prize"><li><b>1</b></li><li><b>2</b></li><li class="prize"><b>3</b><em>25% discount</em></li><li><b>4</b></li><li><b>5</b></li><li class="prize"><b>6</b><em>Free combo</em></li><li><b>7</b></li><li><b>8</b></li><li><b>9</b></li><li class="prize"><b>10</b><em>Raffle</em></li></ol><ul class="passNotes"><li><strong>Third stamp</strong>When you visit your third café you get a 25% discount on another purchase at that same café. The discount covers the whole purchase and you can use it at any time during the month.</li><li><strong>Sixth stamp</strong>You get a free combo.</li><li><strong>Tenth stamp</strong>You enter a raffle.</li></ul></figure>
+<h4>The assumptions that simplify the analysis</h4>
+<p>To draw conclusions I assume the decisions are made by a rational consumer with complete information about the contest. Before you start you know the prices, you know how much you would pay for a cup in each café and how you will get tired. With that information you can work out the surplus of every possible route. Among all of them, you choose the one that gains you the most surplus.</p>
+<p>That changes the rule of the previous section. Without prizes it was enough to look at the next cup. With stamps, a visit is also worth what it unlocks. You can lose surplus on it and it can still be worth it, because it brings you closer to a prize. That is why the whole route has to be planned.</p>
+<p>Five additional assumptions are used.</p>
+<ul class="rules">
+<li>Each purchase is a single coffee.</li>
+<li>The discount and the combo can only be used at the café that gave them.</li>
+<li>Both are used after the Route, when you have got your appetite for coffee back and value each cup as you did at the beginning.</li>
+<li>For the sixth stamp, the prize is assumed to be just one completely free coffee.</li>
+<li>The raffle is assumed to be open only to those who reach the tenth stamp.</li>
+</ul>
+<h4>Where it pays to use each prize</h4>
+<p>Each prize is used at the café that gives it, so it pays to receive it where it gains you the most surplus. Take A1, where you would pay $8,000 for a cup. With the free coffee you pay nothing and gain 8,000 points of surplus. With the discount you pay $3,000 instead of $4,000. If you use it at your second favorite café you add 4,600 points of surplus. If you used it at your favorite you would gain 5,000 points, but the café you like most is kept for the free coffee.</p>
+<figure class="cfpanel pzPanel" id="pzPanel"><figcaption>What you gain with each prize in each café</figcaption><div class="pzGrid" role="table" aria-label="Points of surplus you gain with each prize in each café"><div class="pzR pzH" role="row"><span role="columnheader"></span><span role="columnheader">With the 25% discount</span><span role="columnheader">With the free coffee</span></div><div class="pzR" role="row"><strong role="rowheader">A1</strong><span class="pzCell" role="cell"><span class="pzT"><i style="width:62.5%;--tone:#27695e"></i></span><output>5,000</output><em></em></span><span class="pzCell best" role="cell"><span class="pzT"><i style="width:100%;--tone:#27695e"></i></span><output>8,000</output><em>Your choice</em></span></div><div class="pzR" role="row"><strong role="rowheader">A2</strong><span class="pzCell best" role="cell"><span class="pzT"><i style="width:57.5%;--tone:#27695e"></i></span><output>4,600</output><em>Your choice</em></span><span class="pzCell" role="cell"><span class="pzT"><i style="width:95%;--tone:#27695e"></i></span><output>7,600</output><em></em></span></div><div class="pzR" role="row"><strong role="rowheader">A3</strong><span class="pzCell" role="cell"><span class="pzT"><i style="width:52.5%;--tone:#27695e"></i></span><output>4,200</output><em></em></span><span class="pzCell" role="cell"><span class="pzT"><i style="width:90%;--tone:#27695e"></i></span><output>7,200</output><em></em></span></div><div class="pzR" role="row"><strong role="rowheader">A4</strong><span class="pzCell" role="cell"><span class="pzT"><i style="width:47.5%;--tone:#27695e"></i></span><output>3,800</output><em></em></span><span class="pzCell" role="cell"><span class="pzT"><i style="width:85%;--tone:#27695e"></i></span><output>6,800</output><em></em></span></div><div class="pzR" role="row"><strong role="rowheader">D1</strong><span class="pzCell" role="cell"><span class="pzT"><i style="width:40%;--tone:#446991"></i></span><output>3,200</output><em></em></span><span class="pzCell" role="cell"><span class="pzT"><i style="width:77.5%;--tone:#446991"></i></span><output>6,200</output><em></em></span></div><div class="pzR" role="row"><strong role="rowheader">C1</strong><span class="pzCell" role="cell"><span class="pzT"><i style="width:35%;--tone:#8c681e"></i></span><output>2,800</output><em></em></span><span class="pzCell" role="cell"><span class="pzT"><i style="width:72.5%;--tone:#8c681e"></i></span><output>5,800</output><em></em></span></div><div class="pzR" role="row"><strong role="rowheader">C2</strong><span class="pzCell" role="cell"><span class="pzT"><i style="width:30%;--tone:#8c681e"></i></span><output>2,400</output><em></em></span><span class="pzCell" role="cell"><span class="pzT"><i style="width:67.5%;--tone:#8c681e"></i></span><output>5,400</output><em></em></span></div><div class="pzR" role="row"><strong role="rowheader">D2</strong><span class="pzCell" role="cell"><span class="pzT"><i style="width:27.5%;--tone:#446991"></i></span><output>2,200</output><em></em></span><span class="pzCell" role="cell"><span class="pzT"><i style="width:65%;--tone:#446991"></i></span><output>5,200</output><em></em></span></div><div class="pzR" role="row"><strong role="rowheader">C3</strong><span class="pzCell" role="cell"><span class="pzT"><i style="width:25%;--tone:#8c681e"></i></span><output>2,000</output><em></em></span><span class="pzCell" role="cell"><span class="pzT"><i style="width:62.5%;--tone:#8c681e"></i></span><output>5,000</output><em></em></span></div><div class="pzR" role="row"><strong role="rowheader">D3</strong><span class="pzCell" role="cell"><span class="pzT"><i style="width:22.5%;--tone:#446991"></i></span><output>1,800</output><em></em></span><span class="pzCell" role="cell"><span class="pzT"><i style="width:60%;--tone:#446991"></i></span><output>4,800</output><em></em></span></div><div class="pzR" role="row"><strong role="rowheader">C4</strong><span class="pzCell" role="cell"><span class="pzT"><i style="width:20%;--tone:#8c681e"></i></span><output>1,600</output><em></em></span><span class="pzCell" role="cell"><span class="pzT"><i style="width:57.5%;--tone:#8c681e"></i></span><output>4,600</output><em></em></span></div><div class="pzR" role="row"><strong role="rowheader">D4</strong><span class="pzCell" role="cell"><span class="pzT"><i style="width:15%;--tone:#446991"></i></span><output>1,200</output><em></em></span><span class="pzCell" role="cell"><span class="pzT"><i style="width:52.5%;--tone:#446991"></i></span><output>4,200</output><em></em></span></div><div class="pzR" role="row"><strong role="rowheader">B1 to B4</strong><span class="pzCell" role="cell"><span class="pzT"><i style="width:0%;--tone:#916052"></i></span><output>0</output><em></em></span><span class="pzCell" role="cell"><span class="pzT"><i style="width:0%;--tone:#916052"></i></span><output>0</output><em></em></span></div></div><small>In points of surplus. The discount would give a bit more at A1, but the same café cannot give both prizes. Between the two, the most you can get is 12,600 points, with A1 and A2.</small></figure>
+<p>The third and the sixth stamps come from different cafés, so the two prizes cannot both land at A1. The best outcome is for your two favorites, A1 and A2, to give them.</p>
+<h4>The route, stamp by stamp</h4>
+<p>What is left is to decide which cafés to visit and in what order. The chart walks, step by step, through the plan that gains you the most surplus up to the sixth stamp. At the top you see how what you would pay in each café drops as you have coffee, and below it the path on the map. Move forward with “Next”.</p>
+<figure class="cfpanel stepPanel" id="stepPanel"><figcaption>Your route up to the sixth stamp, step by step <span class="capNote">Not yet taking the tenth-stamp raffle into account</span></figcaption><p class="stepGiven"><strong>Values used:</strong> the initial ones from section I. Each cup costs $4,000, general satiety takes off $300 for each previous cup, and repeat satiety another $1,200 for each previous visit to the same café.</p><div class="stepBody"><div class="stepViz"><div id="stepBars" class="stepBars"></div><div id="stepMap" class="stepMap"></div></div><div class="stepNow" aria-live="polite"><p class="stepCount" id="stepCount"></p><p id="stepAlert" class="stepAlert" role="status" hidden><strong>The stamp route could end here.</strong> You already have all six and you are very full of coffee. The only cups that still gain you surplus are the ones at your favorites, which is why you go back to a café you already visited.</p><h4 id="stepTitle"></h4><p id="stepGain" class="stepGain"></p><p id="stepWhy"></p><div class="cfbuttons"><button type="button" id="stepPlay">Play the route automatically</button><button type="button" id="stepPrev">Previous</button><button type="button" id="stepNext">Next</button><button type="button" id="stepReset">Reset</button></div></div></div><div class="sumBox"><p class="sumHead"><span>Surplus gained so far during the Route</span><strong id="sumTotal"></strong></p><div class="sumBar" aria-hidden="true"><i id="sumRoute" class="route"></i><i id="sumDisc" class="prize"></i><i id="sumFree" class="prize"></i></div><p class="sumKey"><span><i class="k route"></i>During the Route: <strong id="sumRouteN"></strong></span><span><i class="k prize"></i>Discount at A2: <strong id="sumDiscN"></strong></span><span><i class="k prize"></i>Free coffee at A1: <strong id="sumFreeN"></strong></span></p></div><small>Box on the bars: what you gain with the cup of that step. Hatched segments: possible gain from each prize. Gold ring: café that gives a prize. Dotted red line and “×2”: repeat visits, which add no stamps. The map is illustrative.</small></figure>
+<p><strong>Up to the sixth stamp.</strong> The route has eight cups in six cafés and adds up to 14,400 points of surplus. Without prizes you would have done almost the same: your four favorites and D1, which comes in before C1 because I assumed it promises more. The only thing the stamps add is C1, the café you visit to reach the sixth. That detour leaves you 300 points short of the route without prizes, and in return the two prizes can add up to 12,600. The order of the visits does not change the surplus: it is enough for A2 to be your third café and A1 your sixth.</p>
+<h4>The raffle: from the seventh to the tenth stamp</h4>
+<p><strong>Starting point.</strong> You have reached the sixth stamp. You have had six coffees, and the discount and the free coffee are secured. That situation follows from the assumptions of this section and from the initial values. After six coffees you would pay less for any cup, and every café you have not visited yet has fallen below the price, so you would lose surplus at any of them. You can only gain something by repeating at your favorites, and the best you can do is one more cup at A1 and another at A2.</p>
+<p>The raffle takes four more stamps, and they have to come from cafés you have not visited. The seventh, eighth and ninth stamps give no prize, so a new café is only visited if you plan to reach the tenth and the raffle makes up for everything you lose along the way. Let us assume the prize is worth $200,000. The deciding variable is then the chance of winning the raffle.</p>
+<figure class="cfpanel rafPanel" id="rafPanel"><figcaption>Your situation with six stamps <span class="capNote">What you would pay for the next cup in each café, with the initial values of section I. The ones marked 7th to 10th are those you would visit to reach the raffle</span></figcaption><div id="rafStart" class="rafStart"></div></figure>
+<p>The decision comes from comparing two things. The <strong>expected benefit</strong> is the chance of winning multiplied by the value of the prize. The <strong>total cost</strong> adds what you lose in each new café, where you would pay less than the price, and what you give up by not repeating at your favorites, which is the opportunity cost. That cost builds up stamp by stamp: the seventh costs 1,400 points (you lose 400 at C2 and give up 1,000 at A1), the eighth 1,200 (900 at D2 and 300 at A2), the ninth 1,400 (C3) and the tenth 1,900 (D3). In total, 5,900 points.</p>
+<figure class="cfpanel rafPanel" id="rafLinePanel"><figcaption>Is the raffle worth going for? <span class="capNote">Assumed prize: $200,000. Pick a chance of winning and compare the two lines</span></figcaption><div class="rafProbRow"><span class="rafAsk">Chance of winning:</span><div class="cfbuttons" id="rafProbs"><button type="button" aria-pressed="false">1%</button><button type="button" aria-pressed="true">2.95%</button><button type="button" aria-pressed="false">5%</button></div></div><p id="rafBenefit" class="rafBenefit" role="status"></p><div id="rafLines" class="rafLines"></div><ul class="rafLegend"><li><i class="kLine gain"></i>Expected benefit</li><li><i class="kLine cost"></i>Accumulated total cost</li><li><i class="kBox direct"></i>What you lose in the new cafés</li><li><i class="kBox oppo"></i>What you give up at your favorites</li></ul><p id="rafVerdict" class="rafVerdict" role="status"></p></figure>
+<p>The prize is only collected with the tenth stamp, so what counts is the end of the route. Going for the raffle is worth it only if the expected benefit stays above the total cost all the way to the tenth stamp. With a $200,000 prize, that takes a chance of winning above 2.95%, which is one in 34. If the lines cross earlier, you do not go for the seventh stamp and you stay with six.</p>
+<h4>After the tenth stamp</h4>
+<p>After the tenth stamp the Route offers no more prizes, and you go back to deciding as in section I: you visit a café only if that cup gains you surplus. With ten coffees behind you, that no longer happens anywhere.</p>
+<p>The cafés left unvisited are C4 and D4 (the least promising of those you had not tried) and the four you did not like. The event brings them no visits. The stamps take people to the cafés in the middle of your ranking, not to the ones at the bottom.</p>
+<p class="takeaway"><strong>In short.</strong> With the Route you add two new cafés at almost no cost. Going for the other four is worth it only if the chance of winning the raffle is above 2.95%.</p>
+<h3 id="efectos">III. What effects does the event produce?</h3>
+<p>These conclusions hold for the case analyzed: a rational, well-informed consumer who already has four favorite cafés, pays $4,000 for each coffee and gets tired both of coffee in general and of repeating a café. The prizes are used after the event at the café that gives them, and the raffle prize is worth $200,000. Under those assumptions, the Ruta del Café partly meets its goal: the consumer would visit some new cafés.</p>
+<ul class="rules">
+<li><strong>The Route adds cafés to the consumer's route.</strong> Without a promotion, the consumer has seven coffees in their four favorite cafés only. With the Route they have eight coffees in six cafés, and two are new to them.</li>
+<li><strong>Becoming known attracts visits.</strong> One of the cafés the event makes known joins the route. This will happen to the café that best shows what it offers.</li>
+<li><strong>The discount and the free coffee add one new café.</strong> To reach the sixth stamp, the consumer visits one more café.</li>
+<li><strong>The raffle is the prize with the most potential.</strong> It can add four more new cafés. It is worth going for when the perceived chance of winning is high enough (2.95% with the numbers used).</li>
+<li><strong>There is room to reach more cafés.</strong> The ones at the bottom of the consumer's preferences still get no visits.</li>
+</ul>
+<h3 id="recomendaciones">IV. Recommendations</h3>
+<p>The goal of the Ruta del Café is to encourage visits to new cafés. The analysis points to four ways of strengthening it in future editions.</p>
+<ol class="rules">
+<li><strong>Show what makes each café different.</strong> Becoming known is the cheapest incentive, because it costs no prizes. A map of the event with each café's specialty helps more new cafés join the route.</li>
+<li><strong>Reward the stamps after the sixth too.</strong> A small benefit at each one lowers the cost of continuing to visit new cafés.</li>
+<li><strong>Steer at least one prize toward a new café.</strong> If the discount or the free coffee is redeemed at a café not yet visited, the prize itself creates a new visit.</li>
+<li><strong>Communicate the value of the prizes and the odds of winning.</strong> The decision to go for the tenth stamp depends on what the consumer expects to win. If they know the prizes and how many are raffled, they can count on that benefit.</li>
+</ol>
+</section><footer>© 2026 Cristhian Pettico. The values in the example are illustrative.</footer></main>
+<script>(()=>{const el=id=>document.getElementById(id),map=el('cfMap'),shops=[...map.querySelectorAll('.shop')],line=el('cfPath');
+let revealed=false,picked=-1;
+function choose(i){picked=i;shops.forEach((s,k)=>s.setAttribute('aria-pressed',String(k===i)));const c=shops[i]?.querySelector('circle');line.setAttribute('x2',c?.getAttribute('cx')||148);line.setAttribute('y2',c?.getAttribute('cy')||124);el('cfMapNote').textContent=(revealed?'16 cafés in view. ':'12 cafés in view. ')+(i<0?'Tap a circle to see that café in the chart next to it.':'You chose '+shops[i].textContent.trim()+'.');}
+shops.forEach((s,i)=>{s.onclick=()=>choose(i);s.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();choose(i)}}});
+function switchMap(on){revealed=on;map.classList.toggle('revealed',on);[...el('cfMapButtons').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(Boolean(i)===on)));shops.forEach((s,i)=>s.setAttribute('tabindex',i<12||on?'0':'-1'));choose(!on&&picked>=12?-1:picked);}
+[...el('cfMapButtons').children].forEach((b,i)=>b.onclick=()=>switchMap(Boolean(i)));switchMap(false);
+})();</script><script>(()=>{
+const get=id=>document.getElementById(id);
+const money=n=>(n<0?'−$':'$')+Math.abs(n).toLocaleString('en-US');
+const pts=n=>(n<0?'−':'')+Math.abs(n).toLocaleString('en-US')+' points';
+const groups=[
+ ['You tried them and like them','A','#27695e',[8000,7600,7200,6800]],
+ ['You tried them and don\'t like them','B','#916052',[0,0,0,0]],
+ ['You know them only by name · expected valuation','C','#8c681e',[5800,5400,5000,4600]]
+];
+const cafes=groups.flatMap(([,prefix,,values])=>values.map((initial,j)=>({id:prefix+(j+1),initial,price:4000})));
+const history=[],rows=[];
+let timer=null,suggested=-1;
+function value(i,t,counts,a,b,locals=cafes){return Math.max(0,locals[i].initial-a*t-b*counts[i])}
+function next(values,locals=cafes){
+ const gains=values.map((v,i)=>v-locals[i].price),best=Math.max(...gains);
+ return best>0?gains.indexOf(best):-1;
+}
+function evaluate(steps,a,b){
+ const counts=Array(cafes.length).fill(0);let total=0;
+ steps.forEach((i,t)=>{total+=value(i,t,counts,a,b)-cafes[i].price;counts[i]++});
+ return {total,values:cafes.map((_,i)=>value(i,steps.length,counts,a,b))};
+}
+function stop(){if(timer!==null)clearInterval(timer);timer=null}
+function manual(i){stop();if(i>=0)history.push(i);draw()}
+function changePrice(i,amount){
+ stop();caseNote('');cafes[i].price=Math.max(100,Math.min(8000,Math.round(amount/100)*100));
+ draw();
+}
+function priceHandle(track,i){
+ const handle=track.querySelector('.priceHandle');
+ handle.setAttribute('aria-label','Price at '+cafes[i].id);
+ let drag=null;
+ handle.onpointerdown=e=>{
+  if(e.button!==0||drag!==null)return;
+  e.preventDefault();handle.focus();handle.setPointerCapture(e.pointerId);
+  drag={pointer:e.pointerId,x:e.clientX,price:cafes[i].price,width:track.getBoundingClientRect().width};
+ };
+ handle.onpointermove=e=>{
+  if(drag&&drag.pointer===e.pointerId&&drag.width>0)changePrice(i,drag.price+(e.clientX-drag.x)*8000/drag.width);
+ };
+ handle.onpointerup=handle.onpointercancel=e=>{if(drag?.pointer===e.pointerId){drag=null;handle.releasePointerCapture(e.pointerId)}};
+ handle.onlostpointercapture=()=>{drag=null};
+ handle.onkeydown=e=>{
+  const p=cafes[i].price,targets={ArrowLeft:p-100,ArrowDown:p-100,ArrowRight:p+100,ArrowUp:p+100,Home:100,End:8000,PageDown:p-1000,PageUp:p+1000};
+  if(Object.hasOwn(targets,e.key)){e.preventDefault();changePrice(i,targets[e.key])}
+ };
+}
+groups.forEach(([label,,color,values],group)=>{
+ const section=document.createElement('div');section.className='visitGroup';
+ const heading=document.createElement('h4');heading.textContent=label;section.append(heading);
+ values.forEach((_,j)=>{
+  const i=4*group+j,c=cafes[i],row=document.createElement('div');row.className='visitRow';row.style.setProperty('--hue',color);
+  row.innerHTML='<button type="button" class="pickCafe">'+c.id+'</button><span class="visitTrack"><button type="button" class="pickBar"><i></i></button><span class="priceHandle" role="slider" tabindex="0" aria-valuemin="100" aria-valuemax="8000"></span></span><span class="visitValue"></span>';
+  row.querySelector('.pickCafe').onclick=row.querySelector('.pickBar').onclick=()=>manual(i);
+  row.querySelector('.pickBar').setAttribute('aria-label','Have a coffee at '+c.id);
+  priceHandle(row.querySelector('.visitTrack'),i);section.append(row);rows.push(row);
+ });get('visitBars').append(section);
+});
+
+function draw(){
+ const a=+get('visitAlpha').value,b=+get('visitBeta').value;
+ const actual=evaluate(history,a,b);
+ suggested=next(actual.values);if(suggested<0)stop();
+ get('visitAlphaOut').textContent=money(a);get('visitBetaOut').textContent=money(b);
+ rows.forEach((row,i)=>{
+  const v=actual.values[i],c=cafes[i];row.querySelector('i').style.width=v/80+'%';const h=row.querySelector('.priceHandle');h.style.left=c.price/80+'%';h.title='Price '+money(c.price);h.setAttribute('aria-valuenow',c.price);h.setAttribute('aria-valuetext',money(c.price));
+  row.querySelector('.visitValue').innerHTML=money(v)+(c.price!==4000?'<small>Price '+money(c.price)+'</small>':'');row.classList.toggle('visitBest',suggested===i);
+  row.title=c.id+' · Valuation '+money(v)+' · Price '+money(c.price);
+  row.querySelector('.pickCafe').setAttribute('aria-label','Have a coffee at '+row.title);
+ });
+ get('visitTotal').textContent=pts(actual.total);
+ get('visitAdvice').textContent=suggested<0?'It is best to stop. With any additional cup you would lose surplus.':'The best next cup is at '+cafes[suggested].id+': you gain '+pts(actual.values[suggested]-cafes[suggested].price)+' of surplus.';
+ get('visitTrail').innerHTML=history.length?history.map(i=>'<li'+(i>7?' class="foundNew"':'')+'>'+cafes[i].id+'</li>').join(''):'<li>No visits yet</li>';
+ get('visitNext').disabled=suggested<0;get('visitUndo').disabled=get('visitReset').disabled=!history.length;
+ get('visitAuto').textContent=timer===null?'Play the best route step by step':'Stop playback';
+}
+get('visitAuto').onclick=()=>{
+ if(timer!==null){stop();draw();return}
+ history.length=0;draw();if(suggested<0)return;
+ timer=setInterval(()=>{if(suggested>=0)history.push(suggested);draw()},750);
+ history.push(suggested);draw();
+};
+get('visitNext').onclick=()=>manual(suggested);get('visitUndo').onclick=()=>{stop();history.pop();draw()};
+get('visitReset').onclick=()=>{stop();history.length=0;draw()};
+const presetIds=['visitPresetBase','visitPresetAlpha','visitPresetBeta','visitCheap','visitVariety','visitCampaign'];
+const mark=id=>presetIds.forEach(k=>get(k).setAttribute('aria-pressed',String(k===id)));
+const caseNote=text=>{get('visitCaseNote').textContent=text;if(!text)mark('')};
+function preset(id,a,b,text,change){stop();get('visitAlpha').value=a;get('visitBeta').value=b;cafes.forEach(c=>{c.price=4000});cafes[8].initial=5800;if(change)change();history.length=0;draw();caseNote(text);mark(id)}
+get('visitPresetBase').onclick=()=>preset('visitPresetBase',300,1200,'Initial values: every cup costs $4,000, general satiety is $300 and repeat satiety is $1,200.');
+get('visitPresetAlpha').onclick=()=>preset('visitPresetAlpha',100,1200,'General satiety at minimum: each previous cup takes off $100 instead of $300. The route gets longer and C1 and C2 make it in.');
+get('visitPresetBeta').onclick=()=>preset('visitPresetBeta',300,0,'Repeat satiety at minimum: repeating takes nothing away and every cup goes to A1.');
+get('visitCheap').onclick=()=>preset('visitCheap',300,1200,'C1 lowers its price from $4,000 to $2,000. After A1, that saving makes C1 the best second visit.',()=>{cafes[8].price=2000});
+get('visitVariety').onclick=()=>preset('visitVariety',300,4000,'Repeating now lowers much more what you would pay for another cup in the same café. After visiting your four favorites, it pays to try C1.');
+get('visitCampaign').onclick=()=>preset('visitCampaign',300,1200,'The advertising campaign raises what you would pay for the first cup at C1 before you start. The price is still $4,000. After A1, trying C1 is the option that gains you the most surplus.',()=>{cafes[8].initial=7800});
+get('visitAlpha').oninput=get('visitBeta').oninput=()=>{stop();caseNote('');draw()};get('visitPresetBase').click();
+})();</script><script>(()=>{
+const money=n=>(n<0?'−$':'$')+Math.abs(n).toLocaleString('en-US');
+const tone={A:'#27695e',B:'#916052',C:'#8c681e',D:'#446991'};
+const kind={A:'you tried it and like it',B:'you tried it and don\'t like it',C:'you knew it by name',D:'you discover it with the Route'};
+const PRICE=4000;
+const cafes=[['A1',8000],['A2',7600],['A3',7200],['A4',6800],['D1',6200],['C1',5800],['C2',5400],['D2',5200],['C3',5000],['D3',4800],['C4',4600],['D4',4200],['B1',0],['B2',0],['B3',0],['B4',0]].map(([id,w])=>({id,w,g:id[0]}));
+const box=document.getElementById('wtpChart'),note=document.getElementById('wtpNote');
+const SM=matchMedia('(max-width:700px)').matches,W=SM?340:440,H=SM?236:226,L=SM?40:48,R=SM?4:8,T=20,B=SM?200:190,slot=(W-L-R)/16,bw=SM?12:16,y=v=>B-(B-T)*v/8000;
+let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="The most you would pay for the first cup in each café, from highest to lowest">';
+for(const v of [0,2000,4000,6000,8000])svg+='<line class="wtpGrid" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="wtpTick" x="'+(L-6)+'" y="'+(y(v)+3)+'">'+money(v)+'</text>';
+cafes.forEach((c,i)=>{
+ const top=y(c.w),h=bw/2,r=4;
+ const bar=c.w>0?'<path d="M'+(-h)+','+B+'V'+(top+r)+'Q'+(-h)+','+top+' '+(r-h)+','+top+'H'+(h-r)+'Q'+h+','+top+' '+h+','+(top+r)+'V'+B+'Z" fill="'+tone[c.g]+'"/>':'<rect x="'+(-h)+'" y="'+(B-2)+'" width="'+bw+'" height="2" fill="'+tone[c.g]+'"/>';
+ svg+='<g class="wtpBar" data-i="'+i+'"><rect class="wtpHit" x="'+(-slot/2)+'" y="'+T+'" width="'+slot+'" height="'+(B-T+22)+'"/>'+bar+(c.g==='D'?'<text class="wtpVal" y="'+(top-5)+'">'+c.w.toLocaleString('en-US')+'</text>':'')+'<text class="wtpName" y="'+(B+14)+'">'+c.id+'</text></g>';
+});
+svg+='<line class="wtpPrice" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(PRICE)+'" y2="'+y(PRICE)+'"/><text class="wtpPriceLabel" x="'+(W-R)+'" y="'+(y(PRICE)-5)+'">Price '+money(PRICE)+'</text></svg>';
+box.innerHTML=svg;
+const bars=[...box.querySelectorAll('.wtpBar')];
+let revealed=false,sel=-1;
+const told=c=>c.id+' · '+kind[c.g]+' · you would pay '+money(c.w)+' for the first cup.';
+const base=()=>sel>=0?told(cafes[sel]):revealed?'With the Route: 16 cafés. The four new ones, in blue, slot in according to what you expect from each.':'Before the Route: 12 cafés, ranked from the one you would pay most for to the one you would pay least for.';
+function show(on){
+ revealed=on;if(!on&&sel>=0&&cafes[sel].g==='D')sel=-1;const visible=cafes.filter(c=>on||c.g!=='D');
+ bars.forEach((g,i)=>{
+  const c=cafes[i],k=visible.indexOf(c),pos=k<0?i:k;
+  g.classList.toggle('off',k<0);g.classList.toggle('sel',i===sel);g.setAttribute('tabindex',k<0?'-1':'0');
+  g.setAttribute('aria-label',c.id+': you would pay '+money(c.w)+' for the first cup');
+  g.style.transform='translateX('+(L+slot*(pos+.5))+'px)';
+ });
+ note.textContent=base();
+}
+bars.forEach((g,i)=>{
+ const c=cafes[i],tell=()=>{if(!g.classList.contains('off'))note.textContent=told(c)};
+ g.onmouseenter=g.onfocus=tell;g.onmouseleave=g.onblur=()=>{note.textContent=base()};
+});
+[...document.getElementById('cfMapButtons').children].forEach((b,i)=>b.addEventListener('click',()=>show(Boolean(i))));
+show(false);
+function pick(shop){sel=cafes.findIndex(c=>c.id===shop.textContent.trim());bars.forEach((g,i)=>g.classList.toggle('sel',i===sel));note.textContent=base()}
+document.querySelectorAll('#cfMap .shop').forEach(s=>{s.addEventListener('click',()=>pick(s));s.addEventListener('keydown',e=>{if([' ','Enter'].includes(e.key))pick(s)})});
+})();</script><script>(()=>{
+const el=id=>document.getElementById(id);
+const money=n=>(n<0?'−$':'$')+Math.abs(n).toLocaleString('en-US');
+const num=n=>Math.abs(n).toLocaleString('en-US'),pts=n=>num(n)+' points';
+const tones={A:'#27695e',B:'#916052',C:'#8c681e',D:'#446991'};
+const PRICE=4000,GENERAL=300,REPEAT=1200,FULL=27000;
+// primera taza y ubicación ilustrativa de cada cafetería en el mapa
+const place={A1:[8000,392,236],A2:[7600,338,100],A3:[7200,150,88],A4:[6800,245,58],D1:[6200,440,62],C1:[5800,478,168],C2:[5400,300,278],D2:[5200,215,238],C3:[5000,135,284],D3:[4800,52,270],C4:[4600,515,268],D4:[4200,292,180],B1:[0,228,150],B2:[0,150,185],B3:[0,508,108],B4:[0,72,58]};
+const order=['A1','A2','A3','A4','D1','C1','C2','D2','C3','D3','C4','D4','B1','B2','B3','B4'];
+const HOME=[62,168];
+const ordinal=['first','second','third','fourth','fifth','sixth'];
+const tagAt={3:'discount',6:'free coffee'};
+const route=[
+ ['A3','You start with a favorite. A1 and A2 are kept for the prizes, and the order of the visits does not change the total surplus.'],
+ ['A4','Your other favorite that is not being kept for a prize.'],
+ ['A2','Third different café: it gives the discount, and it pays for it to be one of your two favorites.'],
+ ['D1','The most promising of the cafés you have not tried. You would have visited it even without prizes.'],
+ ['C1','The café you add for the stamp. In total, the route with C1 adds up to 300 points less than without it, far less than what you will gain with the free coffee.'],
+ ['A1','Sixth different café: it gives the free coffee, and it is your favorite.'],
+ ['A1','You already have both prizes and no more stamps to look for. The rule from section I is back: you take the cup that gains you the most, even at a café you already visited.'],
+ ['A2','The last cup that gains you surplus during the Route. With any other you would lose.']
+];
+const STEPS=route.length;
+// ---------- barras: lo que pagarías por la próxima taza ----------
+const SM=matchMedia('(max-width:700px)').matches,BW=SM?350:560,BH=SM?182:158,L=SM?40:46,R=SM?6:8,T=20,B=SM?150:128,slot=(BW-L-R)/16,bw=SM?13:18,y=v=>B-(B-T)*v/8000;
+let bars='<svg viewBox="0 0 '+BW+' '+BH+'" role="img" aria-label="What you would pay for the next cup in each café at this step">';
+for(const v of [0,4000,8000])bars+='<line class="wtpGrid" x1="'+L+'" x2="'+(BW-R)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="wtpTick" x="'+(L-6)+'" y="'+(y(v)+3)+'">'+money(v)+'</text>';
+order.forEach((id,i)=>{
+ const w=place[id][0],x=L+slot*(i+.5)-bw/2,h=B-y(w);
+ bars+='<g class="sbBar" data-id="'+id+'">'+(w?'<rect class="ghost" x="'+x+'" y="'+y(w)+'" width="'+bw+'" height="'+h+'" rx="3"/><rect class="now" x="'+x+'" y="'+y(w)+'" width="'+bw+'" height="'+h+'" fill="'+tones[id[0]]+'"/>':'<rect x="'+x+'" y="'+(B-2)+'" width="'+bw+'" height="2" fill="'+tones[id[0]]+'"/>')+'<rect class="gain" x="'+(x-1.5)+'" width="'+(bw+3)+'" y="0" height="0" rx="2"/><text class="gainLabel" x="'+(x+bw/2)+'" y="0"></text><text class="sbName" x="'+(x+bw/2)+'" y="'+(B+13)+'">'+id+'</text></g>';
+});
+bars+='<line class="wtpPrice" x1="'+L+'" x2="'+(BW-R)+'" y1="'+y(PRICE)+'" y2="'+y(PRICE)+'"/><text class="wtpPriceLabel" x="'+(BW-R)+'" y="'+(y(PRICE)-5)+'">Price '+money(PRICE)+'</text><text class="sbTitle" x="'+(BW-R)+'" y="11">What you would pay for the next cup</text></svg>';
+el('stepBars').innerHTML=bars;
+const sb={};el('stepBars').querySelectorAll('.sbBar').forEach(g=>{sb[g.dataset.id]=g});
+// ---------- mapa ----------
+const W=560,H=330;
+let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Illustrative map with the 16 cafés and the path you follow"><defs><marker id="stepArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#4a3324"/></marker></defs>';
+svg+='<rect class="mapLand" x="1" y="1" width="'+(W-2)+'" height="'+(H-2)+'" rx="10"/><rect class="mapPark" x="330" y="268" width="150" height="46" rx="8"/><rect class="mapPark" x="14" y="96" width="62" height="40" rx="8"/>';
+for(const x of [108,196,268,362,416,538])svg+='<line class="mapStreet" x1="'+x+'" y1="6" x2="'+x+'" y2="'+(H-6)+'"/>';
+for(const yy of [32,124,210,306])svg+='<line class="mapStreet" x1="6" y1="'+yy+'" x2="'+(W-6)+'" y2="'+yy+'"/>';
+svg+='<g id="stepPath"></g>';
+svg+='<g class="mapHome" transform="translate('+HOME[0]+','+HOME[1]+')"><g class="mapIn"><circle r="15"/><path d="M-7,1 L0,-6 L7,1 V7 H-7Z"/><text y="27">Home</text></g></g>';
+for(const id in place){
+ const [w,x,yy]=place[id];
+ svg+='<g class="mapCafe" data-id="'+id+'" style="--tone:'+tones[id[0]]+'" transform="translate('+x+','+yy+')"><g class="mapIn"><circle class="ring" r="18.5"/><circle class="dot" r="13.5"/><text class="name" y="4">'+id+'</text><g class="order" transform="translate(13,-13)"><circle r="8"/><text y="3.2"></text></g><g class="twice" transform="translate(14,12)"><rect x="-9" y="-7" width="18" height="14" rx="7"/><text y="3.2">×2</text></g><text class="tag" y="31"></text></g><title>'+id+' · you would pay '+money(w)+' for the first cup</title></g>';
+}
+svg+='<g class="mapWalker" id="stepWalker"><circle r="6.5"/></g></svg>';
+el('stepMap').innerHTML=svg;
+const cafes={};el('stepMap').querySelectorAll('.mapCafe').forEach(g=>{cafes[g.dataset.id]=g});
+const walker=el('stepWalker'),pathBox=el('stepPath');
+let step=0,shown=-1;
+const small=matchMedia('(max-width:700px)'),MS=()=>small.matches?1.5:1;
+function state(k){
+ const counts={},stamps=[],rows=[];let total=0;
+ route.slice(0,Math.min(k,route.length)).forEach(([id,why],n)=>{
+  const prior=counts[id]||0,general=GENERAL*n,repeat=REPEAT*prior,value=Math.max(0,place[id][0]-general-repeat),gain=value-PRICE;
+  if(!prior)stamps.push(id);
+  rows.push({id,why,n,prior,general,repeat,value,gain,stamp:prior?0:stamps.length});
+  counts[id]=prior+1;total+=gain;
+ });
+ return {rows,stamps,total,counts};
+}
+function drawBars(s,last){
+ // se muestra lo que pagarías justo antes de la taza de este paso
+ const before={},n=Math.max(0,s.rows.length-1);
+ s.rows.slice(0,-1).forEach(r=>{before[r.id]=(before[r.id]||0)+1});
+ order.forEach(id=>{
+  const g=sb[id],w=place[id][0],now=g.querySelector('.now'),gain=g.querySelector('.gain'),label=g.querySelector('.gainLabel');
+  const value=Math.max(0,w-GENERAL*n-REPEAT*(before[id]||0));
+  if(now)now.style.transform='scaleY('+(w?value/w:0)+')';
+  const chosen=Boolean(last)&&last.id===id;
+  g.classList.toggle('chosen',chosen);
+  if(chosen){gain.setAttribute('y',y(value));gain.setAttribute('height',Math.max(0,y(PRICE)-y(value)));label.setAttribute('y',y(value)-5);label.textContent='+'+num(value-PRICE)}
+  else{gain.setAttribute('height',0);label.textContent=''}
+ });
+}
+function drawMap(s,last){
+ const reserved={A2:3,A1:6};
+ for(const id in cafes){
+  const g=cafes[id],n=s.stamps.indexOf(id)+1,target=reserved[id]||0,won=n&&tagAt[n];
+  g.classList.toggle('seen',n>0);g.classList.toggle('here',Boolean(last)&&last.id===id);
+  g.classList.toggle('reserved',Boolean(target)&&!won);g.classList.toggle('won',Boolean(won));
+  g.classList.toggle('two',(s.counts[id]||0)>1);
+  g.querySelector('.order text').textContent=n||'';
+  g.querySelector('.tag').textContent=target?tagAt[target]:'';
+ }
+ const stops=[HOME].concat(s.rows.map(r=>place[r.id].slice(1)));
+ let d='';
+ for(let i=1;i<stops.length;i++){
+  const [x1,y1]=stops[i-1],[x2,y2]=stops[i];if(x1===x2&&y1===y2)continue;
+  const len=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/len,uy=(y2-y1)/len,a=(i===1?17:15)*MS(),b=17*MS();
+  const lastLeg=i===stops.length-1,fresh=lastLeg&&step>shown;
+  const again=i>=1&&s.rows[i-1]&&!s.rows[i-1].stamp;
+  d+='<line class="'+(lastLeg?'leg lastLeg':'leg')+(again?' again':'')+(fresh?' fresh':'')+'" x1="'+(x1+ux*a)+'" y1="'+(y1+uy*a)+'" x2="'+(x2-ux*b)+'" y2="'+(y2-uy*b)+'" style="--len:'+Math.round(len)+'"'+(lastLeg?' marker-end="url(#stepArrow)"':'')+'/>';
+ }
+ pathBox.innerHTML=d;
+ const at=stops[stops.length-1];
+ walker.style.transform='translate('+(at[0]-21*MS())+'px,'+(at[1]+6*MS())+'px)';walker.style.opacity=stops.length>1?1:0;
+ shown=step;
+}
+function draw(){
+ const s=state(step),last=s.rows[s.rows.length-1]||null,repeat=Boolean(last)&&!last.stamp;
+ drawBars(s,last);drawMap(s,last);
+ el('stepCount').textContent='Step '+step+' of '+STEPS+(s.stamps.length?' · '+s.stamps.length+(s.stamps.length===1?' stamp':' stamps'):'');
+ el('stepAlert').hidden=!repeat;
+ if(last){
+  el('stepTitle').textContent=(repeat?'Back to ':'You visit ')+last.id+(last.stamp?' · '+ordinal[last.stamp-1]+' stamp':' · no new stamp');
+  el('stepGain').textContent='You gain '+pts(last.gain)+' of surplus';
+  el('stepWhy').textContent=last.why;
+ }else{
+  el('stepTitle').textContent='Before you set off';
+  el('stepGain').textContent='';
+  el('stepWhy').textContent='The bars show what you would pay for a cup in each café. A2 and A1 have a gold ring on the map: they are the ones that will give the discount and the free coffee. Tap “Next” to move one step at a time, or play the route automatically.';
+ }
+ // excedente acumulado durante la Ruta y lo que pueden agregar los premios
+ const gotDisc=s.stamps.length>=3,gotFree=s.stamps.length>=6,disc=place.A2[0]-3000,free=place.A1[0];
+ el('sumRoute').style.width=s.total/FULL*100+'%';
+ el('sumDisc').style.width=(gotDisc?disc/FULL*100:0)+'%';
+ el('sumFree').style.width=(gotFree?free/FULL*100:0)+'%';
+ el('sumTotal').textContent=pts(s.total);
+ el('sumRouteN').textContent=num(s.total);
+ el('sumDiscN').textContent=gotDisc?'+'+num(disc)+' when used':'not yet';
+ el('sumFreeN').textContent=gotFree?'+'+num(free)+' when used':'not yet';
+ el('stepPrev').disabled=!step;el('stepNext').disabled=step===STEPS;el('stepReset').disabled=!step;
+}
+let timer=null;
+function stopPlay(){if(timer!==null){clearInterval(timer);timer=null}el('stepPlay').textContent='Play the route automatically'}
+el('stepPlay').onclick=()=>{
+ if(timer!==null){stopPlay();return}
+ step=1;shown=0;draw();el('stepPlay').textContent='Stop';
+ timer=setInterval(()=>{if(step<STEPS){step++;draw()}if(step>=STEPS)stopPlay()},1200);
+};
+el('stepNext').onclick=()=>{stopPlay();if(step<STEPS)step++;draw()};
+el('stepPrev').onclick=()=>{stopPlay();if(step)step--;draw()};
+el('stepReset').onclick=()=>{stopPlay();step=0;draw()};
+small.addEventListener('change',()=>{shown=step;draw()});
+draw();
+})();
+</script><script>(()=>{
+const el=id=>document.getElementById(id);
+const money=n=>'$'+Math.round(n).toLocaleString('en-US'),num=n=>Math.abs(Math.round(n)).toLocaleString('en-US');
+const pct=p=>p.toLocaleString('en-US',{maximumFractionDigits:2})+'%';
+const tones={A:'#27695e',B:'#916052',C:'#8c681e',D:'#446991'};
+const PRICE=4000,GENERAL=300,REPEAT=1200,PRIZE=200000,K=6,YMAX=10800,COST='#b42a1a',GAIN='#2f6ca6',INK='#28251f',SURF='#fffdf7';
+const first={A1:8000,A2:7600,A3:7200,A4:6800,D1:6200,C1:5800,C2:5400,D2:5200,C3:5000,D3:4800,C4:4600,D4:4200,B1:0,B2:0,B3:0,B4:0},order=Object.keys(first);
+const path=['A3','A4','A2','D1','C1','A1','C2','D2','C3','D3'],seen=path.slice(0,K),left=path.slice(K);
+const ord=['7th','8th','9th','10th'],ordName=['seventh','eighth','ninth','tenth'];
+const value=(id,cups,here)=>Math.max(0,first[id]-GENERAL*cups-REPEAT*here);
+// camino al sorteo: lo que perdés en cada cafetería nueva
+const lose=left.map((id,i)=>PRICE-value(id,K+i,0));
+// lo que harías sin el sorteo: repetir mientras ganes excedente (eso es lo que dejás de ganar)
+const counts={};seen.forEach(id=>{counts[id]=1});const again=[];
+for(let n=K;;n++){let best=null;seen.forEach(id=>{const g=value(id,n,counts[id])-PRICE;if(g>0&&(!best||g>best.g))best={id,g}});if(!best)break;again.push(best);counts[best.id]++}
+const steps=left.map((id,i)=>({id,lose:lose[i],keep:again[i]?again[i].g:0,alt:again[i]?again[i].id:null}));
+const direct=[0],total=[0];steps.forEach((s,i)=>{direct.push(direct[i]+s.lose);total.push(total[i]+s.lose+s.keep)});
+const TOTAL=total[total.length-1];
+// ---------- gráfico 1: situación con seis sellos ----------
+(()=>{
+ const SM=matchMedia('(max-width:700px)').matches,W=SM?350:560,H=SM?186:150,L=SM?40:46,R=SM?6:8,T=30,B=SM?156:120,slot=(W-L-R)/16,bw=SM?13:18,y=v=>B-(B-T)*v/8000,x0=i=>L+slot*i;
+ let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="What you would pay for the next cup in each café with six stamps. The six you already visited and, below the price, the ones you have not visited.">';
+ svg+='<rect class="zoneSeen" x="'+x0(0)+'" y="'+(T-12)+'" width="'+slot*K+'" height="'+(B-T+28)+'" rx="5"/><rect class="zoneNew" x="'+(x0(K)+2)+'" y="'+(T-12)+'" width="'+(slot*(16-K)-2)+'" height="'+(B-T+28)+'" rx="5"/>';
+ svg+='<text class="zoneLabel" x="'+(x0(0)+slot*K/2)+'" y="'+(T-16)+'">Already visited</text><text class="zoneLabel" x="'+(x0(K)+slot*(16-K)/2)+'" y="'+(T-16)+'">'+(SM?'Not visited: below the price':'Not visited: all below the price')+'</text>';
+ for(const v of [0,4000,8000])svg+='<text class="wtpTick" x="'+(L-6)+'" y="'+(y(v)+3)+'">'+money(v)+'</text>';
+ order.forEach((id,i)=>{
+  const w=first[id],now=value(id,K,seen.includes(id)?1:0),x=x0(i)+(slot-bw)/2,t=left.indexOf(id);
+  svg+='<g>'+(w?'<rect class="ghost" x="'+x+'" y="'+y(w)+'" width="'+bw+'" height="'+(B-y(w))+'" rx="3"/><rect x="'+x+'" y="'+y(now)+'" width="'+bw+'" height="'+(B-y(now))+'" fill="'+tones[id[0]]+'"/>':'<rect x="'+x+'" y="'+(B-2)+'" width="'+bw+'" height="2" fill="'+tones[id[0]]+'"/>')+(t>=0?'<text class="rafTag" x="'+(x+bw/2)+'" y="'+(y(w)-4)+'">'+ord[t]+'</text>':'')+'<text class="sbName" x="'+(x+bw/2)+'" y="'+(B+12)+'">'+id+'</text><title>'+id+': you would pay '+money(now)+' for the next cup</title></g>';
+ });
+ el('rafStart').innerHTML=svg+'<line class="wtpPrice" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(PRICE)+'" y2="'+y(PRICE)+'"/><text class="wtpPriceLabel" x="'+(W-R-4)+'" y="'+(y(PRICE)-5)+'">Price '+money(PRICE)+'</text></svg>';
+})();
+// ---------- gráfico 2: beneficio esperado contra costo acumulado ----------
+const probs=[1,2.95,5];let prob=2.95,geo=null;
+const buttons=[...el('rafProbs').querySelectorAll('button')];
+function frame(){
+ const box=el('rafLines'),W=Math.max(280,Math.round(box.clientWidth)),small=W<480,H=small?250:290,L=44,R=small?22:30,T=20,B=H-42;
+ const x=i=>L+(W-L-R)*i/4,y=v=>B-(B-T)*v/YMAX;geo={W,x,y,small};
+ const pts=a=>a.map((v,i)=>x(i)+','+y(v)).join(' ');
+ let s='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Accumulated total cost of reaching the raffle: '+steps.map((t,i)=>ordName[i]+' stamp '+num(total[i+1])+' points').join(', ')+'. The horizontal line is the expected benefit."><defs><pattern id="rafHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#f3d3cc"/><rect width="3" height="7" fill="'+COST+'" opacity=".6"/></pattern></defs>';
+ for(let v=0;v<=10000;v+=2000)s+='<line class="rlGrid" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="rlTick" x="'+(L-7)+'" y="'+(y(v)+3.5)+'">'+num(v)+'</text>';
+ s+='<text class="rlUnit" x="'+(L-7)+'" y="'+(T-9)+'">points</text>';
+ s+='<polygon points="'+pts(direct)+' '+x(4)+','+y(0)+'" fill="'+COST+'" opacity=".2"/>';
+ s+='<polygon points="'+pts(total)+' '+direct.map((v,i)=>x(i)+','+y(v)).reverse().join(' ')+'" fill="url(#rafHatch)"/>';
+ s+='<polyline points="'+pts(direct)+'" fill="none" stroke="'+SURF+'" stroke-width="2"/>';
+ s+='<line class="rlAxis" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(0)+'" y2="'+y(0)+'"/>';
+ s+='<g id="rafGain" class="rlGain"><line x1="'+L+'" x2="'+(W-R)+'" y1="0" y2="0" stroke="'+GAIN+'" stroke-width="2.5"/>'+(small?'':'<text class="rlGainLabel" x="'+(L+8)+'" y="-7">Expected benefit</text>')+'</g>';
+ s+='<polyline points="'+pts(total)+'" fill="none" stroke="'+COST+'" stroke-width="2.5" stroke-linejoin="round"/>';
+ s+='<g id="rafCross"></g>';
+ total.forEach((v,i)=>{
+  const tip=i?ord[i-1]+' stamp, at '+steps[i-1].id+': you lose '+num(steps[i-1].lose)+(steps[i-1].keep?' and give up '+num(steps[i-1].keep)+' by not repeating at '+steps[i-1].alt:'')+'. Accumulated cost: '+num(v)+' points':'Today, with six stamps: you have not spent anything on the raffle yet';
+  s+='<g><circle cx="'+x(i)+'" cy="'+y(v)+'" r="5" fill="'+COST+'" stroke="'+SURF+'" stroke-width="2"/>';
+  if(i){const w=num(v).length*6.6+12,px=Math.min(x(i)-w/2,W-w-2);s+='<rect class="rlPill" x="'+px+'" y="'+(y(v)-29)+'" width="'+w+'" height="18" rx="9"/><text class="rlPillText" x="'+(px+w/2)+'" y="'+(y(v)-16)+'">'+num(v)+'</text>'}
+  s+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="16" fill="transparent"><title>'+tip+'</title></circle></g>';
+  s+='<text class="rlStamp" x="'+x(i)+'" y="'+(B+16)+'">'+(i?ord[i-1]+' stamp':'Today')+'</text><text class="rlCafe" x="'+x(i)+'" y="'+(B+30)+'">'+(i?steps[i-1].id:'6 stamps')+'</text>';
+ });
+ box.innerHTML=s+'</svg>';
+}
+function update(){
+ const b=Math.round(prob*PRIZE/100),{x,y}=geo;
+ buttons.forEach((bt,i)=>bt.setAttribute('aria-pressed',String(probs[i]===prob)));
+ el('rafBenefit').innerHTML='Expected benefit: '+pct(prob)+' chance × '+money(PRIZE)+' prize = <strong>'+num(b)+' points</strong>';
+ el('rafGain').style.transform='translateY('+y(b)+'px)';
+ let cross='',where='';
+ if(b<=TOTAL){
+  let i=0;while(i<3&&total[i+1]<=b&&total[i+1]<TOTAL)i++;
+  const exact=total[i]===b&&i>0,f=exact?i:i+(b-total[i])/(total[i+1]-total[i]);
+  if(b===TOTAL)where='';else where=exact?'exactly at the '+ordName[i-1]+' stamp':(i?'between the '+ordName[i-1]+' and the '+ordName[i]+' stamp':'before the seventh stamp');
+  cross='<circle cx="'+x(b===TOTAL?4:f)+'" cy="'+y(b)+'" r="9" fill="none" stroke="'+INK+'" stroke-width="2"/>';
+ }
+ el('rafCross').innerHTML=cross;
+ const v=el('rafVerdict');
+ if(b<TOTAL){v.className='rafVerdict no';v.innerHTML='<strong>Not worth it.</strong> The expected benefit is '+num(b)+' points. The cost overtakes it '+where+', and you would be '+num(TOTAL-b)+' points short of reaching the tenth. You stay with six stamps.'}
+ else if(b===TOTAL){v.className='rafVerdict even';v.innerHTML='<strong>Break-even point.</strong> The expected benefit is '+num(b)+' points, equal to the total cost. The lines meet exactly at the tenth stamp: going or not going makes no difference to you.'}
+ else{v.className='rafVerdict goes';v.innerHTML='<strong>Worth it.</strong> The expected benefit is '+num(b)+' points and stays above the cost all the way to the tenth stamp. You go for the raffle, visit '+left.slice(0,-1).join(', ')+' and '+left[left.length-1]+', and come out '+num(b-TOTAL)+' points ahead.'}
+}
+buttons.forEach((bt,i)=>bt.onclick=()=>{prob=probs[i];update()});
+frame();update();
+if(window.ResizeObserver){let last=geo.W;new ResizeObserver(()=>{const w=Math.max(280,Math.round(el('rafLines').clientWidth));if(w!==last){last=w;frame();update()}}).observe(el('rafLines'))}
+})();
+</script><script>(()=>{const a=document.getElementById('langSwitch'),here=decodeURIComponent(location.pathname.split('/').pop()||'');if(a&&here.startsWith('Ruta_del_Cafe'))a.href=here.includes('_EN.')?here.replace('_EN.','.'):here.replace(/\.html$/,'_EN.html')})();</script></body></html>

@@ -31,7 +31,7 @@ Economista especializado en análisis de datos e inteligencia artificial aplicad
 
 ## Proyectos destacados
 
-- [*Trabajo final: lectura con IA de la prensa histórica argentina*](https://cristhian-pettico.github.io/es/research/historical-press/). Un sistema que convierte páginas escaneadas de diarios en datos económicos estructurados, con cada dato vinculado a su página original.
+- [*Trabajo final: lectura y análisis de la prensa histórica argentina*](https://cristhian-pettico.github.io/es/research/historical-press/). Un sistema que convierte páginas escaneadas de diarios en datos económicos estructurados, con cada dato vinculado a su página original.
 - [*La economía de la Ruta del Café*](https://cristhian-pettico.github.io/es/economics/coffee-route/). Teoría del consumidor aplicada a una promoción de sellos en 16 cafeterías: cómo los premios cambian el recorrido.
 - [*Pronóstico de la demanda eléctrica de Buenos Aires*](https://cristhian-pettico.github.io/es/projects/electricity-demand/). Comparé seis modelos de series de tiempo durante un año completo; el mejor, con tipo de día y temperatura, tuvo un error cercano al 4,5% de la demanda.
 - [*Blackjack con una cámara*](https://cristhian-pettico.github.io/es/projects/blackjack-vision/). Cartas y gestos en una mesa real con YOLO11 y MediaPipe; 79 fotos propias subieron el F1 de 0,78 a 0,96.
@@ -85,7 +85,7 @@ Economista especializado en análisis de datos e inteligencia artificial aplicad
 #entry("Maestría en Economía", "Universidad Torcuato Di Tella (UTDT)", "", "2017 – 2020")
 ```
 
-Trabajo final: pendiente.
+Totalidad de las asignaturas aprobadas.
 
 ```{=typst}
 #entry("Licenciatura en Economía", "Universidad Argentina de la Empresa (UADE)", "", "2013 – 2016")

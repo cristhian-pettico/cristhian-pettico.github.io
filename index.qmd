@@ -38,6 +38,10 @@ Economist with experience in data analysis and applied artificial intelligence. 
 [Email me](mailto:cristhian.pettico@gmail.com){.btn .btn-outline-primary}
 :::
 :::
+
+::: hero-figure
+![](assets/img/foto.jpg){fig-alt="Portrait of Cristhian Pettico"}
+:::
 :::
 
 ## What I work on

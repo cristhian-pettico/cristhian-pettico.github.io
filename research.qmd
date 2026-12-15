@@ -4,23 +4,30 @@ description: "My final project in artificial intelligence and the published rese
 
 ---
 
-## Final project
+```{=html}
+<style>#title-block-header { display: none; }</style>
+```
+
+:::: research-block
+## [Reading and analyzing Argentina's historical press](research/historical-press/index.qmd)
 
 ::: feature-card
 [![](assets/img/projects/thumb-press.jpg){fig-alt="Clipping from La Nación Argentina, 27 November 1864, with one sentence highlighted."}](research/historical-press/index.qmd)
 
 ::: {}
-### [Reading Argentina's historical press with AI](research/historical-press/index.qmd)
+My final project for the Specialization in Artificial Intelligence at the University of Buenos Aires: a system that turns pages of historical newspapers into structured economic data, keeping the original page behind every data point. It includes three short videos told only with what the newspaper published.
 
-My final project for the Specialization in Artificial Intelligence at the University of Buenos Aires: a system that turns pages of historical newspapers into structured economic data, keeping the original page behind every data point. It includes a 97-second video told only with what the newspaper published.
-
-[See the project and the video](research/historical-press/index.qmd)
+[See the project and the videos](research/historical-press/index.qmd)
 :::
 :::
+::::
 
-## Published research
+:::: research-block
+## Research reports on payments
 
-From December 2021 to March 2025 I was a data analyst at PYMNTS Intelligence, the research arm of PYMNTS, which publishes survey-based reports on payments and digital commerce with partner companies. I analyzed the survey data behind those reports, built the tables and charts, and helped develop indices of companies' financial and digital performance.
+::: research-box
+
+Survey-based reports on payments and digital commerce, published by PYMNTS Intelligence together with partner companies. My work: analyzing the survey data, building the tables and charts, and developing indices of companies' financial and digital performance.
 
 ::: cv-entry
 ::: when
@@ -34,3 +41,5 @@ PYMNTS Intelligence, in collaboration with TerraPay
 Survey of 2,601 consumers who sent money abroad in the United States, the United Kingdom, Singapore and Saudi Arabia, plus 398 small business leaders and 80 employees of financial institutions.
 :::
 :::
+:::
+::::

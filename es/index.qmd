@@ -38,6 +38,10 @@ Economista con experiencia en análisis de datos e inteligencia artificial aplic
 [Escribirme](mailto:cristhian.pettico@gmail.com){.btn .btn-outline-primary}
 :::
 :::
+
+::: hero-figure
+![](../assets/img/foto.jpg){fig-alt="Retrato de Cristhian Pettico"}
+:::
 :::
 
 ## En qué trabajo

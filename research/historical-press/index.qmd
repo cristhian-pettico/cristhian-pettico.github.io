@@ -1,11 +1,17 @@
 ---
-title: "Reading Argentina's historical press with AI"
+title: "Reading and analyzing Argentina's historical press"
 description: "My final project for the Specialization in Artificial Intelligence at the University of Buenos Aires: a system that turns pages of historical newspapers into structured economic data, keeping the original page behind every data point."
 date: 2026-12-14
 image: ../../assets/img/projects/thumb-press.jpg
 image-alt: "Clipping from La Nación Argentina, 27 November 1864, page 4: a notice about silver mines in San Juan, with one sentence highlighted."
 categories: [Final project]
 ---
+
+## Three stories from the newspaper
+
+Each video is told only with what the newspaper published, and its scenes show the clippings they come from. Narration in Spanish, with English subtitles.
+
+### The letter and the train
 
 ```{=html}
 <figure class="video-figure">
@@ -14,7 +20,33 @@ categories: [Final project]
     <track kind="subtitles" src="../../assets/video/final-project-en.vtt" srclang="en" label="English" default>
     <track kind="subtitles" src="../../assets/video/final-project-es.vtt" srclang="es" label="Español">
   </video>
-  <figcaption>A story told only with what the newspaper published in 1863 and 1864: a letter from London about £100,000 for the San Juan mines, and the shares of the Rosario–Córdoba railway. Narration in Spanish, with English subtitles.</figcaption>
+  <figcaption>Who connected Argentina with international capital? A letter from London about £100,000 for the San Juan mines, and the shares of the Rosario–Córdoba railway. 1 min 37 s.</figcaption>
+</figure>
+```
+
+### Women in the economy
+
+```{=html}
+<figure class="video-figure">
+  <video controls playsinline preload="metadata" poster="../../assets/img/projects/press-poster-women.jpg">
+    <source src="../../assets/video/women-economy.mp4" type="video/mp4">
+    <track kind="subtitles" src="../../assets/video/women-economy-en.vtt" srclang="en" label="English" default>
+    <track kind="subtitles" src="../../assets/video/women-economy-es.vtt" srclang="es" label="Español">
+  </video>
+  <figcaption>Headmistresses, a midwife, job seekers and an heiress: what the newspaper's notices show about how some women worked in Buenos Aires. 3 min 24 s.</figcaption>
+</figure>
+```
+
+### Mitre and yerba mate
+
+```{=html}
+<figure class="video-figure">
+  <video controls playsinline preload="metadata" poster="../../assets/img/projects/press-poster-yerba.jpg">
+    <source src="../../assets/video/yerba-mate.mp4" type="video/mp4">
+    <track kind="subtitles" src="../../assets/video/yerba-mate-en.vtt" srclang="en" label="English" default>
+    <track kind="subtitles" src="../../assets/video/yerba-mate-es.vtt" srclang="es" label="Español">
+  </video>
+  <figcaption>Letters from grocers, a list of shareholders and a government decree: how a yerba company from Corrientes looked for customers and investors. 3 min 51 s.</figcaption>
 </figure>
 ```
 
@@ -36,4 +68,4 @@ My final project asks whether that information can be turned into reliable data,
 
 In the charts, clicking a train, a steamer or a stagecoach company opens the clipping of the scanned page where it appears, with the transcription and the exact passage highlighted. The panel also says what is not literal from the newspaper: what was deduced, calculated or corrected by hand, and why.
 
-That is the principle of the whole project: the newspaper is a source of signals, not of measurements, so anyone should be able to check where each number comes from. The video above is built the same way: every scene rests on a dated page of the newspaper.
+That is the principle of the whole project: the newspaper is a source of signals, not of measurements, so anyone should be able to check where each number comes from. The videos above are built the same way: every scene rests on a dated page of the newspaper.

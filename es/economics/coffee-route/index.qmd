@@ -38,11 +38,11 @@ Las dos formas de saciedad cumplen papeles distintos. La saciedad general decide
 
 **Los sellos cambian cómo se planea el recorrido.** Con premios, una visita también vale por lo que habilita, así que el consumidor planea el recorrido completo en lugar de decidir taza por taza. Los premios valen más en sus dos favoritas: el café gratis en la primera y el descuento en la segunda suman 12.600 puntos. Hasta el sexto sello, el mejor plan tiene ocho cafés en seis cafeterías, dos de ellas nuevas. El desvío cuesta apenas 300 puntos durante la Ruta, a cambio de premios que suman hasta 12.600.
 
-![El mejor recorrido hasta el sexto sello. Arriba: lo que pagaría el consumidor por la próxima taza en cada cafetería, frente al precio. Abajo: el recorrido en un mapa ilustrativo.](../../../assets/img/projects/coffee-route-map.jpg){fig-alt="Gráfico de barras de lo que se pagaría por cafetería sobre un mapa ilustrado con un recorrido numerado por seis cafeterías; la segunda favorita entrega el descuento y la favorita el café gratis."}
+![El mejor recorrido hasta el sexto sello. Arriba: lo que pagaría el consumidor por la próxima taza en cada cafetería, frente al precio. Abajo: el recorrido en un mapa ilustrativo.](../../../assets/img/projects/coffee-route-map-es.jpg){fig-alt="Gráfico de barras de lo que se pagaría por cafetería sobre un mapa ilustrado con un recorrido numerado por seis cafeterías; la segunda favorita entrega el descuento y la favorita el café gratis."}
 
 **El sorteo es el premio con más potencial.** Los sellos séptimo a noveno no dan nada, así que cuatro cafeterías nuevas más solo convienen si el sorteo compensa todo lo que se pierde en el camino. Ese costo suma 5.900 puntos: lo que el consumidor pierde en cafeterías que valora por debajo del precio, más lo que deja de ganar por no repetir en sus favoritas. Con un premio supuesto de $200.000, ir por el sorteo conviene cuando la chance de ganar supera 2,95%, una entre 34.
 
-![Beneficio esperado del sorteo frente al costo total, sello por sello, con una chance de ganar de 2,95%. Las dos líneas se tocan justo en el décimo sello.](../../../assets/img/projects/coffee-raffle.jpg){fig-alt="Gráfico de líneas en el que el costo de llegar al sorteo sube de 0 a 5.900 puntos entre el sexto y el décimo sello y se toca con la línea plana del beneficio esperado en 5.900."}
+![Beneficio esperado del sorteo frente al costo total, sello por sello, con una chance de ganar de 2,95%. Las dos líneas se tocan justo en el décimo sello.](../../../assets/img/projects/coffee-raffle-es.jpg){fig-alt="Gráfico de líneas en el que el costo de llegar al sorteo sube de 0 a 5.900 puntos entre el sexto y el décimo sello y se toca con la línea plana del beneficio esperado en 5.900."}
 
 ## Qué logra el evento
 

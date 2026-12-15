@@ -31,7 +31,7 @@ Economist specializing in data analysis and applied artificial intelligence. I h
 
 ## Selected projects
 
-- [*Final project: reading Argentina's historical press with AI*](https://cristhian-pettico.github.io/research/historical-press/). A system that turns scanned newspaper pages into structured economic data, with every data point linked to its original page.
+- [*Final project: reading and analyzing Argentina's historical press*](https://cristhian-pettico.github.io/research/historical-press/). A system that turns scanned newspaper pages into structured economic data, with every data point linked to its original page.
 - [*The economics of a coffee route*](https://cristhian-pettico.github.io/economics/coffee-route/). Consumer theory applied to a stamp promotion across 16 cafés: how prizes change the consumer's route.
 - [*Forecasting Buenos Aires' electricity demand*](https://cristhian-pettico.github.io/projects/electricity-demand/). Compared six time-series models over a full year; the best, with day type and temperature, erred by about 4.5% of demand.
 - [*Blackjack with a camera*](https://cristhian-pettico.github.io/projects/blackjack-vision/). Cards and gestures on a real table with YOLO11 and MediaPipe; 79 photos of our table raised F1 from 0.78 to 0.96.
@@ -85,7 +85,7 @@ Economist specializing in data analysis and applied artificial intelligence. I h
 #entry("MA in Economics", "Universidad Torcuato Di Tella (UTDT)", "", "2017 – 2020")
 ```
 
-Coursework completed; thesis pending.
+Coursework successfully completed.
 
 ```{=typst}
 #entry("BA in Economics", "Universidad Argentina de la Empresa (UADE)", "", "2013 – 2016")

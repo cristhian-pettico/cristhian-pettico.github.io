@@ -11,7 +11,7 @@ categories: [Economic analysis]
 <dl><dt>Question</dt><dd>Do stamps and prizes lead people to try cafés they would not visit otherwise?</dd></dl>
 <dl><dt>Event</dt><dd>Ruta del Café, Formosa, November 27 to December 8, 2026. 16 cafés. The third stamp gives a 25% discount, the sixth a free combo and the tenth an entry to a raffle.</dd></dl>
 <dl><dt>Approach</dt><dd>Consumer theory: what each cup is worth to the consumer, its price, and how they tire of coffee and of repeating a café.</dd></dl>
-<dl><dt>Full article</dt><dd>[Interactive article, in Spanish](../../assets/ruta-del-cafe/index.html)</dd></dl>
+<dl><dt>Full article</dt><dd>[Interactive article](../../assets/ruta-del-cafe/en.html)</dd></dl>
 :::
 
 ## The question
@@ -38,11 +38,11 @@ The two kinds of satiety play different roles. General satiety decides **how man
 
 **Stamps change how the route is planned.** With prizes, a visit is also worth what it unlocks, so the consumer plans the whole route instead of going cup by cup. The prizes are worth the most at the two favorite cafés: the free coffee at the first and the discount at the second add up to 12,600 points. Up to the sixth stamp, the best plan has eight cups in six cafés, two of them new. The detour costs only 300 points during the Route, in exchange for prizes worth up to 12,600.
 
-![The best route up to the sixth stamp. Top: what the consumer would pay for the next cup in each café, against the price. Bottom: the route on an illustrative map. Labels in Spanish.](../../assets/img/projects/coffee-route-map.jpg){fig-alt="Bar chart of willingness to pay by café above an illustrated map with a numbered route through six cafés; the second favorite gives the discount and the favorite gives the free coffee."}
+![The best route up to the sixth stamp. Top: what the consumer would pay for the next cup in each café, against the price. Bottom: the route on an illustrative map.](../../assets/img/projects/coffee-route-map-en.jpg){fig-alt="Bar chart of willingness to pay by café above an illustrated map with a numbered route through six cafés; the second favorite gives the discount and the favorite gives the free coffee."}
 
 **The raffle is the prize with the most potential.** Stamps seven to nine give nothing, so four more new cafés are only worth visiting if the raffle makes up for everything lost along the way. That cost adds up to 5,900 points: what the consumer loses in cafés they value below the price, plus the repeat visits to their favorites that they give up. With an assumed prize of $200,000, going for the raffle pays off when the chance of winning is above 2.95%, about one in 34.
 
-![Expected benefit of the raffle against the total cost, stamp by stamp, with a 2.95% chance of winning. The two lines meet exactly at the tenth stamp. Labels in Spanish.](../../assets/img/projects/coffee-raffle.jpg){fig-alt="Line chart in which the cost of reaching the raffle rises from 0 to 5,900 points between the sixth and tenth stamps and meets the flat expected benefit line at 5,900."}
+![Expected benefit of the raffle against the total cost, stamp by stamp, with a 2.95% chance of winning. The two lines meet exactly at the tenth stamp.](../../assets/img/projects/coffee-raffle-en.jpg){fig-alt="Line chart in which the cost of reaching the raffle rises from 0 to 5,900 points between the sixth and tenth stamps and meets the flat expected benefit line at 5,900."}
 
 ## What the event achieves
 
@@ -62,4 +62,4 @@ Under the assumptions of the analysis, the Ruta del Café partly meets its goal,
 3. **Send at least one prize to a café not yet visited.** If the discount or the free coffee were redeemed at a new café, the prize itself would create a new visit.
 4. **Announce the prizes and the odds.** The decision to go for the tenth stamp depends on what people expect to win.
 
-[Read the full interactive article (in Spanish)](../../assets/ruta-del-cafe/index.html){.btn .btn-primary}
+[Read the full interactive article](../../assets/ruta-del-cafe/en.html){.btn .btn-primary}

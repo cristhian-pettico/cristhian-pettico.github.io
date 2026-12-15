@@ -14,7 +14,7 @@ Economista especializado en análisis de datos e inteligencia artificial aplicad
 
 ## Proyectos destacados
 
-- **[Trabajo final: lectura con IA de la prensa histórica argentina](research/historical-press/index.qmd).** Un sistema que convierte páginas escaneadas de diarios en datos económicos estructurados, con cada dato vinculado a su página original.
+- **[Trabajo final: lectura y análisis de la prensa histórica argentina](research/historical-press/index.qmd).** Un sistema que convierte páginas escaneadas de diarios en datos económicos estructurados, con cada dato vinculado a su página original.
 - **[La economía de la Ruta del Café](economics/coffee-route/index.qmd).** Teoría del consumidor aplicada a una promoción de sellos en 16 cafeterías: cómo los premios cambian el recorrido.
 - **[Pronóstico de la demanda eléctrica de Buenos Aires](projects/electricity-demand/index.qmd).** Comparé seis modelos de series de tiempo durante un año completo; el mejor, con tipo de día y temperatura, tuvo un error cercano al 4,5% de la demanda.
 - **[Blackjack con una cámara](projects/blackjack-vision/index.qmd).** Cartas y gestos en una mesa real con YOLO11 y MediaPipe; 79 fotos propias subieron el F1 de 0,78 a 0,96.
@@ -168,7 +168,7 @@ Universidad de Buenos Aires (UBA) – FIUBA
 ::: where
 Universidad Torcuato Di Tella (UTDT)
 :::
-Trabajo final: pendiente.
+Totalidad de las asignaturas aprobadas.
 :::
 :::
 
