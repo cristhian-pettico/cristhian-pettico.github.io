@@ -27,10 +27,6 @@ Spanish (native), English (C1)
 
 ## Selected experience
 
-::: cv-note
-These are the roles most relevant to the work I am looking for now, not my full work history. You can see the complete list on [LinkedIn](https://www.linkedin.com/in/cristhian-pettico-4b19a149), and I am happy to share it on request.
-:::
-
 ::: cv-entry
 ::: when
 Dec 2021 – Mar 2025
@@ -90,7 +86,7 @@ Deloitte Argentina. Buenos Aires, Argentina (On-site)
 ::: where
 Universidad de Buenos Aires (UBA) – FIUBA
 :::
-Coursework completed; final project in progress.
+Final project: reading Argentina's historical press with AI (presentation in December 2026).
 :::
 :::
 

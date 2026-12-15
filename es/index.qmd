@@ -7,7 +7,7 @@ page-layout: article
 listing:
   id: featured
   contents:
-    - ./economics/coffee-route/index.qmd
+    - ./research/historical-press/index.qmd
     - ./projects/electricity-demand/index.qmd
     - ./projects/blackjack-vision/index.qmd
   sort: false
@@ -23,6 +23,7 @@ listing:
 ```
 
 ::: hero
+::: hero-text
 ::: hero-name
 Cristhian Pettico
 :::
@@ -37,22 +38,23 @@ Economista con experiencia en análisis de datos e inteligencia artificial aplic
 [Escribirme](mailto:cristhian.pettico@gmail.com){.btn .btn-outline-primary}
 :::
 :::
+:::
 
 ## En qué trabajo
 
 ::: lines
 ::: {}
-### Datos e insights
+### [Datos e insights](projects/index.qmd)
 Transformar datos de encuestas, mercados y empresas en informes, tableros y presentaciones que responden preguntas concretas, con R, Python, SQL y Excel.
 :::
 
 ::: {}
-### Investigación económica
+### [Investigación económica](economics.qmd)
 Análisis cuantitativo de mercados, precios y políticas públicas, desde la construcción de índices de desempeño hasta la evaluación del impacto económico de proyectos de ley.
 :::
 
 ::: {}
-### Inteligencia artificial aplicada
+### [Inteligencia artificial aplicada](research.qmd)
 Aprendizaje automático, modelos de lenguaje y visión por computadora aplicados a problemas reales, y herramientas de IA que agilizan el análisis cotidiano.
 :::
 :::
@@ -65,7 +67,7 @@ Aprendizaje automático, modelos de lenguaje y visión por computadora aplicados
 [Todos los proyectos](projects/index.qmd)
 
 ::: now
-**Ahora mismo** estoy terminando el proyecto final de la Especialización en Inteligencia Artificial. Busco puestos semi senior en análisis de datos, investigación de mercado y económica, e inteligencia artificial aplicada, en modalidad remota o en cualquier ciudad de Argentina.
+**Ahora mismo** estoy terminando [mi trabajo final](research/historical-press/index.qmd) de la Especialización en Inteligencia Artificial, que lee con IA la prensa histórica argentina. Busco puestos semi senior en análisis de datos, investigación de mercado y económica, e inteligencia artificial aplicada, en modalidad remota o en cualquier ciudad de Argentina.
 :::
 
 ## Contacto

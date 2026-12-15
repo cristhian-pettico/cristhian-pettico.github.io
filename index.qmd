@@ -7,7 +7,7 @@ page-layout: article
 listing:
   id: featured
   contents:
-    - /economics/coffee-route/index.qmd
+    - /research/historical-press/index.qmd
     - /projects/electricity-demand/index.qmd
     - /projects/blackjack-vision/index.qmd
   sort: false
@@ -23,6 +23,7 @@ listing:
 ```
 
 ::: hero
+::: hero-text
 ::: hero-name
 Cristhian Pettico
 :::
@@ -37,22 +38,23 @@ Economist with experience in data analysis and applied artificial intelligence. 
 [Email me](mailto:cristhian.pettico@gmail.com){.btn .btn-outline-primary}
 :::
 :::
+:::
 
 ## What I work on
 
 ::: lines
 ::: {}
-### Data and insights
+### [Data and insights](projects/index.qmd)
 Turning survey, market and business data into reports, dashboards and presentations that answer concrete questions, with R, Python, SQL and Excel.
 :::
 
 ::: {}
-### Economic research
+### [Economic research](economics.qmd)
 Quantitative analysis of markets, prices and public policy, from building performance indices to assessing the economic impact of legislation.
 :::
 
 ::: {}
-### Applied AI
+### [Applied AI](research.qmd)
 Machine learning, language models and computer vision applied to real problems, plus AI tools that make everyday analysis faster.
 :::
 :::
@@ -65,7 +67,7 @@ Machine learning, language models and computer vision applied to real problems, 
 [All projects](projects/index.qmd)
 
 ::: now
-**Right now** I am finishing my final project for the Specialization in Artificial Intelligence. I am looking for semi-senior roles in data analysis, market and economic research, and applied AI, remote or anywhere in Argentina.
+**Right now** I am finishing [my final project](research/historical-press/index.qmd) for the Specialization in Artificial Intelligence, which reads Argentina's historical press with AI. I am looking for semi-senior roles in data analysis, market and economic research, and applied AI, remote or anywhere in Argentina.
 :::
 
 ## Contact

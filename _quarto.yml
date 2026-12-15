@@ -6,6 +6,7 @@ project:
     - "*.qmd"
     - "projects/**/*.qmd"
     - "economics/**/*.qmd"
+    - "research/**/*.qmd"
     - "es/**/*.qmd"
     - "cv/*.qmd"
   resources:
@@ -80,6 +81,7 @@ format:
           <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
     include-after-body:
       - file: _includes/lang.html
+      - file: _includes/analytics.html
 
 # Code is run once on your computer and the results are saved in _freeze/.
 # GitHub then publishes those saved results without needing Python.

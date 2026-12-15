@@ -1,0 +1,39 @@
+---
+title: "Reading Argentina's historical press with AI"
+description: "My final project for the Specialization in Artificial Intelligence at the University of Buenos Aires: a system that turns pages of historical newspapers into structured economic data, keeping the original page behind every data point."
+date: 2026-12-14
+image: ../../assets/img/projects/thumb-press.jpg
+image-alt: "Clipping from La Nación Argentina, 27 November 1864, page 4: a notice about silver mines in San Juan, with one sentence highlighted."
+categories: [Final project]
+---
+
+```{=html}
+<figure class="video-figure">
+  <video controls playsinline preload="metadata" poster="../../assets/img/projects/press-poster.jpg">
+    <source src="../../assets/video/final-project.mp4" type="video/mp4">
+    <track kind="subtitles" src="../../assets/video/final-project-en.vtt" srclang="en" label="English" default>
+    <track kind="subtitles" src="../../assets/video/final-project-es.vtt" srclang="es" label="Español">
+  </video>
+  <figcaption>A story told only with what the newspaper published in 1863 and 1864: a letter from London about £100,000 for the San Juan mines, and the shares of the Rosario–Córdoba railway. Narration in Spanish, with English subtitles.</figcaption>
+</figure>
+```
+
+## The question
+
+Historical newspapers are full of economic information: ships arriving and leaving, train and stagecoach timetables, prices, company notices, letters from abroad. It was written for readers of the time, not as data, so it is spread over thousands of pages of small, worn type.
+
+My final project asks whether that information can be turned into reliable data, and whether economic news printed in the press helps anticipate how Argentina's foreign trade will evolve, beyond what past trade figures already show.
+
+## How the system works
+
+1. **Pages.** It downloads the digitized issues and turns every page into an image.
+2. **Reading.** OCR and layout analysis split each page into its notes and tables, column by column.
+3. **Extraction.** A language model reads each economic note and returns structured events: what happened, who was involved, where and when, the product, the amounts, and whether it actually happened or was only announced or expected.
+4. **Checks against invention.** Every event keeps the literal quote it came from, and an automatic check confirms the quote is really in the note. Doubtful cases are set aside for review instead of deleted, and the results are measured against notes I annotated by hand.
+5. **Data and charts.** The results become datasets of trains, steamers, stagecoaches and prices, shown in interactive charts.
+
+## Every data point leads back to the page
+
+In the charts, clicking a train, a steamer or a stagecoach company opens the clipping of the scanned page where it appears, with the transcription and the exact passage highlighted. The panel also says what is not literal from the newspaper: what was deduced, calculated or corrected by hand, and why.
+
+That is the principle of the whole project: the newspaper is a source of signals, not of measurements, so anyone should be able to check where each number comes from. The video above is built the same way: every scene rests on a dated page of the newspaper.

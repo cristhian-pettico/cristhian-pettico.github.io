@@ -27,10 +27,6 @@ Español (nativo), inglés (C1)
 
 ## Experiencia seleccionada
 
-::: cv-note
-Estos son los puestos más relevantes para el trabajo que busco hoy, no toda mi trayectoria laboral. La lista completa está en [LinkedIn](https://www.linkedin.com/in/cristhian-pettico-4b19a149) y la comparto con gusto si me la piden.
-:::
-
 ::: cv-entry
 ::: when
 Dic 2021 – Mar 2025
@@ -90,7 +86,7 @@ Deloitte Argentina. Buenos Aires, Argentina (Presencial)
 ::: where
 Universidad de Buenos Aires (UBA) – FIUBA
 :::
-Cursada completa; trabajo final en curso.
+Trabajo final: lectura con IA de la prensa histórica argentina (presentación en diciembre de 2026).
 :::
 :::
 

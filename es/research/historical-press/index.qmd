@@ -1,0 +1,39 @@
+---
+title: "Leer con IA la prensa histórica argentina"
+description: "Mi trabajo final de la Especialización en Inteligencia Artificial de la Universidad de Buenos Aires: un sistema que convierte páginas de diarios históricos en datos económicos estructurados, sin perder la página original detrás de cada dato."
+date: 2026-12-14
+image: ../../../assets/img/projects/thumb-press.jpg
+image-alt: "Recorte de La Nación Argentina del 27 de noviembre de 1864, página 4: un aviso sobre minas de plata en San Juan, con una frase resaltada."
+categories: [Trabajo final]
+---
+
+```{=html}
+<figure class="video-figure">
+  <video controls playsinline preload="metadata" poster="../../../assets/img/projects/press-poster.jpg">
+    <source src="../../../assets/video/final-project.mp4" type="video/mp4">
+    <track kind="subtitles" src="../../../assets/video/final-project-es.vtt" srclang="es" label="Español">
+    <track kind="subtitles" src="../../../assets/video/final-project-en.vtt" srclang="en" label="English">
+  </video>
+  <figcaption>Una historia contada solo con lo que publicó el diario en 1863 y 1864: una carta desde Londres sobre cien mil libras para las minas de San Juan, y las acciones del ferrocarril de Rosario a Córdoba.</figcaption>
+</figure>
+```
+
+## La pregunta
+
+Los diarios históricos están llenos de información económica: barcos que llegan y salen, horarios de trenes y diligencias, precios, avisos de empresas, cartas desde el exterior. Se escribió para los lectores de la época, no como datos, así que está repartida en miles de páginas de letra chica y gastada.
+
+Mi trabajo final se pregunta si esa información se puede convertir en datos confiables, y si las noticias económicas de la prensa ayudan a anticipar cómo va a evolucionar el comercio exterior argentino, más allá de lo que ya muestran las cifras pasadas del comercio.
+
+## Cómo funciona el sistema
+
+1. **Páginas.** Descarga las ediciones digitalizadas y convierte cada página en una imagen.
+2. **Lectura.** El OCR y el análisis de diagramación separan cada página en sus notas y tablas, columna por columna.
+3. **Extracción.** Un modelo de lenguaje lee cada nota económica y devuelve eventos estructurados: qué pasó, quién intervino, dónde y cuándo, el producto, las cantidades, y si ocurrió de verdad o solo se anunció o se esperaba.
+4. **Controles contra lo inventado.** Cada evento guarda la cita literal de la que salió, y un control automático confirma que la cita realmente está en la nota. Los casos dudosos se apartan para revisar en lugar de borrarse, y los resultados se miden contra notas que anoté a mano.
+5. **Datos y gráficos.** Los resultados se convierten en datos de trenes, vapores, diligencias y precios, que se muestran en gráficos interactivos.
+
+## Cada dato lleva a la página
+
+En los gráficos, al hacer clic en un tren, un vapor o una empresa de diligencias se abre el recorte de la página escaneada donde aparece, con la transcripción y el pasaje exacto resaltado. El panel también avisa qué no es literal del diario: qué se dedujo, se calculó o se corrigió a mano, y por qué.
+
+Ese es el principio de todo el trabajo: el diario es una fuente de señales, no de mediciones, así que cualquiera tiene que poder comprobar de dónde sale cada número. El video de arriba está hecho de la misma manera: cada escena se apoya en una página fechada del diario.

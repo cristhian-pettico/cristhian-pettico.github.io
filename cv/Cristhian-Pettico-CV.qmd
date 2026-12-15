@@ -80,7 +80,7 @@ Economista con más de tres años de experiencia en análisis de datos en PYMNTS
 #entry("Especialización en Inteligencia Artificial (CEIA)", "Universidad de Buenos Aires (UBA) – FIUBA", "", "2026")
 ```
 
-Cursada completa; trabajo final en curso.
+Trabajo final: lectura con IA de la prensa histórica argentina (presentación en diciembre de 2026).
 
 ```{=typst}
 #entry("Maestría en Economía", "Universidad Torcuato Di Tella (UTDT)", "", "2017 – 2020")
