@@ -5,7 +5,7 @@
 
 #let cvstyle(body) = {
   set page(numbering: none)
-  set par(justify: false, leading: 0.55em, spacing: 0.7em)
+  set par(justify: true, leading: 0.55em, spacing: 0.7em)
   set list(indent: 0.2em, body-indent: 0.5em, spacing: 0.45em)
   show link: set text(fill: river)
   show heading: it => block(above: 1.0em, below: 0.55em, width: 100%)[
