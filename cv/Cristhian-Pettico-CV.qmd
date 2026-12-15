@@ -27,7 +27,14 @@ format:
 
 ## Perfil
 
-Economista especializado en análisis de datos e inteligencia artificial aplicada. Tengo experiencia transformando datos de encuestas y de mercado en informes, índices y presentaciones claras para empresas, y analizando el impacto económico de políticas públicas. Trabajé con Python, R, PowerPoint y Excel, y también tengo conocimientos de SQL, Power BI y modelos de lenguaje (LLM). Me interesa hacer los procesos más eficientes, detectar ganadores y perdedores en distintos sistemas y descubrir lo que no está a simple vista. En lo académico, cursé una Maestría en Economía en la Universidad Torcuato Di Tella y estoy terminando una Especialización en Inteligencia Artificial en la UBA.
+Economista especializado en análisis de datos e inteligencia artificial aplicada. Tengo experiencia transformando datos de encuestas y de mercado en informes, índices y presentaciones claras para empresas, y analizando el impacto económico de políticas públicas. Cuento con experiencia práctica en Python, R, Excel y PowerPoint, y con conocimientos de SQL, Power BI y modelos de lenguaje (LLM). Me motiva optimizar procesos, identificar ganadores y perdedores en distintos mercados y sistemas, y encontrar patrones que no son evidentes a simple vista. Cursé una Maestría en Economía en la Universidad Torcuato Di Tella y estoy finalizando una Especialización en Inteligencia Artificial en la Universidad de Buenos Aires.
+
+## Proyectos destacados
+
+- [*Trabajo final: lectura con IA de la prensa histórica argentina*](https://cristhian-pettico.github.io/es/research/historical-press/). Un sistema que convierte páginas escaneadas de diarios en datos económicos estructurados, con cada dato vinculado a su página original.
+- [*La economía de la Ruta del Café*](https://cristhian-pettico.github.io/es/economics/coffee-route/). Teoría del consumidor aplicada a una promoción de sellos en 16 cafeterías: cómo los premios cambian el recorrido.
+- [*Pronóstico de la demanda eléctrica de Buenos Aires*](https://cristhian-pettico.github.io/es/projects/electricity-demand/). Comparé seis modelos de series de tiempo durante un año completo; el mejor, con tipo de día y temperatura, tuvo un error cercano al 4,5% de la demanda.
+- [*Blackjack con una cámara*](https://cristhian-pettico.github.io/es/projects/blackjack-vision/). Cartas y gestos en una mesa real con YOLO11 y MediaPipe; 79 fotos propias subieron el F1 de 0,78 a 0,96.
 
 ## Competencias
 
@@ -68,19 +75,11 @@ Economista especializado en análisis de datos e inteligencia artificial aplicad
 - Elaboré informes de precios de transferencia para clientes multinacionales.
 - Analicé estados económicos y financieros para garantizar el cumplimiento de las normativas nacionales.
 
-## Proyectos seleccionados
-
-- **La economía de la Ruta del Café.** Teoría del consumidor aplicada a una promoción de sellos en 16 cafeterías: cómo los premios cambian el recorrido. [cristhian-pettico.github.io/es/economics/coffee-route/](https://cristhian-pettico.github.io/es/economics/coffee-route/)
-- **Diferencias de precios minoristas en Argentina.** Limpié y uní un día de la base oficial de precios SEPA (millones de registros) y modelé cuánto de la diferencia de precio de un mismo producto depende de la cadena, la provincia y el tipo de comercio. [cristhian-pettico.github.io/es/projects/retail-prices/](https://cristhian-pettico.github.io/es/projects/retail-prices/)
-- **Blackjack con una cámara.** Cartas y gestos en una mesa real con YOLO11 y MediaPipe; 79 fotos propias subieron el F1 de 0,78 a 0,96. [cristhian-pettico.github.io/es/projects/blackjack-vision/](https://cristhian-pettico.github.io/es/projects/blackjack-vision/)
-
 ## Formación
 
 ```{=typst}
 #entry("Especialización en Inteligencia Artificial (CEIA)", "Universidad de Buenos Aires (UBA) – FIUBA", "", "2026")
 ```
-
-Trabajo final: lectura con IA de la prensa histórica argentina (presentación en diciembre de 2026).
 
 ```{=typst}
 #entry("Maestría en Economía", "Universidad Torcuato Di Tella (UTDT)", "", "2017 – 2020")

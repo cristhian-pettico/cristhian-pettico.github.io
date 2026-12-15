@@ -27,7 +27,14 @@ format:
 
 ## Profile
 
-Economist specializing in data analysis and applied artificial intelligence. I have experience turning survey and market data into clear reports, indices and presentations for companies, and analyzing the economic impact of public policy. I have worked with Python, R, PowerPoint and Excel, and I also know SQL, Power BI and large language models (LLMs). I am interested in making processes more efficient, identifying winners and losers in different systems, and uncovering what isn't obvious at first glance. Academically, I completed the coursework of an MA in Economics at Universidad Torcuato Di Tella and am finishing a Specialization in Artificial Intelligence at the University of Buenos Aires.
+Economist specializing in data analysis and applied artificial intelligence. I have experience turning survey and market data into clear reports, indices and presentations for companies, and analyzing the economic impact of public policy. I work hands-on with Python, R, Excel and PowerPoint, and have working knowledge of SQL, Power BI and large language models (LLMs). I am driven by optimizing processes, identifying winners and losers across markets and systems, and finding patterns that are not obvious at first glance. I completed the coursework of an MA in Economics at Universidad Torcuato Di Tella and am completing a Specialization in Artificial Intelligence at the University of Buenos Aires.
+
+## Selected projects
+
+- [*Final project: reading Argentina's historical press with AI*](https://cristhian-pettico.github.io/research/historical-press/). A system that turns scanned newspaper pages into structured economic data, with every data point linked to its original page.
+- [*The economics of a coffee route*](https://cristhian-pettico.github.io/economics/coffee-route/). Consumer theory applied to a stamp promotion across 16 cafés: how prizes change the consumer's route.
+- [*Forecasting Buenos Aires' electricity demand*](https://cristhian-pettico.github.io/projects/electricity-demand/). Compared six time-series models over a full year; the best, with day type and temperature, erred by about 4.5% of demand.
+- [*Blackjack with a camera*](https://cristhian-pettico.github.io/projects/blackjack-vision/). Cards and gestures on a real table with YOLO11 and MediaPipe; 79 photos of our table raised F1 from 0.78 to 0.96.
 
 ## Skills
 
@@ -68,19 +75,11 @@ Economist specializing in data analysis and applied artificial intelligence. I h
 - Prepared transfer pricing reports for multinational clients.
 - Analyzed economic and financial statements to ensure compliance with national regulations.
 
-## Selected projects
-
-- **The economics of a coffee route.** Consumer theory applied to a stamp promotion across 16 cafés: how prizes change the consumer's route. [cristhian-pettico.github.io/economics/coffee-route/](https://cristhian-pettico.github.io/economics/coffee-route/)
-- **Retail price gaps in Argentina.** Cleaned and joined a day of the official SEPA price database (millions of records) and modeled how much of the price gap for the same product depends on chain, province and store type. [cristhian-pettico.github.io/projects/retail-prices/](https://cristhian-pettico.github.io/projects/retail-prices/)
-- **Blackjack with a camera.** Cards and gestures on a real table with YOLO11 and MediaPipe; 79 photos of our table raised F1 from 0.78 to 0.96. [cristhian-pettico.github.io/projects/blackjack-vision/](https://cristhian-pettico.github.io/projects/blackjack-vision/)
-
 ## Education
 
 ```{=typst}
 #entry("Specialization in Artificial Intelligence (CEIA)", "Universidad de Buenos Aires (UBA) – FIUBA", "", "2026")
 ```
-
-Final project: reading Argentina's historical press with AI (presentation in December 2026).
 
 ```{=typst}
 #entry("MA in Economics", "Universidad Torcuato Di Tella (UTDT)", "", "2017 – 2020")

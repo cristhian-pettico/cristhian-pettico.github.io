@@ -5,12 +5,20 @@ pagetitle: "Cristhian Pettico | CV"
 
 <!-- Generated from my CV notes. You can edit it by hand. -->
 
-Economista especializado en análisis de datos e inteligencia artificial aplicada. Tengo experiencia transformando datos de encuestas y de mercado en informes, índices y presentaciones claras para empresas, y analizando el impacto económico de políticas públicas. Trabajé con Python, R, PowerPoint y Excel, y también tengo conocimientos de SQL, Power BI y modelos de lenguaje (LLM). Me interesa hacer los procesos más eficientes, detectar ganadores y perdedores en distintos sistemas y descubrir lo que no está a simple vista. En lo académico, cursé una Maestría en Economía en la Universidad Torcuato Di Tella y estoy terminando una Especialización en Inteligencia Artificial en la UBA.
+Economista especializado en análisis de datos e inteligencia artificial aplicada. Tengo experiencia transformando datos de encuestas y de mercado en informes, índices y presentaciones claras para empresas, y analizando el impacto económico de políticas públicas. Cuento con experiencia práctica en Python, R, Excel y PowerPoint, y con conocimientos de SQL, Power BI y modelos de lenguaje (LLM). Me motiva optimizar procesos, identificar ganadores y perdedores en distintos mercados y sistemas, y encontrar patrones que no son evidentes a simple vista. Cursé una Maestría en Economía en la Universidad Torcuato Di Tella y estoy finalizando una Especialización en Inteligencia Artificial en la Universidad de Buenos Aires.
 
 ::: btn-row
 [Descargar mi CV (PDF)](../cv/Cristhian-Pettico-CV.pdf){.btn .btn-primary download=""}
 [Versión en inglés (PDF)](../cv/Cristhian-Pettico-Resume.pdf){.btn .btn-outline-primary download=""}
 :::
+
+## Proyectos destacados
+
+- **[Trabajo final: lectura con IA de la prensa histórica argentina](research/historical-press/index.qmd).** Un sistema que convierte páginas escaneadas de diarios en datos económicos estructurados, con cada dato vinculado a su página original.
+- **[La economía de la Ruta del Café](economics/coffee-route/index.qmd).** Teoría del consumidor aplicada a una promoción de sellos en 16 cafeterías: cómo los premios cambian el recorrido.
+- **[Pronóstico de la demanda eléctrica de Buenos Aires](projects/electricity-demand/index.qmd).** Comparé seis modelos de series de tiempo durante un año completo; el mejor, con tipo de día y temperatura, tuvo un error cercano al 4,5% de la demanda.
+- **[Blackjack con una cámara](projects/blackjack-vision/index.qmd).** Cartas y gestos en una mesa real con YOLO11 y MediaPipe; 79 fotos propias subieron el F1 de 0,78 a 0,96.
+
 ## Competencias
 
 - **Análisis de Datos y Herramientas:** Python, R, SQL, Excel, Stata, Google Analytics.
@@ -75,6 +83,68 @@ Deloitte Argentina. Buenos Aires, Argentina (Presencial)
 :::
 :::
 
+## Experiencia docente
+
+::: cv-entry
+::: when
+Ago 2022 – actualidad
+:::
+::: {}
+### Profesor de Microeconomía (cátedra Diego Petrecolla y Exequiel Romero)
+::: where
+[Universidad de Buenos Aires (UBA)](https://www.economicas.uba.ar)
+:::
+:::
+:::
+
+::: cv-entry
+::: when
+Ago 2022 – Dic 2024
+:::
+::: {}
+### Profesor de Economía y Finanzas en Mercados Globalizados
+::: where
+[Universidad Argentina de la Empresa (UADE)](https://www.uade.edu.ar)
+:::
+:::
+:::
+
+::: cv-entry
+::: when
+Mar 2022 – Dic 2023
+:::
+::: {}
+### Profesor asistente de Microeconomía y Macroeconomía
+::: where
+[Universidad Argentina de la Empresa (UADE)](https://www.uade.edu.ar)
+:::
+:::
+:::
+
+::: cv-entry
+::: when
+Mar 2022 – Jul 2022
+:::
+::: {}
+### Profesor de Introducción a la Economía
+::: where
+[Universidad Argentina de la Empresa (UADE)](https://www.uade.edu.ar)
+:::
+:::
+:::
+
+::: cv-entry
+::: when
+Mar 2017 – Jul 2017
+:::
+::: {}
+### Profesor asistente de Macroeconomía
+::: where
+[Universidad Torcuato Di Tella (UTDT)](https://www.utdt.edu)
+:::
+:::
+:::
+
 ## Formación
 
 ::: cv-entry
@@ -86,7 +156,6 @@ Deloitte Argentina. Buenos Aires, Argentina (Presencial)
 ::: where
 Universidad de Buenos Aires (UBA) – FIUBA
 :::
-Trabajo final: lectura con IA de la prensa histórica argentina (presentación en diciembre de 2026).
 :::
 :::
 

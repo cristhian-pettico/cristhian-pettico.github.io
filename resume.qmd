@@ -5,12 +5,20 @@ pagetitle: "Cristhian Pettico | Resume"
 
 <!-- Generated from my CV notes. You can edit it by hand. -->
 
-Economist specializing in data analysis and applied artificial intelligence. I have experience turning survey and market data into clear reports, indices and presentations for companies, and analyzing the economic impact of public policy. I have worked with Python, R, PowerPoint and Excel, and I also know SQL, Power BI and large language models (LLMs). I am interested in making processes more efficient, identifying winners and losers in different systems, and uncovering what isn't obvious at first glance. Academically, I completed the coursework of an MA in Economics at Universidad Torcuato Di Tella and am finishing a Specialization in Artificial Intelligence at the University of Buenos Aires.
+Economist specializing in data analysis and applied artificial intelligence. I have experience turning survey and market data into clear reports, indices and presentations for companies, and analyzing the economic impact of public policy. I work hands-on with Python, R, Excel and PowerPoint, and have working knowledge of SQL, Power BI and large language models (LLMs). I am driven by optimizing processes, identifying winners and losers across markets and systems, and finding patterns that are not obvious at first glance. I completed the coursework of an MA in Economics at Universidad Torcuato Di Tella and am completing a Specialization in Artificial Intelligence at the University of Buenos Aires.
 
 ::: btn-row
 [Download my resume (PDF)](cv/Cristhian-Pettico-Resume.pdf){.btn .btn-primary download=""}
 [Spanish version (PDF)](cv/Cristhian-Pettico-CV.pdf){.btn .btn-outline-primary download=""}
 :::
+
+## Selected projects
+
+- **[Final project: reading Argentina's historical press with AI](research/historical-press/index.qmd).** A system that turns scanned newspaper pages into structured economic data, with every data point linked to its original page.
+- **[The economics of a coffee route](economics/coffee-route/index.qmd).** Consumer theory applied to a stamp promotion across 16 cafés: how prizes change the consumer's route.
+- **[Forecasting Buenos Aires' electricity demand](projects/electricity-demand/index.qmd).** Compared six time-series models over a full year; the best, with day type and temperature, erred by about 4.5% of demand.
+- **[Blackjack with a camera](projects/blackjack-vision/index.qmd).** Cards and gestures on a real table with YOLO11 and MediaPipe; 79 photos of our table raised F1 from 0.78 to 0.96.
+
 ## Skills
 
 - **Data Analysis & Tools:** Python, R, SQL, Excel, Stata, Google Analytics.
@@ -75,6 +83,68 @@ Deloitte Argentina. Buenos Aires, Argentina (On-site)
 :::
 :::
 
+## Teaching experience
+
+::: cv-entry
+::: when
+Aug 2022 – present
+:::
+::: {}
+### Lecturer in Microeconomics (Diego Petrecolla and Exequiel Romero's course)
+::: where
+[Universidad de Buenos Aires (UBA)](https://www.economicas.uba.ar)
+:::
+:::
+:::
+
+::: cv-entry
+::: when
+Aug 2022 – Dec 2024
+:::
+::: {}
+### Lecturer in Economics and Finance in Global Markets
+::: where
+[Universidad Argentina de la Empresa (UADE)](https://www.uade.edu.ar)
+:::
+:::
+:::
+
+::: cv-entry
+::: when
+Mar 2022 – Dec 2023
+:::
+::: {}
+### Teaching assistant in Microeconomics and Macroeconomics
+::: where
+[Universidad Argentina de la Empresa (UADE)](https://www.uade.edu.ar)
+:::
+:::
+:::
+
+::: cv-entry
+::: when
+Mar 2022 – Jul 2022
+:::
+::: {}
+### Lecturer in Introduction to Economics
+::: where
+[Universidad Argentina de la Empresa (UADE)](https://www.uade.edu.ar)
+:::
+:::
+:::
+
+::: cv-entry
+::: when
+Mar 2017 – Jul 2017
+:::
+::: {}
+### Teaching assistant in Macroeconomics
+::: where
+[Universidad Torcuato Di Tella (UTDT)](https://www.utdt.edu)
+:::
+:::
+:::
+
 ## Education
 
 ::: cv-entry
@@ -86,7 +156,6 @@ Deloitte Argentina. Buenos Aires, Argentina (On-site)
 ::: where
 Universidad de Buenos Aires (UBA) – FIUBA
 :::
-Final project: reading Argentina's historical press with AI (presentation in December 2026).
 :::
 :::
 

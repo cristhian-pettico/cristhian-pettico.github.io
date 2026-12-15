@@ -297,3 +297,10 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid $river; outline-offset:
   h3 a { color: $ink; text-decoration: none; }
   h3 a:hover { color: $river; }
 }
+
+// Institution links in the resume keep the grey of the other "where" lines.
+.cv-entry .where a {
+  color: inherit;
+  text-decoration-color: #c5d3de;
+  &:hover { color: $river; }
+}
